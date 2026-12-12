@@ -64,6 +64,8 @@ html{scroll-behavior:smooth}
 .ly3{translate:0 0 202px;border-color:rgba(255,210,87,.8);background:rgba(255,210,87,.07);animation:ly3 16s ease-in-out infinite}
 .lg1{animation:lg1 16s linear infinite}.lg2{animation:lg2 16s linear infinite}.lg3{animation:lg3 16s linear infinite}
 .ptt{width:4px;height:202px;margin-left:-2px;transform-origin:0 0;transform:rotateZ(32deg) rotateX(90deg);background:linear-gradient(rgba(255,210,87,1),rgba(255,210,87,.35));animation:ptt 16s linear infinite}
+.gg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-content:start}
+@media (max-width:760px){.gg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .psc{position:relative;height:480px;perspective:1700px;perspective-origin:50% 30%}
 .pw{--k:.9;position:absolute;left:50%;top:60%;width:440px;height:300px;margin:-150px 0 0 -220px;transform-style:preserve-3d;transform:rotateX(57deg) rotateZ(-32deg) scale3d(var(--k),var(--k),var(--k))}
 .pw i,.pw b{position:absolute;display:block}
@@ -102,9 +104,8 @@ html{scroll-behavior:smooth}
 @keyframes k2{0%,35%{opacity:0}40%,49%{opacity:1}53%,100%{opacity:0}}
 @keyframes k3{0%,51%{opacity:0}56%,65%{opacity:1}69%,100%{opacity:0}}
 @keyframes k4{0%,67%{opacity:0}72%,94%{opacity:1}100%{opacity:0}}
-.msec{timeline-scope:--steps}.stps{view-timeline-name:--steps}
-.st3{position:sticky;top:112px;height:580px;perspective:1700px;perspective-origin:50% 40%}
-.stk{position:absolute;left:50%;top:53%;width:320px;height:320px;margin:-160px 0 0 -160px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-38deg) scale3d(1.5,1.5,1.5)}
+.st3{position:relative;height:470px;perspective:1700px;perspective-origin:50% 40%}
+.stk{position:absolute;left:50%;top:58%;width:320px;height:320px;margin:-160px 0 0 -160px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-38deg) scale3d(1.5,1.5,1.5)}
 .stk i,.stk b{position:absolute;display:block}
 .mt{animation-duration:16s;animation-timing-function:linear;animation-iteration-count:infinite;animation-fill-mode:both}
 .gr{inset:0;border:1px solid rgba(90,162,255,.4);border-radius:8px;background:#0e1626;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:30px 30px}
@@ -126,11 +127,21 @@ html{scroll-behavior:smooth}
 .trg{transform-box:fill-box;transform-origin:50% 50%;animation-name:trg}
 .cap{position:absolute;left:0;top:8px;margin:0;font:500 14px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#8fbcff;opacity:0}
 .c0{animation-name:k0}.c1{animation-name:k1}.c2{animation-name:k2}.c3{animation-name:k3}.c4{opacity:1;animation-name:k4}
-.stp{min-height:400px;display:flex;flex-direction:column;justify-content:center;border-top:1px solid rgba(255,255,255,.12)}
+@keyframes qa1{0%,17%{opacity:.36}20%,35%{opacity:1}38%,100%{opacity:.36}}
+@keyframes qb1{0%,17%{transform:scaleX(0)}35%,96%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes qa2{0%,35%{opacity:.36}38%,51%{opacity:1}54%,100%{opacity:.36}}
+@keyframes qb2{0%,35%{transform:scaleX(0)}51%,96%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes qa3{0%,51%{opacity:.36}54%,67%{opacity:1}70%,100%{opacity:.36}}
+@keyframes qb3{0%,51%{transform:scaleX(0)}67%,96%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes qa4{0%,67%{opacity:.36}70%,96%{opacity:1}100%{opacity:.36}}
+@keyframes qb4{0%,67%{transform:scaleX(0)}94%,96%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.sq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px}
+.sq>div{position:relative;padding-top:20px;border-top:2px solid rgba(255,255,255,.14);animation:16s linear infinite both}
+.sq>div::before{content:"";position:absolute;left:0;right:0;top:-2px;height:2px;background:#5aa2ff;transform-origin:0 50%;animation:16s linear infinite both}
+.sq>.q1{animation-name:qa1}.sq>.q1::before{animation-name:qb1}.sq>.q2{animation-name:qa2}.sq>.q2::before{animation-name:qb2}.sq>.q3{animation-name:qa3}.sq>.q3::before{animation-name:qb3}.sq>.q4{animation-name:qa4}.sq>.q4::before{animation-name:qb4}
+@media (max-width:860px){.sq{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @supports (animation-timeline:view()){
-@media (max-height:2399px){.tlf{animation:tlf linear both;animation-timeline:view();animation-range:cover 20% cover 80%}.tlL{animation:tlL linear both;animation-timeline:view();animation-range:entry 0% entry 80%}.tlR{animation:tlR linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
-.mt{animation-timeline:--steps;animation-range:cover 0% cover 100%;animation-duration:auto;animation-iteration-count:1}
-.stp{animation:sth linear both;animation-timeline:view();animation-range:cover 0% cover 100%}}
+@media (max-height:2399px){.tlf{animation:tlf linear both;animation-timeline:view();animation-range:cover 20% cover 80%}.tlL{animation:tlL linear both;animation-timeline:view();animation-range:entry 0% entry 80%}.tlR{animation:tlR linear both;animation-timeline:view();animation-range:entry 0% entry 80%}}
 }
 @keyframes tlf{from{transform:scaleY(0)}}
 @keyframes tlL{from{opacity:0;transform:perspective(1200px) translateX(-70px) rotateY(26deg)}}
@@ -201,11 +212,19 @@ html{scroll-behavior:smooth}
 @media (max-width:720px){.sc3{height:400px}.w3{--k:.47}}
 @media (max-width:540px){.sc3{height:340px}.w3{--k:.35}}
 @media (max-width:420px){.sc3{height:300px}.w3{--k:.28}}
-@media (max-width:980px){.st3{position:relative;top:0;height:420px}.stk{scale:.62}.stp{min-height:0;padding:28px 0}}
-@media (min-height:2400px){.st3{position:relative;top:0}.stp{min-height:150px;padding:14px 0}}
+@media (max-width:980px){.st3{height:400px}.stk{scale:.62}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 .job{color:#8793a5}.job.on{color:#e9edf2}
-.ph{background-position:center;background-repeat:no-repeat;background-size:cover}.ph[data-fit=contain]{background-size:contain}.ph.ok{cursor:zoom-in}
+.ph{background-position:center;background-repeat:no-repeat;background-size:cover}.ph[data-fit=contain]{background-size:contain}.ph.ok{cursor:zoom-in;color:transparent}.ph.ok:hover,.ph.ok:focus-visible{outline:2px solid #5aa2ff;outline-offset:2px}
+.lbx{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(5,8,12,.95)}
+.lbx figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:calc(100vw - 150px)}
+.lbx img{display:block;max-width:100%;max-height:calc(100vh - 120px);object-fit:contain;border-radius:6px;background:#111722}
+.lbx figcaption{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.03em;color:#c9d2de;text-align:center}
+.lbx-w{margin:0;padding:120px 40px;font-family:'JetBrains Mono',monospace;font-size:14px;color:#c9d2de}
+.lbx button{position:absolute;display:flex;align-items:center;justify-content:center;width:52px;height:52px;padding:0;border:1px solid rgba(255,255,255,.28);border-radius:50%;background:rgba(8,11,16,.7);color:#e9edf2;font:400 28px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.lbx button:hover,.lbx button:focus-visible{border-color:#5aa2ff;color:#5aa2ff;outline:none}
+.lbx-x{top:18px;right:18px}.lbx-p{left:14px;top:50%;margin-top:-26px}.lbx-n{right:14px;top:50%;margin-top:-26px}
+@media (max-width:700px){.lbx figure{max-width:calc(100vw - 24px)}.lbx-p,.lbx-n{top:auto;bottom:16px;margin:0}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -272,11 +291,13 @@ html{scroll-behavior:smooth}
 </header>
 
 <section id="metodo" style="padding: 140px clamp(20px, 5vw, 80px) 0">
+<div style="display: flex; flex-wrap: wrap; gap: 24px 72px; align-items: center">
+<div style="flex: 1 1 480px; min-width: 0">
 <p class="lb rv" style="margin-bottom: 16px">02 · Método · De la complejidad a términos sencillos</p>
-<h2 class="rv" style="margin: 0; max-width: 1240px; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(34px, 5.2vw, 80px); line-height: 1; letter-spacing: -.035em; text-wrap: balance">Una operación de manufactura es <span style="color: #5aa2ff">demasiado compleja</span> para entenderla desde un solo puesto.</h2>
-<p class="rv" style="margin: 32px 0 0; max-width: 900px; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.45; color: #c9d2de">Cada área ve su parte y nadie ve el conjunto. La infraestructura digital tiene una función: reunir lo que ocurre, expresarlo en <b style="color: #e9edf2">términos sencillos</b> y dejar a la vista las <b style="color: #e9edf2">brechas entre lo planeado y lo real</b>.</p>
-<div class="msec" style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 0 72px">
-<div style="flex: 1 1 460px; min-width: 0">
+<h2 class="rv" style="margin: 0; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(32px, 3.7vw, 58px); line-height: 1.02; letter-spacing: -.03em; text-wrap: balance">Una operación de manufactura es <span style="color: #5aa2ff">demasiado compleja</span> para entenderla desde un solo puesto.</h2>
+<p class="rv" style="margin: 26px 0 0; max-width: 600px; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; color: #c9d2de">Cada área ve su parte y nadie ve el conjunto. La infraestructura digital tiene una función: reunir lo que ocurre, expresarlo en <b style="color: #e9edf2">términos sencillos</b> y dejar a la vista las <b style="color: #e9edf2">brechas entre lo planeado y lo real</b>.</p>
+</div>
+<div class="rv" style="flex: 1 1 520px; min-width: 0">
 <div class="st3" role="img" aria-label="Gráfico en tres dimensiones que cambia con cada paso: datos dispersos que se concentran y se apilan, barras simples, la diferencia contra el nivel objetivo y las barras que alcanzan el objetivo con la ruta trazada.">
 <div class="stk">
 <i class="gr"></i>
@@ -285,17 +306,12 @@ html{scroll-behavior:smooth}
 <i class="bar b1"><b class="fh mt"></b><b class="fh fs mt"></b><b class="fv mt"></b><b class="fv fe mt"></b><b class="ftp mt"></b><b class="gap"><b class="gh mt"></b><b class="gh fs mt"></b><b class="gv mt"></b><b class="gv fe mt"></b></b></i><i class="bar b2"><b class="fh mt"></b><b class="fh fs mt"></b><b class="fv mt"></b><b class="fv fe mt"></b><b class="ftp mt"></b><b class="gap"><b class="gh mt"></b><b class="gh fs mt"></b><b class="gv mt"></b><b class="gv fe mt"></b></b></i><i class="bar b3"><b class="fh mt"></b><b class="fh fs mt"></b><b class="fv mt"></b><b class="fv fe mt"></b><b class="ftp mt"></b><b class="gap"><b class="gh mt"></b><b class="gh fs mt"></b><b class="gv mt"></b><b class="gv fe mt"></b></b></i><i class="bar b4"><b class="fh mt"></b><b class="fh fs mt"></b><b class="fv mt"></b><b class="fv fe mt"></b><b class="ftp mt"></b><b class="gap"><b class="gh mt"></b><b class="gh fs mt"></b><b class="gv mt"></b><b class="gv fe mt"></b></b></i>
 <i class="pfr mt"><svg viewBox="0 0 290 86" aria-hidden="true" fill="none"><path class="rtp mt" pathLength="1" d="M43 43 L111 43 L179 43 L247 43 L274 43" stroke="#ffd257" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><g class="trg mt"><circle cx="274" cy="43" r="12" stroke="#ffd257" stroke-width="3.5"></circle><circle cx="274" cy="43" r="4.5" fill="#ffd257"></circle></g></svg></i>
 </div>
-<p class="cap c0 mt">OPERACIÓN · DATOS DISPERSOS</p><p class="cap c1 mt">01 · REUNIR</p><p class="cap c2 mt">02 · SIMPLIFICAR</p><p class="cap c3 mt">03 · BRECHAS CONTRA EL OBJETIVO</p><p class="cap c4 mt">04 · ESTRATEGIA</p>
+<p class="cap c0 mt">OPERACIÓN · DATOS DISPERSOS</p>
 </div>
 </div>
-<div class="stps" style="flex: 1 1 420px; min-width: 0">
-<div class="stp s1"><p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .06em; color: #5aa2ff">01</p><h3 style="margin: 0 0 12px; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(30px, 3.4vw, 50px); line-height: 1.02; letter-spacing: -.025em">Reunir</h3><p style="margin: 0; max-width: 520px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: #c9d2de">Lo que ocurre en la operación llega a un solo lugar.</p></div>
-<div class="stp s2"><p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .06em; color: #5aa2ff">02</p><h3 style="margin: 0 0 12px; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(30px, 3.4vw, 50px); line-height: 1.02; letter-spacing: -.025em">Simplificar</h3><p style="margin: 0; max-width: 520px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: #c9d2de">Se expresa en términos que cualquier persona del área comprende.</p></div>
-<div class="stp s3"><p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .06em; color: #5aa2ff">03</p><h3 style="margin: 0 0 12px; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(30px, 3.4vw, 50px); line-height: 1.02; letter-spacing: -.025em">Mostrar las brechas</h3><p style="margin: 0; max-width: 520px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: #c9d2de">Queda visible la diferencia entre lo planeado y lo real, y dónde se origina.</p></div>
-<div class="stp s4"><p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .06em; color: #5aa2ff">04</p><h3 style="margin: 0 0 12px; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(30px, 3.4vw, 50px); line-height: 1.02; letter-spacing: -.025em">Plantear la estrategia</h3><p style="margin: 0; max-width: 520px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: #c9d2de">Con el conjunto a la vista, se define la estrategia adecuada para cumplir los objetivos.</p></div>
 </div>
-</div>
-<div class="rv" style="margin-top: 112px; padding-top: 44px; border-top: 1px solid rgba(255,255,255,.14)">
+<div class="sq" style="margin-top: 36px"><div class="q1"><p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; color: #5aa2ff">01</p><h3 style="margin: 0 0 8px; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(20px, 1.9vw, 27px); line-height: 1.1; letter-spacing: -.015em">Reunir</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #c9d2de">Lo que ocurre en la operación llega a un solo lugar.</p></div><div class="q2"><p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; color: #5aa2ff">02</p><h3 style="margin: 0 0 8px; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(20px, 1.9vw, 27px); line-height: 1.1; letter-spacing: -.015em">Simplificar</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #c9d2de">Se expresa en términos que cualquier persona del área comprende.</p></div><div class="q3"><p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; color: #5aa2ff">03</p><h3 style="margin: 0 0 8px; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(20px, 1.9vw, 27px); line-height: 1.1; letter-spacing: -.015em">Mostrar las brechas</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #c9d2de">Queda visible la diferencia entre lo planeado y lo real, y dónde se origina.</p></div><div class="q4"><p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; color: #5aa2ff">04</p><h3 style="margin: 0 0 8px; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(20px, 1.9vw, 27px); line-height: 1.1; letter-spacing: -.015em">Plantear la estrategia</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #c9d2de">Con el conjunto a la vista, se define la estrategia adecuada para cumplir los objetivos.</p></div></div>
+<div class="rv" style="margin-top: 96px; padding-top: 44px; border-top: 1px solid rgba(255,255,255,.14)">
 <p style="margin: 0; max-width: 1200px; font-family: Archivo, sans-serif; font-weight: 600; font-size: clamp(24px, 2.8vw, 42px); line-height: 1.2; letter-spacing: -.02em; text-wrap: pretty">El valor no está únicamente en contar con información y datos, sino en la capacidad de <span style="color: #5aa2ff">convertirlos en decisiones</span> y, sobre todo, en <span style="color: #5aa2ff">estrategias realistas</span> que permitan enfocar los esfuerzos en oportunidades de mejora y generar resultados tangibles.</p>
 </div>
 </section>
@@ -320,7 +336,9 @@ html{scroll-behavior:smooth}
 <div class="tlw tlL" style="grid-row: 9"><div style="max-width: 860px; margin: 0 auto; padding: 28px 32px; border: 1px solid #3d8bff; border-radius: 12px; background: #0d1a33; box-shadow: 0 0 60px rgba(61,139,255,.28)">
 <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .08em; color: #8fbcff">GUADALAJARA · 2025 A 2026 · OPERACIÓN Y SISTEMAS EN UN MISMO PUESTO</p>
 <h3 style="margin: 8px 0 12px; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.1; letter-spacing: -.02em">Molex · Responsable de Tool Room</h3>
-<p style="margin: 0; color: #c9d2de">Ingresé como ingeniero de diseño. Después supervisé turno y cubrí ingeniería de tooling. Desde febrero de 2026 estuve a cargo del taller de moldes, con operación en cuatro turnos. Desarrollé la base de datos y las aplicaciones del taller. Presenté análisis de causa raíz en inglés a ingeniería corporativa en Asia.</p>
+<p style="margin: 0; color: #c9d2de">Inicié como Ingeniero de Diseño, evolucionando hacia posiciones de Supervisor de Taller e Ingeniero de Tooling, hasta asumir la gestión integral del Taller de Moldes, con operación en cuatro turnos.</p>
+<p style="margin: 10px 0 0; color: #c9d2de">Lideré la transformación digital y automatización de la operación mediante el desarrollo de herramientas y sistemas integrados de gestión, convirtiendo al taller en un referente de innovación tecnológica dentro de la organización.</p>
+<p style="margin: 10px 0 0; color: #c9d2de">Colaboré con equipos multidisciplinarios de ingeniería en China y Estados Unidos, impulsando el intercambio de conocimiento.</p>
 </div></div>
 </div>
 </section>
@@ -346,55 +364,55 @@ html{scroll-behavior:smooth}
 <p class="rv" style="margin: 0 0 48px; max-width: 760px; color: #b4bfcd">Licenciatura en Ciencias de la Computación, Universidad de Sonora, con formación en inteligencia artificial y aprendizaje automático.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 24px">
 <article class="card rv" style="flex: 1 1 320px; min-width: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 16px; background: #0c1017">
-<div class="ph" data-fit="contain" data-src="images/rjg.jpeg" role="img" aria-label="Constancia RJG" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Constancia RJG</div>
+<div class="ph" data-fit="contain" data-src="images/rjg.jpeg" role="img" aria-label="Constancia RJG Academy: Fundamentos de Moldeo por Inyección Sistemático" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Constancia RJG</div>
 <p style="margin: 16px 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5aa2ff">RJG Academy · Oct 2023</p>
 <h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">Fundamentos de Moldeo por Inyección Sistemático</h3>
 
 </article>
 <article class="card rv" style="flex: 1 1 320px; min-width: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 16px; background: #0c1017">
-<div class="ph" data-fit="contain" data-src="images/neural.png" role="img" aria-label="Certificado Coursera" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Certificado Coursera</div>
+<div class="ph" data-fit="contain" data-src="images/neural.png" role="img" aria-label="Certificado: Neural Networks and Deep Learning" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Certificado Coursera</div>
 <p style="margin: 16px 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5aa2ff">DeepLearning.AI · Jul 2020</p>
 <h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">Neural Networks and Deep Learning</h3>
 <a href="https://coursera.org/share/3de65404a788978506fb458b29b35232" target="_blank" rel="noopener" style="font-size: 14px">Verificar en Coursera</a>
 </article>
 <article class="card rv" style="flex: 1 1 320px; min-width: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 16px; background: #0c1017">
-<div class="ph" data-fit="contain" data-src="images/sequence.png" role="img" aria-label="Certificado Coursera" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Certificado Coursera</div>
+<div class="ph" data-fit="contain" data-src="images/sequence.png" role="img" aria-label="Certificado: Sequence Models" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Certificado Coursera</div>
 <p style="margin: 16px 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5aa2ff">DeepLearning.AI · Jun 2020</p>
 <h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">Sequence Models</h3>
 <a href="https://coursera.org/share/871790acd412e1f264d943d61d77b13d" target="_blank" rel="noopener" style="font-size: 14px">Verificar en Coursera</a>
 </article>
 <article class="card rv" style="flex: 1 1 320px; min-width: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 16px; background: #0c1017">
-<div class="ph" data-fit="contain" data-src="images/convo.png" role="img" aria-label="Certificado Coursera" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Certificado Coursera</div>
+<div class="ph" data-fit="contain" data-src="images/convo.png" role="img" aria-label="Certificado: Convolutional Neural Networks" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Certificado Coursera</div>
 <p style="margin: 16px 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5aa2ff">DeepLearning.AI · Abr 2020</p>
 <h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">Convolutional Neural Networks</h3>
 <a href="https://coursera.org/share/c8a99ff6f577d34fd3516dad40e2c690" target="_blank" rel="noopener" style="font-size: 14px">Verificar en Coursera</a>
 </article>
 <article class="card rv" style="flex: 1 1 320px; min-width: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 16px; background: #0c1017">
-<div class="ph" data-fit="contain" data-src="images/programming.png" role="img" aria-label="Certificado Coursera" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Certificado Coursera</div>
+<div class="ph" data-fit="contain" data-src="images/programming.png" role="img" aria-label="Certificado: R Programming" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Certificado Coursera</div>
 <p style="margin: 16px 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5aa2ff">Johns Hopkins University · Ene 2016</p>
 <h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">R Programming, con distinción</h3>
 <a href="https://coursera.org/share/0905b60185ca77ae46c87566cf40fafa" target="_blank" rel="noopener" style="font-size: 14px">Verificar en Coursera</a>
 </article>
 <article class="card rv" style="flex: 1 1 320px; min-width: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 16px; background: #0c1017">
-<div class="ph" data-fit="contain" data-src="images/toolbox.png" role="img" aria-label="Certificado Coursera" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Certificado Coursera</div>
+<div class="ph" data-fit="contain" data-src="images/toolbox.png" role="img" aria-label="Certificado: The Data Scientist's Toolbox" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Certificado Coursera</div>
 <p style="margin: 16px 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5aa2ff">Johns Hopkins University · Jul 2015</p>
 <h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">The Data Scientist's Toolbox, con distinción</h3>
 <a href="https://coursera.org/share/f37c0324238ea4926a417b97dcb64d2b" target="_blank" rel="noopener" style="font-size: 14px">Verificar en Coursera</a>
 </article>
 <article class="card rv" style="flex: 1 1 320px; min-width: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 16px; background: #0c1017">
-<div class="ph" data-fit="contain" data-src="images/estrella.jpg" role="img" aria-label="Reconocimiento ECE Star" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Reconocimiento ECE Star</div>
+<div class="ph" data-fit="contain" data-src="images/estrella.jpg" role="img" aria-label="Reconocimiento ECE Star Award, Gold Tier" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Reconocimiento ECE Star</div>
 <p style="margin: 16px 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5aa2ff">TE Connectivity · Hermosillo</p>
 <h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">ECE Star Award, Gold Tier</h3>
 <p style="margin: 0; font-size: 14px; color: #b4bfcd">Por ideas de mejora en moldeo con el equipo "Las 500 de Hermosillo".</p>
 </article>
 <article class="card rv" style="flex: 1 1 320px; min-width: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 16px; background: #0c1017">
-<div class="ph" data-fit="contain" data-src="images/kaizen.jpeg" role="img" aria-label="Constancia Kaizen" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Constancia Kaizen</div>
+<div class="ph" data-fit="contain" data-src="images/kaizen.jpeg" role="img" aria-label="Constancia del Kaizen Event Broken Insert" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Constancia Kaizen</div>
 <p style="margin: 16px 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5aa2ff">TE Connectivity · Empalme · Jul 2022</p>
 <h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">Kaizen Event "Broken Insert"</h3>
 <p style="margin: 0; font-size: 14px; color: #b4bfcd">Evento de mejora sobre la recurrencia de inserto roto.</p>
 </article>
 <article class="card rv" style="flex: 1 1 320px; min-width: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 16px; background: #0c1017">
-<div class="ph" data-fit="contain" data-src="images/certificado.jpg" role="img" aria-label="Constancia de ponencia" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Constancia de ponencia</div>
+<div class="ph" data-fit="contain" data-src="images/certificado.jpg" role="img" aria-label="Constancia de ponencia: Ciencia de datos en la Dark Web" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Constancia de ponencia</div>
 <p style="margin: 16px 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5aa2ff">Universidad de Sonora · Mar 2020</p>
 <h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">Ponencia "Ciencia de datos en la Dark Web"</h3>
 <p style="margin: 0 0 10px; font-size: 14px; color: #b4bfcd">Semana Nacional de Investigación y Docencia en Matemáticas.</p>
@@ -405,14 +423,34 @@ html{scroll-behavior:smooth}
 
 <section id="taller" style="padding: 140px clamp(20px, 5vw, 80px) 0">
 <p class="lb rv" style="margin-bottom: 12px">06 · Taller y competencias</p>
-<h2 class="rv" style="margin: 0 0 48px; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(34px, 4.6vw, 68px); line-height: 1; letter-spacing: -.03em">Trabajo de taller</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 24px">
-<figure class="rv" style="flex: 1 1 280px; min-width: 0; margin: 0"><div class="ph" data-fit="cover" data-src="images/cuarto.png" role="img" aria-label="Maquinado CNC en D2" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Maquinado CNC en D2</div><figcaption style="margin-top: 10px; font-size: 14px; color: #b4bfcd">Maquinado CNC de pieza para estampado en acero D2.</figcaption></figure>
-<figure class="rv" style="flex: 1 1 280px; min-width: 0; margin: 0"><div class="ph" data-fit="cover" data-src="images/est2.png" role="img" aria-label="Corte por hilo" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Corte por hilo</div><figcaption style="margin-top: 10px; font-size: 14px; color: #b4bfcd">Corte por hilo y tratamiento térmico.</figcaption></figure>
-<figure class="rv" style="flex: 1 1 280px; min-width: 0; margin: 0"><div class="ph" data-fit="cover" data-src="images/repa10.jpg" role="img" aria-label="Reparación de molde" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Reparación de molde</div><figcaption style="margin-top: 10px; font-size: 14px; color: #b4bfcd">Reparación con electroerosión, TIG e insertos P20.</figcaption></figure>
-<figure class="rv" style="flex: 1 1 280px; min-width: 0; margin: 0"><div class="ph" data-fit="cover" data-src="images/ss2.jpg" role="img" aria-label="Soldadura en componentes" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Soldadura en componentes</div><figcaption style="margin-top: 10px; font-size: 14px; color: #b4bfcd">Soldadura en componentes de molde y fixtures.</figcaption></figure>
+<h2 class="rv" style="margin: 0 0 40px; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(34px, 4.6vw, 68px); line-height: 1; letter-spacing: -.03em">Trabajo de taller</h2>
+<div>
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 20px 56px; padding: 30px 0; border-top: 1px solid rgba(255,255,255,.14)">
+<div style="flex: 0 1 320px; min-width: 0"><p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; color: #5aa2ff">01</p><h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 22px; line-height: 1.2; letter-spacing: -.01em">Maquinado CNC en acero D2</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #b4bfcd">Pieza para proceso de estampado, maquinada en centro Haas VF2. Después llevó corte por hilo en todo el contorno y tratamiento térmico.</p></div>
+<div class="gg" style="flex: 1 1 480px; min-width: 0"><div class="ph" data-fit="cover" data-src="images/segundo.png" data-thumb="images/thumbs/segundo.jpg" role="img" aria-label="Maquinado CNC en acero D2, foto 1 de 6" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 1</div><div class="ph" data-fit="cover" data-src="images/tercero.png" data-thumb="images/thumbs/tercero.jpg" role="img" aria-label="Maquinado CNC en acero D2, foto 2 de 6" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 2</div><div class="ph" data-fit="cover" data-src="images/cuarto.png" data-thumb="images/thumbs/cuarto.jpg" role="img" aria-label="Maquinado CNC en acero D2, foto 3 de 6" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 3</div><div class="ph" data-fit="cover" data-src="images/est2.png" data-thumb="images/thumbs/est2.jpg" role="img" aria-label="Maquinado CNC en acero D2, foto 4 de 6" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 4</div><div class="ph" data-fit="cover" data-src="images/tt1.jpg" data-thumb="images/thumbs/tt1.jpg" role="img" aria-label="Maquinado CNC en acero D2, foto 5 de 6" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 5</div><div class="ph" data-fit="cover" data-src="images/tt2.jpg" data-thumb="images/thumbs/tt2.jpg" role="img" aria-label="Maquinado CNC en acero D2, foto 6 de 6" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 6</div></div>
 </div>
-<div style="margin-top: 72px; display: flex; flex-wrap: wrap; gap: 32px 56px; border-top: 1px solid rgba(255,255,255,.14); padding-top: 40px">
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 20px 56px; padding: 30px 0; border-top: 1px solid rgba(255,255,255,.14)">
+<div style="flex: 0 1 320px; min-width: 0"><p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; color: #5aa2ff">02</p><h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 22px; line-height: 1.2; letter-spacing: -.01em">Reparación con electroerosión e inserto</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #b4bfcd">Electrodo de grafito, cavidad por electroerosión e inserto en P20 con ajuste de 0.001 pulgadas, soldadura de sujeción y pulido.</p></div>
+<div class="gg" style="flex: 1 1 480px; min-width: 0"><div class="ph" data-fit="cover" data-src="images/ele1.jpg" data-thumb="images/thumbs/ele1.jpg" role="img" aria-label="Reparación con electroerosión e inserto, foto 1 de 6" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 1</div><div class="ph" data-fit="cover" data-src="images/ele2.jpg" data-thumb="images/thumbs/ele2.jpg" role="img" aria-label="Reparación con electroerosión e inserto, foto 2 de 6" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 2</div><div class="ph" data-fit="cover" data-src="images/ele3.jpg" data-thumb="images/thumbs/ele3.jpg" role="img" aria-label="Reparación con electroerosión e inserto, foto 3 de 6" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 3</div><div class="ph" data-fit="cover" data-src="images/ele4.jpg" data-thumb="images/thumbs/ele4.jpg" role="img" aria-label="Reparación con electroerosión e inserto, foto 4 de 6" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 4</div><div class="ph" data-fit="cover" data-src="images/ele7.jpg" data-thumb="images/thumbs/ele7.jpg" role="img" aria-label="Reparación con electroerosión e inserto, foto 5 de 6" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 5</div><div class="ph" data-fit="cover" data-src="images/ele8.jpg" data-thumb="images/thumbs/ele8.jpg" role="img" aria-label="Reparación con electroerosión e inserto, foto 6 de 6" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 6</div></div>
+</div>
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 20px 56px; padding: 30px 0; border-top: 1px solid rgba(255,255,255,.14)">
+<div style="flex: 0 1 320px; min-width: 0"><p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; color: #5aa2ff">03</p><h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 22px; line-height: 1.2; letter-spacing: -.01em">Reparación de costillas</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #b4bfcd">Inserto nuevo en P20 maquinado en CNC, barrenos de sujeción y costillas por electroerosión con electrodo de grafito.</p></div>
+<div class="gg" style="flex: 1 1 480px; min-width: 0"><div class="ph" data-fit="cover" data-src="images/repa12.jpg" data-thumb="images/thumbs/repa12.jpg" role="img" aria-label="Reparación de costillas, foto 1 de 6" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 1</div><div class="ph" data-fit="cover" data-src="images/repa14.jpg" data-thumb="images/thumbs/repa14.jpg" role="img" aria-label="Reparación de costillas, foto 2 de 6" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 2</div><div class="ph" data-fit="cover" data-src="images/repa5.jpg" data-thumb="images/thumbs/repa5.jpg" role="img" aria-label="Reparación de costillas, foto 3 de 6" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 3</div><div class="ph" data-fit="cover" data-src="images/repa8.jpg" data-thumb="images/thumbs/repa8.jpg" role="img" aria-label="Reparación de costillas, foto 4 de 6" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 4</div><div class="ph" data-fit="cover" data-src="images/repa9.jpg" data-thumb="images/thumbs/repa9.jpg" role="img" aria-label="Reparación de costillas, foto 5 de 6" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 5</div><div class="ph" data-fit="cover" data-src="images/repa10.jpg" data-thumb="images/thumbs/repa10.jpg" role="img" aria-label="Reparación de costillas, foto 6 de 6" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 6</div></div>
+</div>
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 20px 56px; padding: 30px 0; border-top: 1px solid rgba(255,255,255,.14)">
+<div style="flex: 0 1 320px; min-width: 0"><p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; color: #5aa2ff">04</p><h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 22px; line-height: 1.2; letter-spacing: -.01em">Recubrimiento de soldadura y ajuste de sello</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #b4bfcd">Recubrimiento con soldadura TIG, desbaste en CNC, pulido manual y ajuste de sello.</p></div>
+<div class="gg" style="flex: 1 1 480px; min-width: 0"><div class="ph" data-fit="cover" data-src="images/r1.jpg" data-thumb="images/thumbs/r1.jpg" role="img" aria-label="Recubrimiento de soldadura y ajuste de sello, foto 1 de 6" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 1</div><div class="ph" data-fit="cover" data-src="images/r2.jpg" data-thumb="images/thumbs/r2.jpg" role="img" aria-label="Recubrimiento de soldadura y ajuste de sello, foto 2 de 6" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 2</div><div class="ph" data-fit="cover" data-src="images/r3.jpg" data-thumb="images/thumbs/r3.jpg" role="img" aria-label="Recubrimiento de soldadura y ajuste de sello, foto 3 de 6" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 3</div><div class="ph" data-fit="cover" data-src="images/r4.jpg" data-thumb="images/thumbs/r4.jpg" role="img" aria-label="Recubrimiento de soldadura y ajuste de sello, foto 4 de 6" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 4</div><div class="ph" data-fit="cover" data-src="images/r5.jpg" data-thumb="images/thumbs/r5.jpg" role="img" aria-label="Recubrimiento de soldadura y ajuste de sello, foto 5 de 6" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 5</div><div class="ph" data-fit="cover" data-src="images/r6.jpg" data-thumb="images/thumbs/r6.jpg" role="img" aria-label="Recubrimiento de soldadura y ajuste de sello, foto 6 de 6" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 6</div></div>
+</div>
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 20px 56px; padding: 30px 0; border-top: 1px solid rgba(255,255,255,.14)">
+<div style="flex: 0 1 320px; min-width: 0"><p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; color: #5aa2ff">05</p><h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 22px; line-height: 1.2; letter-spacing: -.01em">Maquinados en acero y aluminio</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #b4bfcd">Piezas de fabricación para distintas aplicaciones.</p></div>
+<div class="gg" style="flex: 1 1 480px; min-width: 0"><div class="ph" data-fit="cover" data-src="images/m1.jpg" data-thumb="images/thumbs/m1.jpg" role="img" aria-label="Maquinados en acero y aluminio, foto 1 de 6" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 1</div><div class="ph" data-fit="cover" data-src="images/m3.jpg" data-thumb="images/thumbs/m3.jpg" role="img" aria-label="Maquinados en acero y aluminio, foto 2 de 6" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 2</div><div class="ph" data-fit="cover" data-src="images/m4.jpg" data-thumb="images/thumbs/m4.jpg" role="img" aria-label="Maquinados en acero y aluminio, foto 3 de 6" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 3</div><div class="ph" data-fit="cover" data-src="images/muchas1.jpg" data-thumb="images/thumbs/muchas1.jpg" role="img" aria-label="Maquinados en acero y aluminio, foto 4 de 6" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 4</div><div class="ph" data-fit="cover" data-src="images/muchas3.png" data-thumb="images/thumbs/muchas3.jpg" role="img" aria-label="Maquinados en acero y aluminio, foto 5 de 6" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 5</div><div class="ph" data-fit="cover" data-src="images/muchas4.jpg" data-thumb="images/thumbs/muchas4.jpg" role="img" aria-label="Maquinados en acero y aluminio, foto 6 de 6" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 6</div></div>
+</div>
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 20px 56px; padding: 30px 0; border-top: 1px solid rgba(255,255,255,.14)">
+<div style="flex: 0 1 320px; min-width: 0"><p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; color: #5aa2ff">06</p><h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 22px; line-height: 1.2; letter-spacing: -.01em">Soldadura</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #b4bfcd">Soldadura en componentes de molde y fixtures.</p></div>
+<div class="gg" style="flex: 1 1 480px; min-width: 0"><div class="ph" data-fit="cover" data-src="images/ss1.jpg" data-thumb="images/thumbs/ss1.jpg" role="img" aria-label="Soldadura, foto 1 de 3" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 1</div><div class="ph" data-fit="cover" data-src="images/ss2.jpg" data-thumb="images/thumbs/ss2.jpg" role="img" aria-label="Soldadura, foto 2 de 3" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 2</div><div class="ph" data-fit="cover" data-src="images/ss3.jpg" data-thumb="images/thumbs/ss3.jpg" role="img" aria-label="Soldadura, foto 3 de 3" style="width: 100%; aspect-ratio: 1 / 1; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9aa7b8">Foto 3</div></div>
+</div>
+</div>
+<div style="margin-top: 0; display: flex; flex-wrap: wrap; gap: 32px 56px; border-top: 1px solid rgba(255,255,255,.14); padding-top: 40px">
 <div class="rv" style="flex: 1 1 240px; min-width: 0"><h3 class="lb" style="margin-bottom: 12px; font-weight: 500">Moldes y proceso</h3><p style="margin: 0; color: #c9d2de">Overhaul, hot runner Husky Altanium Neo5, RJG e-DART, moldeo científico, 8D, Kaizen y PDCA.</p></div>
 <div class="rv" style="flex: 1 1 240px; min-width: 0"><h3 class="lb" style="margin-bottom: 12px; font-weight: 500">Manufactura</h3><p style="margin: 0; color: #c9d2de">CNC Haas, Kitamura, Makino, Chevalier y Viwa. Electroerosión, torno, fresadora, rectificadora, TIG, micro TIG, láser y metrología.</p></div>
 <div class="rv" style="flex: 1 1 240px; min-width: 0"><h3 class="lb" style="margin-bottom: 12px; font-weight: 500">Diseño y sistemas</h3><p style="margin: 0; color: #c9d2de">SolidWorks, Creo, MasterCAM, VISI, AutoCAD. SQL Server, C# ASP.NET, Python, JavaScript, YOLO, SAP, Opcenter y Power Automate.</p></div>
@@ -445,22 +483,94 @@ html{scroll-behavior:smooth}
     setInterval(function () { if (!manual) show((sel + 1) % pans.length); }, 6500);
   }
 
-  // Fotos y constancias: cada recuadro .ph carga el archivo de su atributo data-src.
-  // Si el archivo no existe, se queda el recuadro con su etiqueta.
-  document.querySelectorAll('.ph[data-src]').forEach(function (el) {
-    var src = el.getAttribute('data-src');
-    if (!src) return;
+  // Fotos y constancias: cada recuadro .ph carga el archivo de su atributo data-src
+  // cuando se acerca a la pantalla. Si el archivo no existe, se queda el recuadro con su etiqueta.
+  // Si existe la carpeta images/thumbs, la galería usa esas miniaturas y abre el archivo completo al hacer clic.
+  var phs = [].slice.call(document.querySelectorAll('.ph[data-src]'));
+  function paint(el, url) {
+    el.textContent = '';
+    el.style.backgroundImage = 'url("' + url + '")';
+    el.style.backgroundSize = el.getAttribute('data-fit') === 'contain' ? 'contain' : 'cover';
+    el.style.backgroundPosition = 'center';
+    el.style.backgroundRepeat = 'no-repeat';
+    el.classList.add('ok');
+    el.tabIndex = 0;
+  }
+  function load(el, useThumb) {
+    var full = el.getAttribute('data-src'), th = useThumb && el.getAttribute('data-thumb');
     var im = new Image();
-    im.onload = function () {
-      el.textContent = '';
-      el.style.backgroundImage = 'url("' + src + '")';
-      el.style.backgroundSize = el.getAttribute('data-fit') === 'contain' ? 'contain' : 'cover';
-      el.style.backgroundPosition = 'center';
-      el.style.backgroundRepeat = 'no-repeat';
-      el.classList.add('ok');
-      el.addEventListener('click', function () { window.open(src, '_blank'); });
+    im.onload = function () { paint(el, th || full); };
+    im.onerror = function () {
+      if (!th) return;
+      var im2 = new Image();
+      im2.onload = function () { paint(el, full); };
+      im2.src = full;
     };
-    im.src = src;
+    im.src = th || full;
+  }
+  function start(useThumb) {
+    if (!('IntersectionObserver' in window)) { phs.forEach(function (el) { load(el, useThumb); }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); load(e.target, useThumb); } });
+    }, { rootMargin: '600px 0px' });
+    phs.forEach(function (el) { io.observe(el); });
+  }
+  var first = document.querySelector('.ph[data-thumb]');
+  if (first) {
+    var probe = new Image();
+    probe.onload = function () { start(true); };
+    probe.onerror = function () { start(false); };
+    probe.src = first.getAttribute('data-thumb');
+  } else start(false);
+
+  // Visor: abre la imagen completa sobre la página, con anterior y siguiente dentro del mismo grupo
+  var lb = document.createElement('div');
+  lb.className = 'lbx'; lb.hidden = true;
+  lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Imagen ampliada');
+  lb.innerHTML = '<button type="button" class="lbx-x" aria-label="Cerrar">×</button><button type="button" class="lbx-p" aria-label="Imagen anterior">‹</button><figure><p class="lbx-w">Cargando imagen…</p><img alt="" hidden><figcaption></figcaption></figure><button type="button" class="lbx-n" aria-label="Imagen siguiente">›</button>';
+  document.body.appendChild(lb);
+  var lImg = lb.querySelector('img'), lWait = lb.querySelector('.lbx-w'), lCap = lb.querySelector('figcaption'), list = [], cur = 0, back = null;
+  function group(el) {
+    var g = el.closest('.gg') || el.closest('section') || document;
+    return [].slice.call(g.querySelectorAll('.ph.ok')).filter(function (x) { return g.classList && g.classList.contains('gg') ? true : !x.closest('.gg'); });
+  }
+  function view(i) {
+    cur = (i + list.length) % list.length;
+    var el = list[cur], src = el.getAttribute('data-src');
+    lImg.hidden = true; lWait.hidden = false; lWait.textContent = 'Cargando imagen…';
+    lCap.textContent = el.getAttribute('aria-label') + (list.length > 1 && !el.closest('.gg') ? ' · ' + (cur + 1) + ' de ' + list.length : '');
+    lImg.onload = function () { if (list[cur] === el) { lWait.hidden = true; lImg.hidden = false; } };
+    lImg.onerror = function () { if (list[cur] === el) lWait.textContent = 'No se pudo cargar la imagen.'; };
+    lImg.alt = el.getAttribute('aria-label');
+    lImg.src = src;
+    lb.querySelector('.lbx-p').hidden = lb.querySelector('.lbx-n').hidden = list.length < 2;
+  }
+  function openView(el) {
+    list = group(el); back = el;
+    lb.hidden = false; document.documentElement.style.overflow = 'hidden';
+    view(list.indexOf(el)); lb.querySelector('.lbx-x').focus();
+  }
+  function closeView() {
+    lb.hidden = true; document.documentElement.style.overflow = ''; lImg.removeAttribute('src');
+    if (back) back.focus();
+  }
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('.ph.ok');
+    if (el) openView(el);
+  });
+  lb.addEventListener('click', function (e) {
+    if (e.target.closest('.lbx-p')) view(cur - 1);
+    else if (e.target.closest('.lbx-n')) view(cur + 1);
+    else if (e.target !== lImg) closeView();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) {
+      if ((e.key === 'Enter' || e.key === ' ') && document.activeElement && document.activeElement.classList.contains('ok')) { e.preventDefault(); openView(document.activeElement); }
+      return;
+    }
+    if (e.key === 'Escape') closeView();
+    else if (e.key === 'ArrowLeft') view(cur - 1);
+    else if (e.key === 'ArrowRight') view(cur + 1);
   });
 })();
 </script>
