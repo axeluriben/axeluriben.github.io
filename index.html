@@ -1,367 +1,428 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jonnathan Axel Uribe Enríquez · Ingeniero de Herramentales</title>
-<meta name="description" content="Jonnathan Axel Uribe Enríquez. Ingeniero de herramentales y responsable de tool room en moldeo por inyección. Trayectoria, desarrollos, formación, certificaciones y trabajo de taller.">
-<meta property="og:title" content="Jonnathan Axel Uribe Enríquez · Ingeniero de Herramentales">
-<meta property="og:description" content="Trayectoria en diseño, fabricación, reparación y gestión de moldes de inyección.">
+<title>Jonnathan Axel Uribe Enríquez · Digital Infrastructure Architect</title>
+<meta name="description" content="Infraestructura digital para operaciones de manufactura: reunir lo que ocurre, expresarlo en términos sencillos y mostrar las brechas entre lo planeado y lo real.">
+<meta property="og:title" content="Jonnathan Axel Uribe Enríquez · Digital Infrastructure Architect">
 <meta property="og:image" content="images/iac.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-:root{
-  --ink:#1f2328; --ink2:#3d4450; --muted:#6b7280; --line:#dde1e8; --soft:#f4f6f9;
-  --navy:#1d2b4f; --accent:#2152ff; --bg:#ffffff;
-  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  --serif:"Lora",Georgia,serif;
+body{margin:0;background:#080b10}
+a{color:#e9edf2}a:hover{color:#5aa2ff}
+html{scroll-behavior:smooth}
+.lb{margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#5aa2ff}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:perspective(1200px) translateY(56px) rotateX(16deg)}}
+@keyframes sw{from{background-position:100% 0}}
+@keyframes wp{from{opacity:.15;transform:perspective(1400px) rotateX(52deg) scale(.88)}}
+@keyframes flow{from{left:0;opacity:0}10%{opacity:1}90%{opacity:1}to{left:100%;opacity:0}}
+.in{animation:up .45s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}
+.dot{animation:flow 4s linear infinite}
+.row{transition:background .2s}.row:hover{background:rgba(61,139,255,.09)}.row:hover .q{color:#5aa2ff}.q{transition:color .2s}
+.card{transition:transform .3s,border-color .3s}.card:hover{transform:perspective(900px) rotateX(7deg) rotateY(-9deg) translateY(-8px);border-color:#3d8bff}
+.job{cursor:pointer;transition:padding-left .25s}.job:hover{padding-left:12px}
+@keyframes h3d{from{opacity:0;transform:perspective(1200px) rotateX(-58deg) translateY(44px)}to{opacity:1;transform:none}}
+.h3d{transform-origin:50% 100%;animation:h3d .7s cubic-bezier(.2,.7,.2,1) .08s both}
+.rv{transform-origin:50% 0}.wp{transform-origin:50% 0}
+@keyframes sth{0%,100%{opacity:.3}34%,66%{opacity:1}}
+@keyframes tl{0%{opacity:0;translate:var(--x0) var(--y0) 0;rotate:var(--r)}4%,16%{opacity:.92;translate:var(--x0) var(--y0) 0;rotate:var(--r)}26%,35%{opacity:1;translate:var(--x1) var(--y1) var(--z1);rotate:0deg}42%,100%{opacity:0;translate:var(--x1) var(--y1) var(--z1);rotate:0deg}}
+@keyframes tg{0%{opacity:0}4%,16%{opacity:1}25%,100%{opacity:0}}
+@keyframes bh{0%,35%{height:calc(var(--a)*1px);opacity:0}42%,66%{height:calc(var(--a)*1px);opacity:1}74%,94%{height:112px;opacity:1}100%{height:112px;opacity:0}}
+@keyframes bt{0%,35%{translate:0 0 calc(var(--a)*1px);opacity:0}42%,66%{translate:0 0 calc(var(--a)*1px);opacity:1}74%,94%{translate:0 0 112px;opacity:1}100%{translate:0 0 112px;opacity:0}}
+@keyframes gp{0%,50%{opacity:0}58%,66%{opacity:1}74%,100%{opacity:0}}
+@keyframes pf{0%,50%{opacity:0}58%,94%{opacity:1}100%{opacity:0}}
+@keyframes rtp{0%,66%{stroke-dashoffset:1}75%,100%{stroke-dashoffset:0}}
+@keyframes trg{0%,68%{opacity:0;scale:.2}76%,100%{opacity:1;scale:1}}
+@keyframes k0{0%{opacity:0}4%,15%{opacity:1}19%,100%{opacity:0}}
+@keyframes k1{0%,17%{opacity:0}22%,33%{opacity:1}37%,100%{opacity:0}}
+@keyframes k2{0%,35%{opacity:0}40%,49%{opacity:1}53%,100%{opacity:0}}
+@keyframes k3{0%,51%{opacity:0}56%,65%{opacity:1}69%,100%{opacity:0}}
+@keyframes k4{0%,67%{opacity:0}72%,94%{opacity:1}100%{opacity:0}}
+.msec{timeline-scope:--steps}.stps{view-timeline-name:--steps}
+.st3{position:sticky;top:112px;height:580px;perspective:1700px;perspective-origin:50% 40%}
+.stk{position:absolute;left:50%;top:62%;width:320px;height:320px;margin:-160px 0 0 -160px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-38deg) scale3d(1.5,1.5,1.5)}
+.stk i,.stk b{position:absolute;display:block}
+.mt{animation-duration:16s;animation-timing-function:linear;animation-iteration-count:infinite;animation-fill-mode:both}
+.gr{inset:0;border:1px solid rgba(90,162,255,.4);border-radius:8px;background:#0e1626;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:30px 30px}
+.tgl{inset:0;opacity:0;animation-name:tg}
+.tl{left:0;top:0;width:26px;height:26px;border-radius:3px;background:#8fbcff;border:1px solid #d7e7ff;box-sizing:border-box;box-shadow:0 0 10px rgba(143,188,255,.7);opacity:0;translate:var(--x1) var(--y1) var(--z1);animation-name:tl}
+.tl:nth-child(1){--x0:220px;--y0:43px;--r:-20deg;--x1:249px;--y1:147px;--z1:12px}.tl:nth-child(2){--x0:165px;--y0:176px;--r:-67deg;--x1:249px;--y1:147px;--z1:34px}.tl:nth-child(3){--x0:61px;--y0:154px;--r:28deg;--x1:181px;--y1:147px;--z1:45px}.tl:nth-child(4){--x0:40px;--y0:14px;--r:-70deg;--x1:181px;--y1:147px;--z1:56px}.tl:nth-child(5){--x0:86px;--y0:13px;--r:65deg;--x1:45px;--y1:147px;--z1:67px}.tl:nth-child(6){--x0:27px;--y0:208px;--r:45deg;--x1:45px;--y1:147px;--z1:56px}.tl:nth-child(7){--x0:243px;--y0:173px;--r:42deg;--x1:113px;--y1:147px;--z1:12px}.tl:nth-child(8){--x0:41px;--y0:61px;--r:32deg;--x1:181px;--y1:147px;--z1:34px}.tl:nth-child(9){--x0:156px;--y0:261px;--r:-69deg;--x1:113px;--y1:147px;--z1:34px}.tl:nth-child(10){--x0:49px;--y0:240px;--r:1deg;--x1:113px;--y1:147px;--z1:45px}.tl:nth-child(11){--x0:246px;--y0:198px;--r:31deg;--x1:249px;--y1:147px;--z1:1px}.tl:nth-child(12){--x0:115px;--y0:113px;--r:-57deg;--x1:181px;--y1:147px;--z1:67px}.tl:nth-child(13){--x0:103px;--y0:129px;--r:-63deg;--x1:113px;--y1:147px;--z1:1px}.tl:nth-child(14){--x0:106px;--y0:271px;--r:-11deg;--x1:113px;--y1:147px;--z1:23px}.tl:nth-child(15){--x0:268px;--y0:249px;--r:-23deg;--x1:45px;--y1:147px;--z1:23px}.tl:nth-child(16){--x0:268px;--y0:153px;--r:-63deg;--x1:181px;--y1:147px;--z1:23px}.tl:nth-child(17){--x0:136px;--y0:167px;--r:-12deg;--x1:181px;--y1:147px;--z1:12px}.tl:nth-child(18){--x0:266px;--y0:103px;--r:-23deg;--x1:45px;--y1:147px;--z1:12px}.tl:nth-child(19){--x0:237px;--y0:244px;--r:45deg;--x1:45px;--y1:147px;--z1:1px}.tl:nth-child(20){--x0:144px;--y0:178px;--r:-48deg;--x1:249px;--y1:147px;--z1:23px}.tl:nth-child(21){--x0:38px;--y0:36px;--r:-61deg;--x1:45px;--y1:147px;--z1:78px}.tl:nth-child(22){--x0:78px;--y0:52px;--r:67deg;--x1:45px;--y1:147px;--z1:45px}.tl:nth-child(23){--x0:54px;--y0:234px;--r:7deg;--x1:45px;--y1:147px;--z1:34px}.tl:nth-child(24){--x0:214px;--y0:288px;--r:-49deg;--x1:181px;--y1:147px;--z1:1px}
+.bar{width:54px;height:54px;top:133px;transform-style:preserve-3d}
+.b1{left:31px;--a:88}.b2{left:99px;--a:55}.b3{left:167px;--a:77}.b4{left:235px;--a:44}
+.fh,.fv{left:0;top:0;width:54px;height:112px;transform-origin:0 0;box-sizing:border-box;border:1px solid rgba(190,215,255,.55);animation-name:bh}
+.fh{transform:rotateX(90deg);background:linear-gradient(#4a74c0,#27437c)}.fv{transform:rotateZ(90deg) rotateX(90deg);background:linear-gradient(#35579a,#1b2f5a)}
+.fs{top:54px}.fe{left:54px}
+.ftp{inset:0;background:#a9cbff;border:1px solid #e3eeff;box-sizing:border-box;translate:0 0 112px;animation-name:bt}
+.gap{inset:0;transform-style:preserve-3d;translate:0 0 calc(var(--a)*1px)}
+.gh,.gv{left:0;top:0;width:54px;height:calc((112 - var(--a))*1px);transform-origin:0 0;box-sizing:border-box;border:1px dashed #ffc3ab;background:rgba(255,138,92,.5);opacity:0;animation-name:gp}
+.gh{transform:rotateX(90deg)}.gv{transform:rotateZ(90deg) rotateX(90deg)}
+.pfr{left:15px;top:117px;width:290px;height:86px;translate:0 0 113px;border:1.5px dashed rgba(233,237,242,.8);border-radius:6px;background:rgba(233,237,242,.05);box-sizing:border-box;animation-name:pf}
+.pfr svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rtp{stroke-dasharray:1;stroke-dashoffset:0;animation-name:rtp}
+.trg{transform-box:fill-box;transform-origin:50% 50%;animation-name:trg}
+.cap{position:absolute;left:0;top:8px;margin:0;font:500 14px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#8fbcff;opacity:0}
+.c0{animation-name:k0}.c1{animation-name:k1}.c2{animation-name:k2}.c3{animation-name:k3}.c4{opacity:1;animation-name:k4}
+.stp{min-height:400px;display:flex;flex-direction:column;justify-content:center;border-top:1px solid rgba(255,255,255,.12)}
+@supports (animation-timeline:view()){
+@media (max-height:2399px){.tlf{animation:tlf linear both;animation-timeline:view();animation-range:cover 20% cover 80%}.tlL{animation:tlL linear both;animation-timeline:view();animation-range:entry 0% entry 80%}.tlR{animation:tlR linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+.mt{animation-timeline:--steps;animation-range:cover 0% cover 100%;animation-duration:auto;animation-iteration-count:1}
+.stp{animation:sth linear both;animation-timeline:view();animation-range:cover 0% cover 100%}}
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-img{max-width:100%;display:block}
-h1,h2,h3,h4,p{margin:0}
-
-.layout{display:grid;grid-template-columns:320px minmax(0,1fr);min-height:100vh}
-
-/* ===== barra lateral ===== */
-aside{position:sticky;top:0;height:100vh;overflow:auto;background:var(--soft);border-right:1px solid var(--line);padding:40px 32px 28px;display:flex;flex-direction:column}
-.photo{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 10px rgba(16,24,40,.12)}
-aside h1{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--navy);line-height:1.2;margin-top:20px}
-aside .role{margin-top:8px;font-size:14px;color:var(--ink2);line-height:1.45}
-aside .contact{margin-top:18px;font-size:14px;color:var(--ink2);line-height:1.7}
-aside .contact div{display:flex;gap:10px;align-items:flex-start}
-aside .contact svg{width:16px;height:16px;flex:none;margin-top:5px;color:var(--muted)}
-aside nav{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
-aside nav a{display:block;padding:6px 0 6px 12px;border-left:2px solid transparent;color:var(--ink2);font-size:14.5px;font-weight:500}
-aside nav a:hover{color:var(--navy);text-decoration:none;border-left-color:var(--line)}
-aside nav a.on{color:var(--navy);font-weight:600;border-left-color:var(--accent)}
-.dl{margin-top:22px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:8px;background:var(--navy);color:#fff;font-size:14px;font-weight:600}
-.dl:hover{background:#14203d;text-decoration:none}
-.dl svg{width:16px;height:16px}
-
-/* ===== contenido ===== */
-main{padding:56px clamp(24px,5vw,80px) 64px}
-.sec{max-width:980px;padding-top:8px;margin-bottom:46px}
-h2{font-family:var(--serif);font-size:25px;font-weight:600;color:var(--navy);padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:18px}
-h3{font-size:17px;font-weight:600;color:#111}
-p.par{color:var(--ink2);margin-top:12px}
-p.par:first-of-type{margin-top:0}
-.lead{font-size:17px}
-
-.job{padding:18px 0 20px;border-bottom:1px solid var(--line)}
-.job:first-of-type{padding-top:0}
-.job:last-child{border-bottom:0}
-.jh{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
-.jh .dt{font-size:14px;color:var(--muted);white-space:nowrap}
-.co{font-style:italic;color:var(--ink2);font-size:15px;margin-top:2px}
-.job p.par{margin-top:10px}
-ul.acc{margin:10px 0 0;padding-left:20px;color:var(--ink2)}
-ul.acc li{margin-bottom:7px;padding-left:2px}
-ul.acc li::marker{color:var(--navy)}
-.path{margin-top:10px;font-size:14px;color:var(--muted)}
-.path b{color:var(--ink2);font-weight:600}
-
-dl.sys{margin:16px 0 0;display:grid;grid-template-columns:240px 1fr;border-top:1px solid var(--line)}
-dl.sys dt,dl.sys dd{margin:0;padding:11px 0;border-bottom:1px solid var(--line)}
-dl.sys dt{font-weight:600;color:#111;padding-right:20px}
-dl.sys dd{color:var(--ink2)}
-
-h4.sub{font-family:var(--serif);font-size:19px;font-weight:600;color:var(--navy);margin-top:34px}
-.vis{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:28px;margin-top:12px;align-items:start}
-.vis figure{margin:0 0 14px;cursor:zoom-in}
-.vis figure img{width:100%;height:200px;object-fit:cover;border:1px solid var(--line);border-radius:6px}
-.vis figcaption{font-size:13px;color:var(--muted);margin-top:6px}
-
-.entries{border-top:1px solid var(--line)}
-.entry{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.entry b{font-weight:600;color:#111}
-.entry .src{color:var(--ink2)}
-.entry .dt{font-size:14px;color:var(--muted);white-space:nowrap;text-align:right}
-.entry .note{grid-column:1/-1;font-size:14.5px;color:var(--ink2)}
-.see{font-size:13.5px;font-weight:600;margin-left:8px;cursor:pointer;color:var(--accent);background:none;border:0;padding:0;font-family:inherit}
-.see:hover{text-decoration:underline}
-.edu{margin-bottom:26px}
-.edu b{font-weight:600;color:#111;font-size:16.5px}
-.edu p{color:var(--ink2);margin-top:2px}
-h4.mini{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:28px 0 8px}
-
-.skills p{color:var(--ink2);margin-top:12px}
-.skills p:first-child{margin-top:0}
-.skills b{color:#111;font-weight:600}
-
-.grp{margin-top:26px}
-.grp:first-of-type{margin-top:6px}
-.grp h3{font-size:16px}
-.grp .gd{font-size:14px;color:var(--muted);margin-top:2px}
-.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:10px}
-.thumbs figure{margin:0;aspect-ratio:4/3;overflow:hidden;border:1px solid var(--line);border-radius:6px;cursor:zoom-in;background:var(--soft)}
-.thumbs img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
-.thumbs figure:hover img{transform:scale(1.04)}
-
-.nb{border-top:1px solid var(--line);margin-top:14px}
-.nb div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);color:var(--ink2)}
-
-footer{max-width:980px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
-
-.lb{position:fixed;inset:0;background:rgba(15,20,30,.9);display:none;align-items:center;justify-content:center;z-index:100;padding:24px;cursor:zoom-out}
-.lb.open{display:flex}
-.lb img{max-width:min(96vw,1200px);max-height:90vh;object-fit:contain;border-radius:6px;background:#fff}
-
-@media (max-width:980px){
-  .layout{grid-template-columns:1fr}
-  aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:32px 20px 24px}
-  aside nav{display:flex;flex-wrap:wrap;gap:4px 14px}
-  aside nav a{padding:4px 0;border-left:0}
-  aside nav a.on{border-left:0;text-decoration:underline;text-underline-offset:4px}
-  main{padding:36px 20px 48px}
-  dl.sys{grid-template-columns:1fr}
-  dl.sys dt{border-bottom:0;padding-bottom:0}
-  .vis{grid-template-columns:1fr}
-}
-@media (max-width:560px){
-  .entry{grid-template-columns:1fr}
-  .entry .dt{text-align:left}
-  .thumbs{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
-}
+@keyframes tlf{from{transform:scaleY(0)}}
+@keyframes tlL{from{opacity:0;transform:perspective(1200px) translateX(-70px) rotateY(26deg)}}
+@keyframes tlR{from{opacity:0;transform:perspective(1200px) translateX(70px) rotateY(-26deg)}}
+.tlg{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);gap:26px 0}
+.spn{position:absolute;left:50%;top:34px;bottom:0;width:2px;margin-left:-1px;background:rgba(255,255,255,.14)}
+.tlf{position:absolute;inset:0;background:#5aa2ff;box-shadow:0 0 14px #5aa2ff;transform-origin:50% 0}
+.tll{grid-column:1;padding-right:40px;justify-self:end;max-width:560px}
+.tlc{grid-column:2;text-align:center;position:relative}
+.tlr{grid-column:3;padding-left:40px;max-width:520px}
+.tlw{grid-column:1/-1;position:relative}
+@media (max-width:820px){.tlg{grid-template-columns:minmax(0,1fr)}.tll,.tlc,.tlr,.tlw{grid-column:1;grid-row:auto!important;justify-self:start;text-align:left;padding:0 0 0 40px;max-width:none}.spn{left:6px}.tlh{display:none}}
+@supports (animation-timeline:view()){.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+.wp{animation:wp linear both;animation-timeline:view();animation-range:entry 10% cover 42%}
+.sw{background:linear-gradient(90deg,#e9edf2 50%,#56627a 50%) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sw linear both;animation-timeline:view();animation-range:entry 25% cover 55%}}
+@keyframes lgA{0.0%{transform:rotate(-28deg)}1.6%{transform:rotate(28deg)}3.2%{transform:rotate(-28deg)}4.8%{transform:rotate(28deg)}6.4%{transform:rotate(-28deg)}8.0%{transform:rotate(28deg)}9.6%{transform:rotate(-28deg)}11.2%{transform:rotate(28deg)}12.8%{transform:rotate(-28deg)}14.4%{transform:rotate(28deg)}16.0%{transform:rotate(-28deg)}17.6%{transform:rotate(28deg)}19.2%{transform:rotate(-28deg)}20.8%{transform:rotate(28deg)}22.4%{transform:rotate(-28deg)}24.0%{transform:rotate(28deg)}25.6%{transform:rotate(-28deg)}27.2%{transform:rotate(28deg)}28.8%{transform:rotate(-28deg)}30.4%{transform:rotate(28deg)}32.0%{transform:rotate(-28deg)}33.6%{transform:rotate(28deg)}35.2%{transform:rotate(-28deg)}36.8%{transform:rotate(28deg)}38.4%{transform:rotate(-28deg)}40.0%{transform:rotate(28deg)}41.6%{transform:rotate(-28deg)}45%,100%{transform:rotate(0deg)}}
+@keyframes lgB{0.0%{transform:rotate(28deg)}1.6%{transform:rotate(-28deg)}3.2%{transform:rotate(28deg)}4.8%{transform:rotate(-28deg)}6.4%{transform:rotate(28deg)}8.0%{transform:rotate(-28deg)}9.6%{transform:rotate(28deg)}11.2%{transform:rotate(-28deg)}12.8%{transform:rotate(28deg)}14.4%{transform:rotate(-28deg)}16.0%{transform:rotate(28deg)}17.6%{transform:rotate(-28deg)}19.2%{transform:rotate(28deg)}20.8%{transform:rotate(-28deg)}22.4%{transform:rotate(28deg)}24.0%{transform:rotate(-28deg)}25.6%{transform:rotate(28deg)}27.2%{transform:rotate(-28deg)}28.8%{transform:rotate(28deg)}30.4%{transform:rotate(-28deg)}32.0%{transform:rotate(28deg)}33.6%{transform:rotate(-28deg)}35.2%{transform:rotate(28deg)}36.8%{transform:rotate(-28deg)}38.4%{transform:rotate(28deg)}40.0%{transform:rotate(-28deg)}41.6%{transform:rotate(28deg)}45%,100%{transform:rotate(0deg)}}
+@keyframes pace{0%{offset-distance:0%}10%{offset-distance:55%}15%{offset-distance:30%}26%{offset-distance:100%}32%{offset-distance:70%}42%,100%{offset-distance:100%}}
+@keyframes qb1{0%{opacity:0;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(.6)}4.0%{opacity:0;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(.6)}6.0%,8.4%{opacity:1;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(1)}10.4%{opacity:0;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(.6)}11.0%{opacity:0;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(.6)}13.0%,15.4%{opacity:1;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(1)}17.4%{opacity:0;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(.6)}18.0%{opacity:0;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(.6)}20.0%,22.4%{opacity:1;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(1)}24.4%{opacity:0;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(.6)}25.0%{opacity:0;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(.6)}27.0%,29.4%{opacity:1;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(1)}31.4%{opacity:0;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(.6)}32.0%{opacity:0;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(.6)}34.0%,36.4%{opacity:1;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(1)}38.4%{opacity:0;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(.6)}46%,100%{opacity:0;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(.6)}}
+@keyframes qb2{0%{opacity:0;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(.6)}7.5%{opacity:0;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(.6)}9.5%,11.9%{opacity:1;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(1)}13.9%{opacity:0;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(.6)}14.5%{opacity:0;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(.6)}16.5%,18.9%{opacity:1;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(1)}20.9%{opacity:0;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(.6)}21.5%{opacity:0;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(.6)}23.5%,25.9%{opacity:1;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(1)}27.9%{opacity:0;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(.6)}28.5%{opacity:0;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(.6)}30.5%,32.9%{opacity:1;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(1)}34.9%{opacity:0;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(.6)}35.5%{opacity:0;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(.6)}37.5%,39.9%{opacity:1;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(1)}41.9%{opacity:0;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(.6)}46%,100%{opacity:0;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(.6)}}
+@keyframes blb{0%,57%{opacity:0;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(.3)}62%{opacity:1;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(1.25)}66%,92%{opacity:1;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(1)}100%{opacity:0;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px) scale(1)}}
+@keyframes isl{from{opacity:.6}to{opacity:1}}
+@keyframes lit{0%,40%{clip-path:inset(0 100% 0 0);opacity:1}56%,93%{clip-path:inset(0 0 0 0);opacity:1}100%{clip-path:inset(0 0 0 0);opacity:0}}
+@keyframes bm{0%,39.9%{opacity:0;translate:-20px 0 0}40%{opacity:1;translate:-20px 0 0}56%{opacity:1;translate:720px 0 0}58%,100%{opacity:0;translate:720px 0 0}}
+@keyframes net{0%,52%{opacity:0;translate:0 0 40px}63%,93%{opacity:1;translate:0 0 120px}100%{opacity:0;translate:0 0 120px}}
+@keyframes tth{0%,56%{opacity:0}64%,93%{opacity:.85}100%{opacity:0}}
+@keyframes flw{to{stroke-dashoffset:-52}}
+@keyframes cA{0%{opacity:0}3%,41%{opacity:1}46%,100%{opacity:0}}
+@keyframes cB{0%,48%{opacity:0}54%,93%{opacity:1}100%{opacity:0}}
+@keyframes veil{0%{opacity:1}3%,96%{opacity:0}100%{opacity:1}}
+.sc3{position:relative;height:660px;overflow:hidden;perspective:1800px;perspective-origin:50% 36%}
+.w3{--k:1;position:absolute;left:50%;top:53%;width:720px;height:400px;margin:-200px 0 0 -360px;transform-style:preserve-3d;transform:rotateX(57deg) rotateZ(-32deg) scale3d(var(--k),var(--k),var(--k))}
+.w3 i,.w3 b{position:absolute;display:block}
+.gd{inset:-30px;border:1px solid rgba(90,162,255,.22);border-radius:8px;background:#090e18;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:40px 40px}
+.isl{width:260px;height:260px;border-radius:50%;transform:translateZ(1px);background:radial-gradient(circle,rgba(90,162,255,.42),rgba(90,162,255,.14) 45%,rgba(90,162,255,0) 70%);animation:isl 2.2s ease-in-out infinite alternate}
+.lit{inset:-30px;transform:translateZ(2px);border-radius:8px;background-color:rgba(40,80,160,.2);background-image:linear-gradient(rgba(143,188,255,.28) 1px,transparent 1px),linear-gradient(90deg,rgba(143,188,255,.28) 1px,transparent 1px);background-size:40px 40px;animation:lit 14s linear infinite}
+.lit svg{position:absolute;left:30px;top:30px;overflow:visible}
+.flw{animation:flw 1.2s linear infinite}
+.bx{transform-style:preserve-3d}
+.xh,.xv{left:0;top:0;transform-origin:0 0;box-sizing:border-box;border:1px solid rgba(190,215,255,.5)}
+.xh{transform:rotateX(90deg);background:linear-gradient(#4a74c0,#27437c)}.xv{transform:rotateZ(90deg) rotateX(90deg);background:linear-gradient(#35579a,#1b2f5a)}
+.xt{inset:0;background:#a9cbff;border:1px solid #e3eeff;box-sizing:border-box}
+.bm{left:0;top:-30px;width:460px;height:150px;transform-origin:0 0;transform:rotateZ(90deg) rotateX(90deg);background:linear-gradient(rgba(143,188,255,.75),rgba(143,188,255,.18) 30%,rgba(143,188,255,0));border-top:3px solid #e3eeff;opacity:0;animation:bm 14s linear infinite}
+.net{inset:10px;border:1.5px solid rgba(143,188,255,.75);border-radius:8px;background:rgba(61,139,255,.09);translate:0 0 120px;animation:net 14s ease-in-out infinite}
+.net svg{position:absolute;left:-10px;top:-10px;overflow:visible}
+.tth{width:3px;height:120px;margin-left:-1px;transform-origin:0 0;transform:rotateZ(32deg) rotateX(90deg);background:linear-gradient(rgba(207,226,255,.95),rgba(143,188,255,.15));animation:tth 14s linear infinite}
+.an{width:0;height:0;transform-style:preserve-3d}
+.pp{left:0;top:0;offset-rotate:0deg;offset-distance:100%;animation:pace 14s linear infinite}
+.sh{left:-9px;top:-5px;width:18px;height:10px;border-radius:50%;background:rgba(0,0,0,.55)}
+.fg{left:-13px;top:-46px;width:26px;height:46px;transform-origin:50% 100%;transform:rotateZ(32deg) rotateX(-90deg)}
+.big{transform:rotateZ(32deg) rotateX(-90deg) scale(1.35)}
+.fg .hd{left:7px;top:0;width:12px;height:12px;border-radius:50%;background:#f2f4f7}
+.fg .bd{left:6px;top:13px;width:14px;height:18px;border-radius:5px 5px 2px 2px;background:#f2f4f7}
+.fg .lg{top:30px;width:5px;height:16px;border-radius:2px;background:#f2f4f7;transform-origin:50% 0}
+.fg .l1{left:7px;animation:lgA 14s linear infinite}.fg .l2{left:14px;animation:lgB 14s linear infinite}
+.qb{left:-22px;top:-116px;width:44px;height:116px;transform-origin:50% 100%;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px);opacity:0;font:800 26px/1 Archivo,sans-serif;color:#ff8a5c;text-align:center}
+.qb1{margin-left:-13px;animation:qb1 14s linear infinite}.qb2{margin-left:15px;top:-124px;height:124px;animation:qb2 14s linear infinite}
+.blb{left:-26px;top:-118px;width:40px;height:118px;transform-origin:50% 100%;transform:rotateZ(32deg) rotateX(-90deg) translateZ(3px);animation:blb 14s linear infinite}
+.p1{offset-path:path('M166 129 L190 141 L162 157 L166 129');animation-delay:-0.0s}.p1 .blb{animation-delay:0.00s}.p2{offset-path:path('M406 104 L430 116 L402 132 L406 104');animation-delay:-0.7s}.p2 .blb{animation-delay:0.12s}.p3{offset-path:path('M651 149 L675 161 L647 177 L651 149');animation-delay:-1.4s}.p3 .blb{animation-delay:0.24s}.p4{offset-path:path('M261 334 L285 346 L257 362 L261 334');animation-delay:-2.1s}.p4 .blb{animation-delay:0.36s}.p5{offset-path:path('M546 339 L570 351 L542 367 L546 339');animation-delay:-2.8s}.p5 .blb{animation-delay:0.48s}
+.cA,.cB{position:absolute;left:24px;top:18px;z-index:2;max-width:min(470px,62%)}
+.cA{opacity:0;animation:cA 14s linear infinite}.cB{animation:cB 14s linear infinite}
+.veil{position:absolute;inset:0;z-index:1;background:#0b0f16;opacity:0;pointer-events:none;animation:veil 14s linear infinite}
+@media (min-width:1700px){.sc3{height:780px}.w3{--k:1.12}}
+@media (max-width:1359px){.sc3{height:600px}.w3{--k:.93}}
+@media (max-width:1199px){.sc3{height:540px}.w3{--k:.82}}
+@media (max-width:1059px){.sc3{height:480px}.w3{--k:.71}}
+@media (max-width:900px){.sc3{height:440px}.w3{--k:.6}}
+@media (max-width:720px){.sc3{height:400px}.w3{--k:.47}}
+@media (max-width:540px){.sc3{height:340px}.w3{--k:.35}}
+@media (max-width:420px){.sc3{height:300px}.w3{--k:.28}}
+@media (max-width:980px){.st3{position:relative;top:0;height:420px}.stk{scale:.62}.stp{min-height:0;padding:28px 0}}
+@media (min-height:2400px){.st3{position:relative;top:0}.stp{min-height:150px;padding:14px 0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.job{color:#8793a5}.job.on{color:#e9edf2}
+.ph{background-position:center;background-repeat:no-repeat;background-size:cover}.ph[data-fit=contain]{background-size:contain}.ph.ok{cursor:zoom-in}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
-<div class="layout">
+<div style="background: #080b10; color: #e9edf2; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6; overflow-x: clip">
 
-<aside>
-  <img class="photo" src="images/iac.jpg" alt="Jonnathan Axel Uribe Enríquez">
-  <h1>Jonnathan Axel Uribe Enríquez</h1>
-  <p class="role">Ingeniero de Herramentales<br>Responsable de Tool Room · Moldeo por Inyección</p>
-  <div class="contact">
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Guadalajara, Jalisco<br>Disponible para reubicación</span></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:axeluriben@gmail.com">axeluriben@gmail.com</a></div>
-  </div>
-  <nav id="nav">
-    <a href="#perfil">Perfil profesional</a>
-    <a href="#experiencia">Experiencia profesional</a>
-    <a href="#desarrollos">Desarrollos propios</a>
-    <a href="#formacion">Formación y certificaciones</a>
-    <a href="#competencias">Competencias técnicas</a>
-    <a href="#taller">Trabajo de taller</a>
-  </nav>
-  <a class="dl" href="CV_Jonnathan_Axel_Uribe_Enriquez.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Descargar CV en PDF</a>
-</aside>
-
-<main>
-
-<section class="sec" id="perfil">
-  <h2>Perfil profesional</h2>
-  <p class="par lead">Ingeniero de herramentales con más de quince años de trayectoria en el diseño, fabricación, reparación y gestión de moldes de inyección. Mi formación se construyó en el taller, en el maquinado CNC, la electroerosión, la soldadura y el ajuste de moldes, y hoy la aplico desde la responsabilidad del tool room de una planta de conectores de Molex en Guadalajara, donde respondo por la confiabilidad de los moldes en una operación continua de cuatro turnos y por el desarrollo de un equipo de técnicos especialistas.</p>
-  <p class="par">Complemento esa base con una licenciatura en Ciencias de la Computación y formación en inteligencia artificial, lo que me permite traducir el conocimiento del taller en sistemas de información que hoy sostienen el mantenimiento preventivo, la planeación y el análisis de fallas del área. Me comunico con fluidez en inglés con gerencia de planta e ingeniería corporativa, y tengo experiencia formando y evaluando técnicos como instructor de academia.</p>
-</section>
-
-<section class="sec" id="experiencia">
-  <h2>Experiencia profesional</h2>
-
-  <div class="job">
-    <div class="jh"><h3>Responsable de Tool Room (Tool Room Supervisor)</h3><span class="dt">Febrero 2025 a la fecha</span></div>
-    <p class="co">Molex, una empresa de Koch Industries · Planta Guadalajara</p>
-    <p class="par">Ingresé como ingeniero de diseño y en el transcurso de un año asumí sucesivamente la supervisión de turno, la ingeniería de tooling y, desde febrero de 2026, la dirección del taller de moldes. El puesto abarca el mantenimiento preventivo y correctivo, los cambios de número de parte, la gestión de refacciones, el presupuesto, la plantilla y el desarrollo del personal en los cuatro turnos.</p>
-    <ul class="acc">
-      <li>Establecí un modelo de gestión basado en datos: integré el historial de fallas, mantenimientos, quejas de calidad y tiempo muerto en una base de datos única del taller, sobre la cual se construyen hoy la junta diaria, las prioridades de reparación y los reportes a gerencia.</li>
-      <li>Estandaricé la ejecución del mantenimiento preventivo en los cuatro turnos mediante una aplicación desarrollada en planta que guía al técnico paso a paso y deja evidencia comparable entre intervenciones. Desde abril de 2026 el área opera de forma sostenida dentro de su meta interna de tiempo muerto.</li>
-      <li>Desarrollé un modelo de capacidad que convierte cambios de número de parte, mantenimientos y reparaciones en carga diaria por técnico; es el sustento técnico de la planeación semanal y de la propuesta de plantilla del área.</li>
-      <li>Conduzco el análisis de causa raíz de los moldes de mayor incidencia, integrando datos de proceso (RJG e-DART), quejas de cliente y revisión de diseño en CAD, y presento conclusiones y planes de acción en inglés a la gerencia de planta y a ingeniería corporativa en Asia.</li>
-      <li>Diseñé la matriz de habilidades por tarea y el perfil de egreso de la academia técnica del taller, que hoy orientan la evaluación y el plan de desarrollo de cada técnico.</li>
-    </ul>
-    <p class="path"><b>Trayectoria en la planta:</b> Ingeniero de diseño · Supervisor de turno · Ingeniero de tooling · Responsable de tool room</p>
-  </div>
-
-  <div class="job">
-    <div class="jh"><h3>Moldmaker e Instructor de la Academia de Moldeo</h3><span class="dt">2020 a febrero 2025</span></div>
-    <p class="co">TE Connectivity (antes Tyco Electronics) · Hermosillo, Sonora</p>
-    <p class="par">Técnico especialista en reparación, mejora y cambios de configuración de moldes de inyección para conectores. Por mi desempeño fui designado instructor de la Academia de Moldeo de la planta.</p>
-    <ul class="acc">
-      <li>Diseñé e impartí el programa de entrenamiento de la segunda generación de la Academia de Moldeo, incluida la evaluación de los técnicos contra un perfil de egreso definido.</li>
-      <li>Participé, junto con el área de AMT, en el desarrollo de una celda de inspección con robot y visión artificial para verificar el armado correcto del molde antes de su arranque en prensa.</li>
-      <li>Recibí el ECE Star Award (Gold Tier) por la contribución de ideas de mejora en el equipo de "Las 500 de Hermosillo", y fui seleccionado como integrante clave del Kaizen Event "Broken Insert" para reducir el tiempo caído por insertos quebrados.</li>
-    </ul>
-  </div>
-
-  <div class="job">
-    <div class="jh"><h3>Técnico de Tool Room, Cambios de Ingeniería</h3><span class="dt">2014 a 2020</span></div>
-    <p class="co">IAC Group · Hermosillo, Sonora</p>
-    <p class="par">Responsable de identificar oportunidades de mejora en moldes y componentes de una planta automotriz y de ejecutar la modificación completa: diseño, maquinado, ajuste y validación en prensa.</p>
-    <ul class="acc">
-      <li>Reparaciones de alta precisión con electrodos de grafito, electroerosión de cavidades y costillas, insertos de acero P20 con ajuste de −0.001", recubrimiento con soldadura TIG y remaquinado en CNC.</li>
-      <li>Mantenimiento y reparación de sistemas de hot runner; maquinado CNC de componentes de acero D2 para estampado, con corte por hilo y tratamiento térmico.</li>
-    </ul>
-  </div>
-
-  <div class="job">
-    <div class="jh"><h3>Diseño CAD/CAM y Programación CNC</h3><span class="dt">2010 a 2014</span></div>
-    <p class="co">SEMAPRE, hoy Semprec · Hermosillo, Sonora</p>
-    <p class="par">Diseño de componentes para moldes de inyección, programación CNC, preparación de máquina y soporte técnico en piso.</p>
-  </div>
-</section>
-
-<section class="sec" id="desarrollos">
-  <h2>Desarrollos propios en operación</h2>
-  <p class="par">Sistemas diseñados y programados por mí en SQL Server, C#, Python y JavaScript para la gestión del tool room de Molex Guadalajara. Cada uno responde a un problema concreto del taller y está en uso diario por técnicos, supervisores y gerencia.</p>
-  <dl class="sys">
-    <dt>Base de datos del taller</dt><dd>Esquema propio de mantenimiento con servicios en C# para fallas, quejas de calidad, scrap, mantenimiento preventivo y tiempo muerto. Es la fuente única de información del área.</dd>
-    <dt>Tableros del Tool Room</dt><dd>Fallas por molde, confiabilidad (MTBF/MTTR), tiempo muerto contra meta, quejas de calidad y scrap; son la base de la junta diaria.</dd>
-    <dt>Mantenimiento preventivo digital</dt><dd>Autoevaluación del molde y guía paso a paso para el técnico en las cinco etapas del mantenimiento, con evidencia comparable entre intervenciones.</dd>
-    <dt>Aplicación de cambios de número de parte</dt><dd>Señala sobre el plano los componentes que entran y salen en cada cambio, con un catálogo de zonas por molde.</dd>
-    <dt>Planeador con validación de mantenimiento</dt><dd>Valida cada orden contra el estado de mantenimiento y la vida restante del molde, y anticipa planes que no podrían ejecutarse en piso.</dd>
-    <dt>Modelo de capacidad y plantilla</dt><dd>Convierte cambios, mantenimientos y reparaciones en carga diaria por técnico y deriva la plantilla necesaria a partir de las horas máquina.</dd>
-    <dt>Bitácora y matriz de habilidades</dt><dd>Desempeño por técnico y supervisor, habilidades por tarea y seguimiento de retornos, como base del plan de desarrollo individual.</dd>
-    <dt>Visión por computadora</dt><dd>Validación del armado del molde y detección de anomalías en pieza con modelos de visión (YOLO), con el mismo criterio de inspección en los cuatro turnos.</dd>
-  </dl>
-
-  <h4 class="sub">Inspección de moldes por visión artificial</h4>
-  <p class="co" style="margin-top:4px">TE Connectivity, Hermosillo · Desarrollado en conjunto con el área de AMT</p>
-  <div class="vis">
-    <div>
-      <p class="par" style="margin-top:12px">Durante el cambio de configuración de un molde, distinguir entre componentes de geometría casi idéntica depende del criterio del técnico. Un armado incorrecto que no se detecta a tiempo termina en colisión al arrancar la prensa o, en el mejor de los casos, en scrap y queja de cliente. Este proyecto aplica la inspección por visión un paso antes que los sistemas convencionales: sobre el molde armado y no sobre la pieza producida.</p>
-      <p class="par">El enfoque principal se basa en fotometría estereoscópica. Se capturan varias imágenes del molde bajo distintas condiciones de iluminación, se calculan las normales de superficie y se reconstruye la topografía del ensamble para compararla contra la configuración esperada. Al no depender de una red neuronal, el resultado es interpretable y puede ajustarse en piso.</p>
-      <p class="par">Como alternativas se evaluaron redes convolucionales con aumento de datos y template matching, que se combinan según el tipo de componente a verificar. La celda utiliza un robot con cámara y escáner 3D y notifica al técnico antes de que el molde se envíe a prensa.</p>
-    </div>
-    <div>
-      <figure data-img="images/robot3.jpg"><img src="images/robot3.jpg" alt="Celda de inspección con robot, cámara y escáner 3D" loading="lazy"><figcaption>Celda de inspección: robot con cámara y escáner 3D</figcaption></figure>
-      <figure data-img="images/roboto.gif"><img src="images/roboto.gif" alt="Secuencia de inspección sobre molde ensamblado" loading="lazy"><figcaption>Secuencia de inspección sobre molde ensamblado</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="formacion">
-  <h2>Formación y certificaciones</h2>
-  <div class="edu">
-    <b>Licenciatura en Ciencias de la Computación</b>
-    <p>Universidad de Sonora. Formación en inteligencia artificial y aprendizaje automático con el Dr. Julio Waissman.</p>
-  </div>
-
-  <h4 class="mini">Certificaciones</h4>
-  <div class="entries">
-    <div class="entry"><div><b>Fundamentos de Moldeo por Inyección Sistemático</b> <span class="src">· RJG Academy, impartido en TE Connectivity</span><button class="see" data-img="images/rjg.jpeg">Ver constancia</button></div><span class="dt">Octubre 2023</span></div>
-    <div class="entry"><div><b>Neural Networks and Deep Learning</b> <span class="src">· DeepLearning.AI, Coursera</span><button class="see" data-img="images/neural.png">Ver constancia</button><a class="see" href="https://coursera.org/share/3de65404a788978506fb458b29b35232" target="_blank" rel="noopener">Verificar</a></div><span class="dt">Julio 2020</span></div>
-    <div class="entry"><div><b>Sequence Models</b> <span class="src">· DeepLearning.AI, Coursera</span><button class="see" data-img="images/sequence.png">Ver constancia</button><a class="see" href="https://coursera.org/share/871790acd412e1f264d943d61d77b13d" target="_blank" rel="noopener">Verificar</a></div><span class="dt">Junio 2020</span></div>
-    <div class="entry"><div><b>Convolutional Neural Networks</b> <span class="src">· DeepLearning.AI, Coursera</span><button class="see" data-img="images/convo.png">Ver constancia</button><a class="see" href="https://coursera.org/share/c8a99ff6f577d34fd3516dad40e2c690" target="_blank" rel="noopener">Verificar</a></div><span class="dt">Abril 2020</span></div>
-    <div class="entry"><div><b>R Programming</b> <span class="src">· Johns Hopkins University, Coursera · aprobado con distinción</span><button class="see" data-img="images/programming.png">Ver constancia</button><a class="see" href="https://coursera.org/share/0905b60185ca77ae46c87566cf40fafa" target="_blank" rel="noopener">Verificar</a></div><span class="dt">Enero 2016</span></div>
-    <div class="entry"><div><b>The Data Scientist’s Toolbox</b> <span class="src">· Johns Hopkins University, Coursera · aprobado con distinción</span><button class="see" data-img="images/toolbox.png">Ver constancia</button><a class="see" href="https://coursera.org/share/f37c0324238ea4926a417b97dcb64d2b" target="_blank" rel="noopener">Verificar</a></div><span class="dt">Julio 2015</span></div>
-  </div>
-
-  <h4 class="mini">Reconocimientos y participación académica</h4>
-  <div class="entries">
-    <div class="entry"><div><b>ECE Star Award, Gold Tier</b> <span class="src">· TE Connectivity, Hermosillo</span><button class="see" data-img="images/estrella.jpg">Ver constancia</button></div><span class="dt"></span><p class="note">Por la contribución de ideas de mejora a los indicadores del equipo de "Las 500 de Hermosillo".</p></div>
-    <div class="entry"><div><b>Kaizen Event "Broken Insert"</b> <span class="src">· TE Connectivity, planta Empalme</span><button class="see" data-img="images/kaizen.jpeg">Ver documento</button></div><span class="dt">Julio 2022</span><p class="note">Seleccionado como integrante clave del evento enfocado en reducir el tiempo caído por insertos quebrados en moldeo.</p></div>
-    <div class="entry"><div><b>Instructor de la Academia de Moldeo, segunda generación</b> <span class="src">· TE Connectivity, Hermosillo</span><button class="see" data-img="images/udemy.jpeg">Ver fotografía</button></div><span class="dt"></span><p class="note">Programa de entrenamiento y evaluación de técnicos con perfil de egreso definido.</p></div>
-    <div class="entry"><div><b>Ponente: "Ciencia de datos en la Dark Web"</b> <span class="src">· Universidad de Sonora</span><button class="see" data-img="images/certificado.jpg">Ver constancia</button><a class="see" href="https://semana.mat.uson.mx/semanaxxx/" target="_blank" rel="noopener">Evento</a></div><span class="dt">Marzo 2020</span><p class="note">30 Semana Nacional de Investigación y Docencia en Matemáticas, Hermosillo, Sonora.</p></div>
-  </div>
-
-  <h4 class="mini">Trabajos de análisis de datos</h4>
-  <p class="par" style="margin-top:0">Antecedente técnico de los sistemas del taller: modelos supervisados y no supervisados aplicados a datos reales, desarrollados en Python.</p>
-  <div class="nb">
-    <div><span>Aprendizaje supervisado: regresión lineal y árbol de regresión</span><a href="https://nbviewer.jupyter.org/github/axeluriben/axeluriben.github.io/blob/95272c4ac8f30bd177a170cde664663f9f7619fb/regtree.ipynb" target="_blank" rel="noopener">Ver notebook</a></div>
-    <div><span>Aprendizaje no supervisado: clustering</span><a href="https://nbviewer.jupyter.org/github/axeluriben/axeluriben.github.io/blob/master/regression.ipynb" target="_blank" rel="noopener">Ver notebook</a></div>
-  </div>
-</section>
-
-<section class="sec" id="competencias">
-  <h2>Competencias técnicas</h2>
-  <div class="skills">
-    <p><b>Moldes y proceso.</b> Mantenimiento y overhaul de moldes de inyección, hot runner (Husky Altanium Neo5), RJG e-DART, moldeo científico y diseño de experimentos, metodologías 8D, Kaizen y PDCA.</p>
-    <p><b>Manufactura.</b> Maquinado CNC (Haas VF-2 y VF-3, Kitamura, Makino, Chevalier, Viwa), electroerosión de penetración e hilo, maquinado convencional en torno, fresadora y rectificadora, soldadura TIG, micro TIG y láser en aceros D2, P20 y aluminio, soldadura eléctrica, interpretación de planos y metrología dimensional.</p>
-    <p><b>Diseño y sistemas.</b> SolidWorks, Creo Parametric, MasterCAM, VISI y AutoCAD; SQL Server, C# ASP.NET, Python y JavaScript; visión por computadora (YOLO, redes convolucionales); SAP, Opcenter y Power Automate.</p>
-    <p><b>Gestión.</b> Dirección de equipos multiturno en operación continua, presupuesto y plantilla, matriz de habilidades, análisis de brechas y planes de acción con responsable y fecha.</p>
-    <p><b>Idiomas.</b> Español nativo. Inglés profesional: lectura técnica, reportes y presentaciones ante gerencia e ingeniería corporativa.</p>
-  </div>
-</section>
-
-<section class="sec" id="taller">
-  <h2>Trabajo de taller</h2>
-  <p class="par">Registro fotográfico de trabajos realizados personalmente en piso, agrupados por proceso. Seleccione una imagen para verla completa.</p>
-
-  <div class="grp">
-    <h3>Maquinado CNC de pieza para estampado</h3>
-    <p class="gd">Acero D2 · tres preparaciones · Haas VF-2</p>
-    <div class="thumbs" data-imgs="pppprimero.jpg,segundo.png,tercero.png,cuarto.png"></div>
-  </div>
-  <div class="grp">
-    <h3>Maquinado CNC, corte por hilo y tratamiento térmico</h3>
-    <p class="gd">Acero D2 · una preparación · Haas VF-2 · contorno por hilo</p>
-    <div class="thumbs" data-imgs="est2.png,tt1.jpg,tt2.jpg"></div>
-  </div>
-  <div class="grp">
-    <h3>Reparación de molde: CNC, electroerosión y soldadura TIG</h3>
-    <p class="gd">Electrodo de grafito · electroerosión de cavidad · inserto P20 con ajuste de −0.001" · soldadura de sujeción · pulido · ajuste de parte móvil</p>
-    <div class="thumbs" data-imgs="ele1.jpg,ele2.jpg,ele3.jpg,ele4.jpg,ele7.jpg,ele8.jpg,ele9.jpg"></div>
-  </div>
-  <div class="grp">
-    <h3>Reparación de molde: inserto nuevo con costillas</h3>
-    <p class="gd">Electrodo de grafito · inserto P20 maquinado en CNC · barrenos de sujeción · electroerosión de costillas</p>
-    <div class="thumbs" data-imgs="repa12.jpg,repa13.jpg,repa14.jpg,repa15.jpg,repa5.jpg,repa6.jpg,repa16.jpg,repa8.jpg,repa9.jpg,repa10.jpg"></div>
-  </div>
-  <div class="grp">
-    <h3>Reparación de molde: recubrimiento y ajuste de sello</h3>
-    <p class="gd">Recubrimiento con soldadura · desbaste en CNC · pulido manual · ajuste de sello</p>
-    <div class="thumbs" data-imgs="r1.jpg,r2.jpg,r3.jpg,r4.jpg,r5.jpg,r6.jpg"></div>
-  </div>
-  <div class="grp">
-    <h3>Maquinados diversos</h3>
-    <p class="gd">Piezas de acero y aluminio a plano para distintas aplicaciones</p>
-    <div class="thumbs" data-imgs="m1.jpg,m2.jpg,m3.jpg,m4.jpg,m5.jpg,muchas1.jpg,muchas3.png,muchas4.jpg,muchas%205.jpg"></div>
-  </div>
-  <div class="grp">
-    <h3>Soldadura</h3>
-    <p class="gd">Aplicación de soldadura en componentes de molde y fixtures</p>
-    <div class="thumbs" data-imgs="ss1.jpg,ss2.jpg,ss3.jpg,latas2.png"></div>
-  </div>
-</section>
-
-<footer>© <span id="yr"></span> Jonnathan Axel Uribe Enríquez · <a href="mailto:axeluriben@gmail.com">axeluriben@gmail.com</a></footer>
-
-</main>
+<header style="padding: 28px clamp(20px, 5vw, 80px) 88px; border-bottom: 1px solid rgba(255,255,255,.12); background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 72px 72px">
+<nav class="in" style="display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .04em; text-transform: uppercase">
+<a href="#inicio" style="text-decoration: none; font-family: Archivo, sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0; text-transform: none">Axel Uribe</a>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 28px">
+<a href="#enfoque" style="text-decoration: none; padding: 12px 0">Enfoque</a>
+<a href="#metodo" style="text-decoration: none; padding: 12px 0">Método</a>
+<a href="#trayectoria" style="text-decoration: none; padding: 12px 0">Trayectoria</a>
+<a href="#sistemas" style="text-decoration: none; padding: 12px 0">Sistemas</a>
+<a href="#certificados" style="text-decoration: none; padding: 12px 0">Certificados</a>
+<a href="#contacto" style="text-decoration: none; padding: 12px 0; color: #5aa2ff">Contacto</a>
 </div>
+</nav>
+<div id="inicio" style="margin-top: 64px">
+<p class="in" style="margin: 0 0 36px; display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: baseline"><span style="font-family: Archivo, sans-serif; font-weight: 600; font-size: clamp(20px, 1.8vw, 26px); letter-spacing: -.01em">Jonnathan Axel Uribe Enríquez</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #5aa2ff">Digital Infrastructure Architect</span></p>
+<div id="enfoque">
+<p class="lb in" style="margin-bottom: 18px">01 · Enfoque</p>
+<p class="in d1" style="margin: 0; max-width: 1180px; font-family: Archivo, sans-serif; font-weight: 600; font-size: clamp(26px, 2.9vw, 42px); line-height: 1.24; letter-spacing: -.015em">El enfoque profesional que tomo se ubica en la intersección entre la tecnología, la ingeniería y las necesidades operativas del negocio.</p>
+<div class="in d2" style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 24px 72px; border-top: 1px solid rgba(255,255,255,.14); padding-top: 28px">
+<p style="margin: 0; flex: 1 1 380px; min-width: 0; font-size: 18px; line-height: 1.6; color: #c9d2de">La experiencia en distintos entornos y responsabilidades me ha permitido desarrollar una visión que combina el conocimiento técnico con una comprensión práctica de los procesos, los desafíos y las limitaciones de la industria.</p>
+<p style="margin: 0; flex: 1 1 380px; min-width: 0; font-size: 18px; line-height: 1.6; color: #c9d2de">Desde esta perspectiva, busco plantear soluciones de infraestructura digital que no solo respondan a las necesidades tecnológicas, sino que también sean viables dentro del contexto organizacional, considerando los recursos, las capacidades y los objetivos del negocio.</p>
+</div>
+</div>
+</div>
+<div style="margin-top: 112px">
+<h1 class="rv" style="margin: 0; max-width: 1280px; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(34px, 5.6vw, 88px); line-height: 1; letter-spacing: -.035em; text-wrap: balance">Una operación de manufactura es <span style="color: #5aa2ff">demasiado compleja</span> para entenderla desde un solo puesto.</h1>
+</div>
+<div class="in d2" style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 20px 72px; align-items: flex-end; justify-content: space-between">
+<p style="margin: 0; flex: 1 1 420px; max-width: 900px; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.45; color: #c9d2de">Cada área ve su parte y nadie ve el conjunto. La infraestructura digital tiene una función: reunir lo que ocurre, expresarlo en <b style="color: #e9edf2">términos sencillos</b> y dejar a la vista las <b style="color: #e9edf2">brechas entre lo planeado y lo real</b>.</p>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .04em; color: #9aa7b8">Disponible para reubicación · Español e inglés</p>
+</div>
+<div class="in d3 sc3" style="margin-top: 56px; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; background: #0b0f16">
+<div class="cA"><h2 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 600; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.2; letter-spacing: -.01em; color: #e9edf2">Enfoque reactivo</h2><p style="margin: 4px 0 0; font-size: clamp(13px, 1.1vw, 15px); line-height: 1.4; color: #9aa7b8">Sin ver el conjunto, cada decisión responde a lo inmediato.</p></div>
+<div class="cB"><h2 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 600; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.2; letter-spacing: -.01em; color: #5aa2ff">Perspectiva para decidir</h2><p style="margin: 4px 0 0; font-size: clamp(13px, 1.1vw, 15px); line-height: 1.4; color: #9aa7b8">La infraestructura digital reduce la complejidad de la operación a términos sencillos: el camino se comprende antes de recorrerlo.</p></div>
+<div class="w3" role="img" aria-label="Tablero en tres dimensiones de una operación con cinco áreas. Al inicio cada persona alumbra solo su área y el resto queda a oscuras. Después una franja de luz recorre el tablero, se iluminan las conexiones entre áreas y una capa digital las une a todas.">
+<i class="gd"></i>
+<i class="isl" style="left: -10px; top: -35px; animation-delay: -0.0s"></i><i class="isl" style="left: 230px; top: -60px; animation-delay: -0.5s"></i><i class="isl" style="left: 475px; top: -15px; animation-delay: -1.0s"></i><i class="isl" style="left: 85px; top: 170px; animation-delay: -1.5s"></i><i class="isl" style="left: 370px; top: 175px; animation-delay: -2.0s"></i>
+<i class="lit"><svg width="720" height="400" viewBox="0 0 720 400" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M120 95L360 95L360 70M360 70L605 70L605 115M120 95L215 95L215 300M360 70L500 70L500 305M215 300L500 300L500 305M605 115L500 115L500 305M360 70L215 70L215 300" stroke="rgba(90,162,255,.45)" stroke-width="10"></path><path class="flw" d="M120 95L360 95L360 70M360 70L605 70L605 115M120 95L215 95L215 300M360 70L500 70L500 305M215 300L500 300L500 305M605 115L500 115L500 305M360 70L215 70L215 300" stroke="#cfe2ff" stroke-width="3.5" stroke-dasharray="14 38"></path></svg></i>
+<i class="bx " style="left: 74px; top: 55px; width: 40px; height: 40px"><b class="xh" style="width: 40px; height: 70px"></b><b class="xh" style="top: 40px; width: 40px; height: 70px"></b><b class="xv" style="width: 40px; height: 70px"></b><b class="xv" style="left: 40px; width: 40px; height: 70px"></b><b class="xt" style="transform: translateZ(70px)"></b></i><i class="bx " style="left: 122px; top: 47px; width: 34px; height: 46px"><b class="xh" style="width: 34px; height: 40px"></b><b class="xh" style="top: 46px; width: 34px; height: 40px"></b><b class="xv" style="width: 46px; height: 40px"></b><b class="xv" style="left: 34px; width: 46px; height: 40px"></b><b class="xt" style="transform: translateZ(40px)"></b></i><i class="bx " style="left: 90px; top: 103px; width: 56px; height: 30px"><b class="xh" style="width: 56px; height: 34px"></b><b class="xh" style="top: 30px; width: 56px; height: 34px"></b><b class="xv" style="width: 30px; height: 34px"></b><b class="xv" style="left: 56px; width: 30px; height: 34px"></b><b class="xt" style="transform: translateZ(34px)"></b></i><i class="bx " style="left: 314px; top: 30px; width: 40px; height: 40px"><b class="xh" style="width: 40px; height: 70px"></b><b class="xh" style="top: 40px; width: 40px; height: 70px"></b><b class="xv" style="width: 40px; height: 70px"></b><b class="xv" style="left: 40px; width: 40px; height: 70px"></b><b class="xt" style="transform: translateZ(70px)"></b></i><i class="bx " style="left: 362px; top: 22px; width: 34px; height: 46px"><b class="xh" style="width: 34px; height: 52px"></b><b class="xh" style="top: 46px; width: 34px; height: 52px"></b><b class="xv" style="width: 46px; height: 52px"></b><b class="xv" style="left: 34px; width: 46px; height: 52px"></b><b class="xt" style="transform: translateZ(52px)"></b></i><i class="bx " style="left: 330px; top: 78px; width: 56px; height: 30px"><b class="xh" style="width: 56px; height: 24px"></b><b class="xh" style="top: 30px; width: 56px; height: 24px"></b><b class="xv" style="width: 30px; height: 24px"></b><b class="xv" style="left: 56px; width: 30px; height: 24px"></b><b class="xt" style="transform: translateZ(24px)"></b></i><i class="bx " style="left: 559px; top: 75px; width: 40px; height: 40px"><b class="xh" style="width: 40px; height: 58px"></b><b class="xh" style="top: 40px; width: 40px; height: 58px"></b><b class="xv" style="width: 40px; height: 58px"></b><b class="xv" style="left: 40px; width: 40px; height: 58px"></b><b class="xt" style="transform: translateZ(58px)"></b></i><i class="bx " style="left: 607px; top: 67px; width: 34px; height: 46px"><b class="xh" style="width: 34px; height: 30px"></b><b class="xh" style="top: 46px; width: 34px; height: 30px"></b><b class="xv" style="width: 46px; height: 30px"></b><b class="xv" style="left: 34px; width: 46px; height: 30px"></b><b class="xt" style="transform: translateZ(30px)"></b></i><i class="bx " style="left: 575px; top: 123px; width: 56px; height: 30px"><b class="xh" style="width: 56px; height: 24px"></b><b class="xh" style="top: 30px; width: 56px; height: 24px"></b><b class="xv" style="width: 30px; height: 24px"></b><b class="xv" style="left: 56px; width: 30px; height: 24px"></b><b class="xt" style="transform: translateZ(24px)"></b></i><i class="bx " style="left: 169px; top: 260px; width: 40px; height: 40px"><b class="xh" style="width: 40px; height: 44px"></b><b class="xh" style="top: 40px; width: 40px; height: 44px"></b><b class="xv" style="width: 40px; height: 44px"></b><b class="xv" style="left: 40px; width: 40px; height: 44px"></b><b class="xt" style="transform: translateZ(44px)"></b></i><i class="bx " style="left: 217px; top: 252px; width: 34px; height: 46px"><b class="xh" style="width: 34px; height: 30px"></b><b class="xh" style="top: 46px; width: 34px; height: 30px"></b><b class="xv" style="width: 46px; height: 30px"></b><b class="xv" style="left: 34px; width: 46px; height: 30px"></b><b class="xt" style="transform: translateZ(30px)"></b></i><i class="bx " style="left: 185px; top: 308px; width: 56px; height: 30px"><b class="xh" style="width: 56px; height: 34px"></b><b class="xh" style="top: 30px; width: 56px; height: 34px"></b><b class="xv" style="width: 30px; height: 34px"></b><b class="xv" style="left: 56px; width: 30px; height: 34px"></b><b class="xt" style="transform: translateZ(34px)"></b></i><i class="bx " style="left: 454px; top: 265px; width: 40px; height: 40px"><b class="xh" style="width: 40px; height: 58px"></b><b class="xh" style="top: 40px; width: 40px; height: 58px"></b><b class="xv" style="width: 40px; height: 58px"></b><b class="xv" style="left: 40px; width: 40px; height: 58px"></b><b class="xt" style="transform: translateZ(58px)"></b></i><i class="bx " style="left: 502px; top: 257px; width: 34px; height: 46px"><b class="xh" style="width: 34px; height: 30px"></b><b class="xh" style="top: 46px; width: 34px; height: 30px"></b><b class="xv" style="width: 46px; height: 30px"></b><b class="xv" style="left: 34px; width: 46px; height: 30px"></b><b class="xt" style="transform: translateZ(30px)"></b></i><i class="bx " style="left: 470px; top: 313px; width: 56px; height: 30px"><b class="xh" style="width: 56px; height: 34px"></b><b class="xh" style="top: 30px; width: 56px; height: 34px"></b><b class="xv" style="width: 30px; height: 34px"></b><b class="xv" style="left: 56px; width: 30px; height: 34px"></b><b class="xt" style="transform: translateZ(34px)"></b></i>
+<i class="an pp p1"><b class="sh"></b><b class="fg big"><b class="hd"></b><b class="bd"></b><b class="lg l1"></b><b class="lg l2"></b></b><b class="qb qb1">?</b><b class="qb qb2">?</b><b class="blb"><svg width="40" height="45" viewBox="-5 -5 40 44" aria-hidden="true"><circle cx="15" cy="15" r="19" fill="rgba(255,210,87,.16)"></circle><g stroke="#ffd257" stroke-width="2" stroke-linecap="round"><path d="M15 1v3M4 6l2 2M26 6l-2 2M1 16h3M26 16h3"></path></g><path d="M15 7a8 8 0 0 0-5 14.2V24h10v-2.8A8 8 0 0 0 15 7z" fill="#ffd257"></path><rect x="11" y="26" width="8" height="2.6" rx="1.3" fill="#c9d2de"></rect><rect x="12" y="30" width="6" height="2.6" rx="1.3" fill="#c9d2de"></rect></svg></b></i><i class="an pp p2"><b class="sh"></b><b class="fg big"><b class="hd"></b><b class="bd"></b><b class="lg l1"></b><b class="lg l2"></b></b><b class="qb qb1">?</b><b class="qb qb2">?</b><b class="blb"><svg width="40" height="45" viewBox="-5 -5 40 44" aria-hidden="true"><circle cx="15" cy="15" r="19" fill="rgba(255,210,87,.16)"></circle><g stroke="#ffd257" stroke-width="2" stroke-linecap="round"><path d="M15 1v3M4 6l2 2M26 6l-2 2M1 16h3M26 16h3"></path></g><path d="M15 7a8 8 0 0 0-5 14.2V24h10v-2.8A8 8 0 0 0 15 7z" fill="#ffd257"></path><rect x="11" y="26" width="8" height="2.6" rx="1.3" fill="#c9d2de"></rect><rect x="12" y="30" width="6" height="2.6" rx="1.3" fill="#c9d2de"></rect></svg></b></i><i class="an pp p3"><b class="sh"></b><b class="fg big"><b class="hd"></b><b class="bd"></b><b class="lg l1"></b><b class="lg l2"></b></b><b class="qb qb1">?</b><b class="qb qb2">?</b><b class="blb"><svg width="40" height="45" viewBox="-5 -5 40 44" aria-hidden="true"><circle cx="15" cy="15" r="19" fill="rgba(255,210,87,.16)"></circle><g stroke="#ffd257" stroke-width="2" stroke-linecap="round"><path d="M15 1v3M4 6l2 2M26 6l-2 2M1 16h3M26 16h3"></path></g><path d="M15 7a8 8 0 0 0-5 14.2V24h10v-2.8A8 8 0 0 0 15 7z" fill="#ffd257"></path><rect x="11" y="26" width="8" height="2.6" rx="1.3" fill="#c9d2de"></rect><rect x="12" y="30" width="6" height="2.6" rx="1.3" fill="#c9d2de"></rect></svg></b></i><i class="an pp p4"><b class="sh"></b><b class="fg big"><b class="hd"></b><b class="bd"></b><b class="lg l1"></b><b class="lg l2"></b></b><b class="qb qb1">?</b><b class="qb qb2">?</b><b class="blb"><svg width="40" height="45" viewBox="-5 -5 40 44" aria-hidden="true"><circle cx="15" cy="15" r="19" fill="rgba(255,210,87,.16)"></circle><g stroke="#ffd257" stroke-width="2" stroke-linecap="round"><path d="M15 1v3M4 6l2 2M26 6l-2 2M1 16h3M26 16h3"></path></g><path d="M15 7a8 8 0 0 0-5 14.2V24h10v-2.8A8 8 0 0 0 15 7z" fill="#ffd257"></path><rect x="11" y="26" width="8" height="2.6" rx="1.3" fill="#c9d2de"></rect><rect x="12" y="30" width="6" height="2.6" rx="1.3" fill="#c9d2de"></rect></svg></b></i><i class="an pp p5"><b class="sh"></b><b class="fg big"><b class="hd"></b><b class="bd"></b><b class="lg l1"></b><b class="lg l2"></b></b><b class="qb qb1">?</b><b class="qb qb2">?</b><b class="blb"><svg width="40" height="45" viewBox="-5 -5 40 44" aria-hidden="true"><circle cx="15" cy="15" r="19" fill="rgba(255,210,87,.16)"></circle><g stroke="#ffd257" stroke-width="2" stroke-linecap="round"><path d="M15 1v3M4 6l2 2M26 6l-2 2M1 16h3M26 16h3"></path></g><path d="M15 7a8 8 0 0 0-5 14.2V24h10v-2.8A8 8 0 0 0 15 7z" fill="#ffd257"></path><rect x="11" y="26" width="8" height="2.6" rx="1.3" fill="#c9d2de"></rect><rect x="12" y="30" width="6" height="2.6" rx="1.3" fill="#c9d2de"></rect></svg></b></i>
+<b class="tth" style="left: 120px; top: 95px"></b><b class="tth" style="left: 360px; top: 70px"></b><b class="tth" style="left: 605px; top: 115px"></b><b class="tth" style="left: 215px; top: 300px"></b><b class="tth" style="left: 500px; top: 305px"></b>
+<i class="bm"></i>
+<i class="net"><svg width="720" height="400" viewBox="0 0 720 400" aria-hidden="true" fill="none"><path d="M360 195L120 95M360 195L360 70M360 195L605 115M360 195L215 300M360 195L500 305" stroke="#8fbcff" stroke-width="2.5" stroke-dasharray="6 7"></path><circle cx="120" cy="95" r="13" fill="#0b1220" stroke="#8fbcff" stroke-width="3"></circle><circle cx="120" cy="95" r="5" fill="#cfe2ff"></circle><circle cx="360" cy="70" r="13" fill="#0b1220" stroke="#8fbcff" stroke-width="3"></circle><circle cx="360" cy="70" r="5" fill="#cfe2ff"></circle><circle cx="605" cy="115" r="13" fill="#0b1220" stroke="#8fbcff" stroke-width="3"></circle><circle cx="605" cy="115" r="5" fill="#cfe2ff"></circle><circle cx="215" cy="300" r="13" fill="#0b1220" stroke="#8fbcff" stroke-width="3"></circle><circle cx="215" cy="300" r="5" fill="#cfe2ff"></circle><circle cx="500" cy="305" r="13" fill="#0b1220" stroke="#8fbcff" stroke-width="3"></circle><circle cx="500" cy="305" r="5" fill="#cfe2ff"></circle><circle cx="360" cy="195" r="22" fill="#12264d" stroke="#ffd257" stroke-width="4"></circle><circle cx="360" cy="195" r="8" fill="#ffd257"></circle></svg></i>
+</div>
+<div class="veil"></div>
+</div>
+</header>
 
-<div class="lb" id="lb"><img id="lbimg" alt=""></div>
+<section id="metodo" style="padding: 140px clamp(20px, 5vw, 80px) 0">
+<p class="lb rv" style="margin-bottom: 12px">02 · Método</p>
+<h2 class="rv" style="margin: 0; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(34px, 4.6vw, 68px); line-height: 1; letter-spacing: -.03em">De la complejidad a términos sencillos</h2>
+<div class="msec" style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 0 72px">
+<div style="flex: 1 1 460px; min-width: 0">
+<div class="st3" role="img" aria-label="Gráfico en tres dimensiones que cambia con cada paso: datos dispersos que se concentran y se apilan, barras simples, la diferencia contra el nivel objetivo y las barras que alcanzan el objetivo con la ruta trazada.">
+<div class="stk">
+<i class="gr"></i>
+<svg class="tgl mt" viewBox="0 0 320 320" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 320px; height: 320px; transform: translateZ(1px)" fill="none" stroke="#8a98b0" stroke-width="1.4"><path d="M120 12 L150 167 L22 119 L107 213 L307 63 L33 86 L121 238 L144 16 L180 163 L209 49 L50 58 L118 136 L19 200 L202 244 L77 259 L306 81"></path></svg>
+<i style="inset: 0; transform-style: preserve-3d"><i class="tl mt"></i><i class="tl mt"></i><i class="tl mt"></i><i class="tl mt"></i><i class="tl mt"></i><i class="tl mt"></i><i class="tl mt"></i><i class="tl mt"></i><i class="tl mt"></i><i class="tl mt"></i><i class="tl mt"></i><i class="tl mt"></i><i class="tl mt"></i><i class="tl mt"></i><i class="tl mt"></i><i class="tl mt"></i><i class="tl mt"></i><i class="tl mt"></i><i class="tl mt"></i><i class="tl mt"></i><i class="tl mt"></i><i class="tl mt"></i><i class="tl mt"></i><i class="tl mt"></i></i>
+<i class="bar b1"><b class="fh mt"></b><b class="fh fs mt"></b><b class="fv mt"></b><b class="fv fe mt"></b><b class="ftp mt"></b><b class="gap"><b class="gh mt"></b><b class="gh fs mt"></b><b class="gv mt"></b><b class="gv fe mt"></b></b></i><i class="bar b2"><b class="fh mt"></b><b class="fh fs mt"></b><b class="fv mt"></b><b class="fv fe mt"></b><b class="ftp mt"></b><b class="gap"><b class="gh mt"></b><b class="gh fs mt"></b><b class="gv mt"></b><b class="gv fe mt"></b></b></i><i class="bar b3"><b class="fh mt"></b><b class="fh fs mt"></b><b class="fv mt"></b><b class="fv fe mt"></b><b class="ftp mt"></b><b class="gap"><b class="gh mt"></b><b class="gh fs mt"></b><b class="gv mt"></b><b class="gv fe mt"></b></b></i><i class="bar b4"><b class="fh mt"></b><b class="fh fs mt"></b><b class="fv mt"></b><b class="fv fe mt"></b><b class="ftp mt"></b><b class="gap"><b class="gh mt"></b><b class="gh fs mt"></b><b class="gv mt"></b><b class="gv fe mt"></b></b></i>
+<i class="pfr mt"><svg viewBox="0 0 290 86" aria-hidden="true" fill="none"><path class="rtp mt" pathLength="1" d="M43 43 L111 43 L179 43 L247 43 L274 43" stroke="#ffd257" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><g class="trg mt"><circle cx="274" cy="43" r="12" stroke="#ffd257" stroke-width="3.5"></circle><circle cx="274" cy="43" r="4.5" fill="#ffd257"></circle></g></svg></i>
+</div>
+<p class="cap c0 mt">OPERACIÓN · DATOS DISPERSOS</p><p class="cap c1 mt">01 · REUNIR</p><p class="cap c2 mt">02 · SIMPLIFICAR</p><p class="cap c3 mt">03 · BRECHAS CONTRA EL OBJETIVO</p><p class="cap c4 mt">04 · ESTRATEGIA</p>
+</div>
+</div>
+<div class="stps" style="flex: 1 1 420px; min-width: 0">
+<div class="stp s1"><p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .06em; color: #5aa2ff">01</p><h3 style="margin: 0 0 12px; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(30px, 3.4vw, 50px); line-height: 1.02; letter-spacing: -.025em">Reunir</h3><p style="margin: 0; max-width: 520px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: #c9d2de">Lo que ocurre en la operación llega a un solo lugar.</p></div>
+<div class="stp s2"><p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .06em; color: #5aa2ff">02</p><h3 style="margin: 0 0 12px; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(30px, 3.4vw, 50px); line-height: 1.02; letter-spacing: -.025em">Simplificar</h3><p style="margin: 0; max-width: 520px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: #c9d2de">Se expresa en términos que cualquier persona del área comprende.</p></div>
+<div class="stp s3"><p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .06em; color: #5aa2ff">03</p><h3 style="margin: 0 0 12px; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(30px, 3.4vw, 50px); line-height: 1.02; letter-spacing: -.025em">Mostrar las brechas</h3><p style="margin: 0; max-width: 520px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: #c9d2de">Queda visible la diferencia entre lo planeado y lo real, y dónde se origina.</p></div>
+<div class="stp s4"><p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .06em; color: #5aa2ff">04</p><h3 style="margin: 0 0 12px; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(30px, 3.4vw, 50px); line-height: 1.02; letter-spacing: -.025em">Plantear la estrategia</h3><p style="margin: 0; max-width: 520px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: #c9d2de">Con el conjunto a la vista, se define la estrategia adecuada para cumplir los objetivos.</p></div>
+</div>
+</div>
+<p class="rv" style="margin: 96px 0 24px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #9aa7b8">Tres ejemplos en una operación de manufactura</p>
+<div style="display: flex; flex-wrap: wrap; gap: 40px 72px">
+<div class="rv" style="flex: 0 1 340px; min-width: 0; border-top: 1px solid rgba(255,255,255,.14)">
+<button type="button" class="job" style="display: block; width: 100%; padding: 20px 0; background: none; border: 0; border-bottom: 1px solid rgba(255,255,255,.14); text-align: left; font-family: Archivo, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.15; letter-spacing: -.02em">Historial unificado de equipos</button>
+<button type="button" class="job" style="display: block; width: 100%; padding: 20px 0; background: none; border: 0; border-bottom: 1px solid rgba(255,255,255,.14); text-align: left; font-family: Archivo, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.15; letter-spacing: -.02em">Mantenimiento planificado</button>
+<button type="button" class="job" style="display: block; width: 100%; padding: 20px 0; background: none; border: 0; border-bottom: 1px solid rgba(255,255,255,.14); text-align: left; font-family: Archivo, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.15; letter-spacing: -.02em">Planeación de capacidad</button>
+</div>
+<div class="rv" style="flex: 999 1 520px; min-width: 0; min-height: 260px; padding-top: 22px">
+<div class="caso" style="display: flex; flex-wrap: wrap; gap: 28px 32px">
+<div class="in " style="flex: 1 1 200px; min-width: 0"><p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; color: #9aa7b8">01 · NECESIDAD</p><p style="margin: 0; color: #c9d2de">Las fallas se registraban en sistemas separados de mantenimiento, calidad y producción. Nadie veía el historial completo de un equipo.</p></div>
+<div class="in d1" style="flex: 1 1 200px; min-width: 0"><p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; color: #9aa7b8">02 · EVALUACIÓN</p><p style="margin: 0; color: #c9d2de">Los datos ya existían. Faltaba relacionarlos por equipo, producto y tiempo de operación.</p></div>
+<div class="in d2" style="flex: 1 1 200px; min-width: 0"><p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; color: #9aa7b8">03 · PLANTEAMIENTO</p><p style="margin: 0; color: #c9d2de">Una base de datos única y una vista por equipo, consultable desde cualquier navegador.</p></div>
+<div class="in d3" style="flex: 1 1 200px; min-width: 0"><p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; color: #5aa2ff">04 · RESULTADO</p><p style="margin: 0; font-family: Archivo, sans-serif; font-weight: 600; font-size: 21px; line-height: 1.3; color: #5aa2ff">El historial queda a la vista de todos. Entender el comportamiento de un equipo ya no depende de quien lo conoce de memoria.</p></div>
+</div>
+<div class="caso" style="display: flex; flex-wrap: wrap; gap: 28px 32px">
+<div class="in " style="flex: 1 1 200px; min-width: 0"><p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; color: #9aa7b8">01 · NECESIDAD</p><p style="margin: 0; color: #c9d2de">El mantenimiento se programaba por calendario y se documentaba en papel. El hallazgo de una intervención no estaba disponible para la siguiente.</p></div>
+<div class="in d1" style="flex: 1 1 200px; min-width: 0"><p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; color: #9aa7b8">02 · EVALUACIÓN</p><p style="margin: 0; color: #c9d2de">El técnico necesita instrucciones en su punto de trabajo. Planeación necesita saber si el equipo soporta la siguiente orden de producción.</p></div>
+<div class="in d2" style="flex: 1 1 200px; min-width: 0"><p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; color: #9aa7b8">03 · PLANTEAMIENTO</p><p style="margin: 0; color: #c9d2de">Mantenimiento digital con guía paso a paso y un planeador que lo valida contra el plan de producción.</p></div>
+<div class="in d3" style="flex: 1 1 200px; min-width: 0"><p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; color: #5aa2ff">04 · RESULTADO</p><p style="margin: 0; font-family: Archivo, sans-serif; font-weight: 600; font-size: 21px; line-height: 1.3; color: #5aa2ff">El técnico sigue la guía en su punto de trabajo. El criterio del experto queda en el procedimiento.</p></div>
+</div>
+<div class="caso" style="display: flex; flex-wrap: wrap; gap: 28px 32px">
+<div class="in " style="flex: 1 1 200px; min-width: 0"><p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; color: #9aa7b8">01 · NECESIDAD</p><p style="margin: 0; color: #c9d2de">El personal por turno se definía sin una medida de la carga de trabajo.</p></div>
+<div class="in d1" style="flex: 1 1 200px; min-width: 0"><p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; color: #9aa7b8">02 · EVALUACIÓN</p><p style="margin: 0; color: #c9d2de">Las órdenes de trabajo ya registraban entradas y salidas. Con esos datos se calcula la espera y la ocupación.</p></div>
+<div class="in d2" style="flex: 1 1 200px; min-width: 0"><p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; color: #9aa7b8">03 · PLANTEAMIENTO</p><p style="margin: 0; color: #c9d2de">Modelo de capacidad basado en teoría de colas, alimentado con las órdenes reales.</p></div>
+<div class="in d3" style="flex: 1 1 200px; min-width: 0"><p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; color: #5aa2ff">04 · RESULTADO</p><p style="margin: 0; font-family: Archivo, sans-serif; font-weight: 600; font-size: 21px; line-height: 1.3; color: #5aa2ff">La carga de trabajo se ve por turno. La decisión de personal parte del mismo dato para todos.</p></div>
+</div>
+</div>
+</div>
+</section>
 
+<section id="trayectoria" style="padding: 140px clamp(20px, 5vw, 80px) 0">
+<p class="lb rv" style="margin-bottom: 12px">03 · Trayectoria</p>
+<h2 class="rv" style="margin: 0 0 56px; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(34px, 4.6vw, 68px); line-height: 1; letter-spacing: -.03em">Perspectiva operativa y técnica, en paralelo</h2>
+<div class="tlg">
+<div class="spn" aria-hidden="true"><div class="tlf"></div></div>
+<p class="tll tlh" style="grid-row: 1; margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; color: #9aa7b8">OPERACIÓN</p>
+<p class="tlr tlh" style="grid-row: 1; margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; color: #5aa2ff">SISTEMAS Y FORMACIÓN</p>
+<div class="tlc" style="grid-row: 2"><span style="display: inline-flex; align-items: center; gap: 10px; padding: 6px 0; background: #080b10; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(22px, 2.2vw, 32px); letter-spacing: -.02em"><span style="width: 14px; height: 14px; border-radius: 50%; background: #5aa2ff; box-shadow: 0 0 0 5px rgba(90,162,255,.25)"></span>2010</span></div>
+<div class="tll tlL" style="grid-row: 3"><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .04em; color: #5aa2ff">Hermosillo · 2010 a 2014</p><h3 style="margin: 6px 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: clamp(20px, 1.9vw, 26px); line-height: 1.15">SEMAPRE, hoy Semprec · Diseño CAD/CAM y CNC</h3><p style="margin: 0; font-size: 16px; color: #b4bfcd">Diseñé componentes para moldes y programé centros de maquinado CNC. Di soporte de set up y servicio técnico en piso.</p></div>
+<div class="tlr tlR" style="grid-row: 3"><div style="padding: 12px 0; border-top: 1px solid rgba(90,162,255,.28)"><p style="margin: 0; font-family: Archivo, sans-serif; font-weight: 600; font-size: 17px; line-height: 1.25">Licenciatura en Ciencias de la Computación</p><p style="margin: 3px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Universidad de Sonora · [AÑOS]</p></div><div style="padding: 12px 0; border-top: 1px solid rgba(90,162,255,.28)"><p style="margin: 0; font-family: Archivo, sans-serif; font-weight: 600; font-size: 17px; line-height: 1.25">Formación en inteligencia artificial y aprendizaje automático</p><p style="margin: 3px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Universidad de Sonora</p></div></div>
+<div class="tlc" style="grid-row: 4"><span style="display: inline-flex; align-items: center; gap: 10px; padding: 6px 0; background: #080b10; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(22px, 2.2vw, 32px); letter-spacing: -.02em"><span style="width: 14px; height: 14px; border-radius: 50%; background: #5aa2ff; box-shadow: 0 0 0 5px rgba(90,162,255,.25)"></span>2014</span></div>
+<div class="tll tlL" style="grid-row: 5"><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .04em; color: #5aa2ff">Hermosillo · 2014 a 2020</p><h3 style="margin: 6px 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: clamp(20px, 1.9vw, 26px); line-height: 1.15">IAC Group · Tool Room, cambios de ingeniería</h3><p style="margin: 0; font-size: 16px; color: #b4bfcd">Detectaba áreas de oportunidad en moldes automotrices y llevaba la modificación completa: diseño, maquinado, ajuste y evaluación. Reparé moldes con electrodos de grafito, electroerosión, insertos P20, soldadura TIG y maquinado CNC en acero D2.</p></div>
+<div class="tlr tlR" style="grid-row: 5"><div style="padding: 12px 0; border-top: 1px solid rgba(90,162,255,.28)"><p style="margin: 0; font-family: Archivo, sans-serif; font-weight: 600; font-size: 17px; line-height: 1.25">R Programming y The Data Scientist's Toolbox</p><p style="margin: 3px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Johns Hopkins University, Coursera · 2015 a 2016</p></div></div>
+<div class="tlc" style="grid-row: 6"><span style="display: inline-flex; align-items: center; gap: 10px; padding: 6px 0; background: #080b10; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(22px, 2.2vw, 32px); letter-spacing: -.02em"><span style="width: 14px; height: 14px; border-radius: 50%; background: #5aa2ff; box-shadow: 0 0 0 5px rgba(90,162,255,.25)"></span>2020</span></div>
+<div class="tll tlL" style="grid-row: 7"><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .04em; color: #5aa2ff">Hermosillo · 2020 a 2025</p><h3 style="margin: 6px 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: clamp(20px, 1.9vw, 26px); line-height: 1.15">TE Connectivity · Moldmaker e instructor</h3><p style="margin: 0; font-size: 16px; color: #b4bfcd">Como técnico de taller reparé y ajusté moldes de inyección. Después dirigí el programa de entrenamiento de la segunda generación de la Academia de Moldeo y evalué a sus técnicos.</p></div>
+<div class="tlr tlR" style="grid-row: 7"><div style="padding: 12px 0; border-top: 1px solid rgba(90,162,255,.28)"><p style="margin: 0; font-family: Archivo, sans-serif; font-weight: 600; font-size: 17px; line-height: 1.25">Deep Learning: redes neuronales, convolucionales y modelos de secuencia</p><p style="margin: 3px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">DeepLearning.AI, Coursera · 2020</p></div><div style="padding: 12px 0; border-top: 1px solid rgba(90,162,255,.28)"><p style="margin: 0; font-family: Archivo, sans-serif; font-weight: 600; font-size: 17px; line-height: 1.25">Ponencia "Ciencia de datos en la Dark Web"</p><p style="margin: 3px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Universidad de Sonora · 2020</p></div><div style="padding: 12px 0; border-top: 1px solid rgba(90,162,255,.28)"><p style="margin: 0; font-family: Archivo, sans-serif; font-weight: 600; font-size: 17px; line-height: 1.25">Inspección de moldes por visión artificial con robot</p><p style="margin: 3px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">TE Connectivity, con el área de AMT</p></div><div style="padding: 12px 0; border-top: 1px solid rgba(90,162,255,.28)"><p style="margin: 0; font-family: Archivo, sans-serif; font-weight: 600; font-size: 17px; line-height: 1.25">Moldeo por Inyección Sistemático</p><p style="margin: 3px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">RJG Academy · 2023</p></div></div>
+<div class="tlc" style="grid-row: 8"><span style="display: inline-flex; align-items: center; gap: 10px; padding: 6px 0; background: #080b10; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(22px, 2.2vw, 32px); letter-spacing: -.02em"><span style="width: 14px; height: 14px; border-radius: 50%; background: #5aa2ff; box-shadow: 0 0 0 5px rgba(90,162,255,.25)"></span>2025</span></div>
+<div class="tlw tlL" style="grid-row: 9"><div style="max-width: 860px; margin: 0 auto; padding: 28px 32px; border: 1px solid #3d8bff; border-radius: 12px; background: #0d1a33; box-shadow: 0 0 60px rgba(61,139,255,.28)">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .08em; color: #8fbcff">GUADALAJARA · 2025 A 2026 · OPERACIÓN Y SISTEMAS EN UN MISMO PUESTO</p>
+<h3 style="margin: 8px 0 12px; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.1; letter-spacing: -.02em">Molex · Responsable de Tool Room</h3>
+<p style="margin: 0; color: #c9d2de">Ingresé como ingeniero de diseño. Después supervisé turno y cubrí ingeniería de tooling. Desde febrero de 2026 estuve a cargo del taller de moldes, con operación en cuatro turnos. Desarrollé la base de datos y las aplicaciones del taller. Presenté análisis de causa raíz en inglés a ingeniería corporativa en Asia.</p>
+</div></div>
+</div>
+</section>
+
+<section id="sistemas" style="padding: 140px clamp(20px, 5vw, 80px) 0">
+<p class="lb rv" style="margin-bottom: 12px">04 · Infraestructura digital en operación</p>
+<h2 class="rv" style="margin: 0 0 20px; max-width: 1100px; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(34px, 4.6vw, 68px); line-height: 1; letter-spacing: -.03em">Cada sistema responde a una necesidad de la operación</h2>
+<p class="rv" style="margin: 0 0 40px; max-width: 720px; color: #b4bfcd">Desarrollados en SQL Server, C# ASP.NET, Python y JavaScript para el taller de moldes de Molex Guadalajara.</p>
+<div style="border-top: 1px solid rgba(255,255,255,.14)">
+<div class="row rv" style="display: flex; flex-wrap: wrap; gap: 8px 40px; align-items: baseline; padding: 22px 8px; border-bottom: 1px solid rgba(255,255,255,.14)"><span style="flex: 0 0 36px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5aa2ff">01</span><span class="q" style="flex: 999 1 420px; min-width: 0; font-family: Archivo, sans-serif; font-weight: 600; font-size: clamp(22px, 2.3vw, 33px); line-height: 1.15; letter-spacing: -.015em">¿Qué le ha pasado a este molde?</span><span style="flex: 1 1 380px; min-width: 0; color: #b4bfcd"><b style="color: #e9edf2">Base de datos del taller.</b> Fallas, calidad, scrap, preventivo y tiempo muerto en un solo modelo de datos.</span></div>
+<div class="row rv" style="display: flex; flex-wrap: wrap; gap: 8px 40px; align-items: baseline; padding: 22px 8px; border-bottom: 1px solid rgba(255,255,255,.14)"><span style="flex: 0 0 36px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5aa2ff">02</span><span class="q" style="flex: 999 1 420px; min-width: 0; font-family: Archivo, sans-serif; font-weight: 600; font-size: clamp(22px, 2.3vw, 33px); line-height: 1.15; letter-spacing: -.015em">¿Dónde se pierde tiempo y por qué?</span><span style="flex: 1 1 380px; min-width: 0; color: #b4bfcd"><b style="color: #e9edf2">Tableros del tool room.</b> Fallas por molde, MTBF, MTTR, tiempo muerto y scrap.</span></div>
+<div class="row rv" style="display: flex; flex-wrap: wrap; gap: 8px 40px; align-items: baseline; padding: 22px 8px; border-bottom: 1px solid rgba(255,255,255,.14)"><span style="flex: 0 0 36px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5aa2ff">03</span><span class="q" style="flex: 999 1 420px; min-width: 0; font-family: Archivo, sans-serif; font-weight: 600; font-size: clamp(22px, 2.3vw, 33px); line-height: 1.15; letter-spacing: -.015em">¿Qué debe revisar el técnico en este preventivo?</span><span style="flex: 1 1 380px; min-width: 0; color: #b4bfcd"><b style="color: #e9edf2">Mantenimiento preventivo digital.</b> Guía paso a paso, en uso en cuatro turnos.</span></div>
+<div class="row rv" style="display: flex; flex-wrap: wrap; gap: 8px 40px; align-items: baseline; padding: 22px 8px; border-bottom: 1px solid rgba(255,255,255,.14)"><span style="flex: 0 0 36px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5aa2ff">04</span><span class="q" style="flex: 999 1 420px; min-width: 0; font-family: Archivo, sans-serif; font-weight: 600; font-size: clamp(22px, 2.3vw, 33px); line-height: 1.15; letter-spacing: -.015em">¿Qué componentes cambian con este número de parte?</span><span style="flex: 1 1 380px; min-width: 0; color: #b4bfcd"><b style="color: #e9edf2">Aplicación de cambios de número de parte.</b> Señala cada componente sobre el plano del molde.</span></div>
+<div class="row rv" style="display: flex; flex-wrap: wrap; gap: 8px 40px; align-items: baseline; padding: 22px 8px; border-bottom: 1px solid rgba(255,255,255,.14)"><span style="flex: 0 0 36px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5aa2ff">05</span><span class="q" style="flex: 999 1 420px; min-width: 0; font-family: Archivo, sans-serif; font-weight: 600; font-size: clamp(22px, 2.3vw, 33px); line-height: 1.15; letter-spacing: -.015em">¿Alcanza la vida del molde para la orden programada?</span><span style="flex: 1 1 380px; min-width: 0; color: #b4bfcd"><b style="color: #e9edf2">Planeador.</b> Valida mantenimiento y vida restante contra el plan de producción.</span></div>
+<div class="row rv" style="display: flex; flex-wrap: wrap; gap: 8px 40px; align-items: baseline; padding: 22px 8px; border-bottom: 1px solid rgba(255,255,255,.14)"><span style="flex: 0 0 36px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5aa2ff">06</span><span class="q" style="flex: 999 1 420px; min-width: 0; font-family: Archivo, sans-serif; font-weight: 600; font-size: clamp(22px, 2.3vw, 33px); line-height: 1.15; letter-spacing: -.015em">¿Cuánta gente requiere la carga real del taller?</span><span style="flex: 1 1 380px; min-width: 0; color: #b4bfcd"><b style="color: #e9edf2">Modelo de capacidad y plantilla.</b> Calcula la carga por turno para planear personal.</span></div>
+<div class="row rv" style="display: flex; flex-wrap: wrap; gap: 8px 40px; align-items: baseline; padding: 22px 8px; border-bottom: 1px solid rgba(255,255,255,.14)"><span style="flex: 0 0 36px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5aa2ff">07</span><span class="q" style="flex: 999 1 420px; min-width: 0; font-family: Archivo, sans-serif; font-weight: 600; font-size: clamp(22px, 2.3vw, 33px); line-height: 1.15; letter-spacing: -.015em">¿Quién hizo el trabajo y quién sabe hacerlo?</span><span style="flex: 1 1 380px; min-width: 0; color: #b4bfcd"><b style="color: #e9edf2">Bitácora y matriz de habilidades.</b> Registro de trabajos y habilidades por técnico.</span></div>
+<div class="row rv" style="display: flex; flex-wrap: wrap; gap: 8px 40px; align-items: baseline; padding: 22px 8px; border-bottom: 1px solid rgba(255,255,255,.14)"><span style="flex: 0 0 36px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5aa2ff">08</span><span class="q" style="flex: 999 1 420px; min-width: 0; font-family: Archivo, sans-serif; font-weight: 600; font-size: clamp(22px, 2.3vw, 33px); line-height: 1.15; letter-spacing: -.015em">¿El molde quedó armado según su configuración?</span><span style="flex: 1 1 380px; min-width: 0; color: #b4bfcd"><b style="color: #e9edf2">Visión por computadora.</b> Modelo YOLO que valida el armado.</span></div>
+</div>
+<div style="margin-top: 96px; display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: center">
+<div class="rv" style="flex: 1 1 460px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; gap: 16px"><img src="images/robot3.jpg" alt="Celda de inspección con robot, cámara y escáner 3D" loading="lazy" style="flex: 1 1 240px; min-width: 0; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid rgba(255,255,255,.12); border-radius: 8px"><img src="images/roboto.gif" alt="Secuencia de inspección sobre molde ensamblado" loading="lazy" style="flex: 1 1 240px; min-width: 0; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid rgba(255,255,255,.12); border-radius: 8px"></div>
+</div>
+<div class="rv" style="flex: 1 1 460px; min-width: 0">
+<p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9aa7b8">TE Connectivity, con el área de AMT</p>
+<h3 style="margin: 0 0 18px; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(26px, 3vw, 40px); line-height: 1.08; letter-spacing: -.02em">Inspección de armado por visión artificial</h3>
+<p style="margin: 0 0 14px; color: #c9d2de">La celda verifica el armado del molde antes de enviarlo a prensa. El método principal es fotometría estereoscópica. Reconstruye la topografía del ensamble y la compara con la configuración esperada.</p>
+<p style="margin: 0; color: #b4bfcd">También se evaluaron redes convolucionales y template matching. Equipo: robot, cámara y escáner 3D.</p>
+</div>
+</div>
+</section>
+
+<section id="certificados" style="padding: 140px clamp(20px, 5vw, 80px) 0">
+<p class="lb rv" style="margin-bottom: 12px">05 · Formación</p>
+<h2 class="rv" style="margin: 0 0 20px; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(34px, 4.6vw, 68px); line-height: 1; letter-spacing: -.03em">Certificados y reconocimientos</h2>
+<p class="rv" style="margin: 0 0 48px; max-width: 760px; color: #b4bfcd">Licenciatura en Ciencias de la Computación, Universidad de Sonora, con formación en inteligencia artificial y aprendizaje automático.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<article class="card rv" style="flex: 1 1 320px; min-width: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 16px; background: #0c1017">
+<div class="ph" data-fit="contain" data-src="images/cert-rjg.jpg" role="img" aria-label="Constancia RJG" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Constancia RJG</div>
+<p style="margin: 16px 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5aa2ff">RJG Academy · Oct 2023</p>
+<h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">Fundamentos de Moldeo por Inyección Sistemático</h3>
+
+</article>
+<article class="card rv" style="flex: 1 1 320px; min-width: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 16px; background: #0c1017">
+<div class="ph" data-fit="contain" data-src="images/cert-neural-networks.jpg" role="img" aria-label="Certificado Coursera" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Certificado Coursera</div>
+<p style="margin: 16px 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5aa2ff">DeepLearning.AI · Jul 2020</p>
+<h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">Neural Networks and Deep Learning</h3>
+<a href="https://coursera.org/share/3de65404a788978506fb458b29b35232" target="_blank" rel="noopener" style="font-size: 14px">Verificar en Coursera</a>
+</article>
+<article class="card rv" style="flex: 1 1 320px; min-width: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 16px; background: #0c1017">
+<div class="ph" data-fit="contain" data-src="images/cert-sequence-models.jpg" role="img" aria-label="Certificado Coursera" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Certificado Coursera</div>
+<p style="margin: 16px 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5aa2ff">DeepLearning.AI · Jun 2020</p>
+<h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">Sequence Models</h3>
+<a href="https://coursera.org/share/871790acd412e1f264d943d61d77b13d" target="_blank" rel="noopener" style="font-size: 14px">Verificar en Coursera</a>
+</article>
+<article class="card rv" style="flex: 1 1 320px; min-width: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 16px; background: #0c1017">
+<div class="ph" data-fit="contain" data-src="images/cert-cnn.jpg" role="img" aria-label="Certificado Coursera" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Certificado Coursera</div>
+<p style="margin: 16px 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5aa2ff">DeepLearning.AI · Abr 2020</p>
+<h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">Convolutional Neural Networks</h3>
+<a href="https://coursera.org/share/c8a99ff6f577d34fd3516dad40e2c690" target="_blank" rel="noopener" style="font-size: 14px">Verificar en Coursera</a>
+</article>
+<article class="card rv" style="flex: 1 1 320px; min-width: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 16px; background: #0c1017">
+<div class="ph" data-fit="contain" data-src="images/cert-r-programming.jpg" role="img" aria-label="Certificado Coursera" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Certificado Coursera</div>
+<p style="margin: 16px 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5aa2ff">Johns Hopkins University · Ene 2016</p>
+<h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">R Programming, con distinción</h3>
+<a href="https://coursera.org/share/0905b60185ca77ae46c87566cf40fafa" target="_blank" rel="noopener" style="font-size: 14px">Verificar en Coursera</a>
+</article>
+<article class="card rv" style="flex: 1 1 320px; min-width: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 16px; background: #0c1017">
+<div class="ph" data-fit="contain" data-src="images/cert-data-scientist-toolbox.jpg" role="img" aria-label="Certificado Coursera" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Certificado Coursera</div>
+<p style="margin: 16px 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5aa2ff">Johns Hopkins University · Jul 2015</p>
+<h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">The Data Scientist's Toolbox, con distinción</h3>
+<a href="https://coursera.org/share/f37c0324238ea4926a417b97dcb64d2b" target="_blank" rel="noopener" style="font-size: 14px">Verificar en Coursera</a>
+</article>
+<article class="card rv" style="flex: 1 1 320px; min-width: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 16px; background: #0c1017">
+<div class="ph" data-fit="contain" data-src="images/rec-ece-star.jpg" role="img" aria-label="Reconocimiento ECE Star" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Reconocimiento ECE Star</div>
+<p style="margin: 16px 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5aa2ff">TE Connectivity · Hermosillo</p>
+<h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">ECE Star Award, Gold Tier</h3>
+<p style="margin: 0; font-size: 14px; color: #b4bfcd">Por ideas de mejora en moldeo con el equipo "Las 500 de Hermosillo".</p>
+</article>
+<article class="card rv" style="flex: 1 1 320px; min-width: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 16px; background: #0c1017">
+<div class="ph" data-fit="contain" data-src="images/rec-kaizen.jpg" role="img" aria-label="Constancia Kaizen" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Constancia Kaizen</div>
+<p style="margin: 16px 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5aa2ff">TE Connectivity · Empalme · Jul 2022</p>
+<h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">Kaizen Event "Broken Insert"</h3>
+<p style="margin: 0; font-size: 14px; color: #b4bfcd">Evento de mejora sobre la recurrencia de inserto roto.</p>
+</article>
+<article class="card rv" style="flex: 1 1 320px; min-width: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 16px; background: #0c1017">
+<div class="ph" data-fit="contain" data-src="images/rec-ponencia.jpg" role="img" aria-label="Constancia de ponencia" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Constancia de ponencia</div>
+<p style="margin: 16px 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5aa2ff">Universidad de Sonora · Mar 2020</p>
+<h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">Ponencia "Ciencia de datos en la Dark Web"</h3>
+<p style="margin: 0 0 10px; font-size: 14px; color: #b4bfcd">Semana Nacional de Investigación y Docencia en Matemáticas.</p>
+<a href="https://semana.mat.uson.mx/semanaxxx/" target="_blank" rel="noopener" style="font-size: 14px">Ver el evento</a>
+</article>
+</div>
+</section>
+
+<section id="taller" style="padding: 140px clamp(20px, 5vw, 80px) 0">
+<p class="lb rv" style="margin-bottom: 12px">06 · Taller y competencias</p>
+<h2 class="rv" style="margin: 0 0 48px; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(34px, 4.6vw, 68px); line-height: 1; letter-spacing: -.03em">Trabajo de taller</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<figure class="rv" style="flex: 1 1 280px; min-width: 0; margin: 0"><div class="ph" data-fit="cover" data-src="images/taller-cnc-d2.jpg" role="img" aria-label="Maquinado CNC en D2" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Maquinado CNC en D2</div><figcaption style="margin-top: 10px; font-size: 14px; color: #b4bfcd">Maquinado CNC de pieza para estampado en acero D2.</figcaption></figure>
+<figure class="rv" style="flex: 1 1 280px; min-width: 0; margin: 0"><div class="ph" data-fit="cover" data-src="images/taller-corte-hilo.jpg" role="img" aria-label="Corte por hilo" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Corte por hilo</div><figcaption style="margin-top: 10px; font-size: 14px; color: #b4bfcd">Corte por hilo y tratamiento térmico.</figcaption></figure>
+<figure class="rv" style="flex: 1 1 280px; min-width: 0; margin: 0"><div class="ph" data-fit="cover" data-src="images/taller-reparacion.jpg" role="img" aria-label="Reparación de molde" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Reparación de molde</div><figcaption style="margin-top: 10px; font-size: 14px; color: #b4bfcd">Reparación con electroerosión, TIG e insertos P20.</figcaption></figure>
+<figure class="rv" style="flex: 1 1 280px; min-width: 0; margin: 0"><div class="ph" data-fit="cover" data-src="images/taller-soldadura.jpg" role="img" aria-label="Soldadura en componentes" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Soldadura en componentes</div><figcaption style="margin-top: 10px; font-size: 14px; color: #b4bfcd">Soldadura en componentes de molde y fixtures.</figcaption></figure>
+</div>
+<div style="margin-top: 72px; display: flex; flex-wrap: wrap; gap: 32px 56px; border-top: 1px solid rgba(255,255,255,.14); padding-top: 40px">
+<div class="rv" style="flex: 1 1 240px; min-width: 0"><h3 class="lb" style="margin-bottom: 12px; font-weight: 500">Moldes y proceso</h3><p style="margin: 0; color: #c9d2de">Overhaul, hot runner Husky Altanium Neo5, RJG e-DART, moldeo científico, 8D, Kaizen y PDCA.</p></div>
+<div class="rv" style="flex: 1 1 240px; min-width: 0"><h3 class="lb" style="margin-bottom: 12px; font-weight: 500">Manufactura</h3><p style="margin: 0; color: #c9d2de">CNC Haas, Kitamura, Makino, Chevalier y Viwa. Electroerosión, torno, fresadora, rectificadora, TIG, micro TIG, láser y metrología.</p></div>
+<div class="rv" style="flex: 1 1 240px; min-width: 0"><h3 class="lb" style="margin-bottom: 12px; font-weight: 500">Diseño y sistemas</h3><p style="margin: 0; color: #c9d2de">SolidWorks, Creo, MasterCAM, VISI, AutoCAD. SQL Server, C# ASP.NET, Python, JavaScript, YOLO, SAP, Opcenter y Power Automate.</p></div>
+<div class="rv" style="flex: 1 1 240px; min-width: 0"><h3 class="lb" style="margin-bottom: 12px; font-weight: 500">Gestión e idiomas</h3><p style="margin: 0; color: #c9d2de">Equipos multiturno, presupuesto, plantilla, matriz de habilidades y planes de acción. Español nativo, inglés profesional.</p></div>
+</div>
+</section>
+
+<footer id="contacto" style="margin-top: 140px; padding: 96px clamp(20px, 5vw, 80px) 40px; border-top: 1px solid rgba(255,255,255,.12); background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 72px 72px">
+<p class="lb rv" style="margin-bottom: 16px">07 · Contacto</p>
+<a class="rv" href="mailto:axeluriben@gmail.com" style="display: inline-block; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(28px, 6.4vw, 104px); line-height: 1.05; letter-spacing: -.035em; text-decoration: none; overflow-wrap: anywhere">axeluriben@gmail.com</a>
+<div style="margin-top: 72px; display: flex; flex-wrap: wrap; gap: 12px 40px; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9aa7b8">
+<span>Disponible para reubicación</span>
+<a href="CV_Jonnathan_Axel_Uribe_Enriquez.pdf" style="padding: 12px 0; margin: -12px 0">CV en PDF</a>
+<span>© Jonnathan Axel Uribe Enríquez</span>
+</div>
+</footer>
+</div>
 <script>
-document.getElementById('yr').textContent = new Date().getFullYear();
+(function () {
+  // Selector de los tres ejemplos: avanza solo y se fija al hacer clic
+  var btns = document.querySelectorAll('.job'), pans = document.querySelectorAll('.caso'), sel = 0, manual = false;
+  function show(i) {
+    sel = i;
+    btns.forEach(function (b, k) { b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', k === i); });
+    pans.forEach(function (p, k) { p.hidden = k !== i; });
+  }
+  btns.forEach(function (b, k) { b.addEventListener('click', function () { manual = true; show(k); }); });
+  show(0);
+  setInterval(function () { if (!manual) show((sel + 1) % pans.length); }, 6500);
 
-// galería: genera miniaturas desde la lista de archivos
-document.querySelectorAll('.thumbs[data-imgs]').forEach(function(box){
-  box.dataset.imgs.split(',').forEach(function(f){
-    var src = 'images/' + f;
-    var fig = document.createElement('figure');
-    fig.dataset.img = src;
-    var img = document.createElement('img');
-    img.src = src; img.alt = ''; img.loading = 'lazy';
-    img.onerror = function(){ fig.remove(); };
-    fig.appendChild(img); box.appendChild(fig);
+  // Fotos y constancias: cada recuadro .ph carga el archivo de su atributo data-src.
+  // Si el archivo no existe, se queda el recuadro con su etiqueta.
+  document.querySelectorAll('.ph[data-src]').forEach(function (el) {
+    var src = el.getAttribute('data-src');
+    if (!src) return;
+    var im = new Image();
+    im.onload = function () {
+      el.textContent = '';
+      el.style.backgroundImage = 'url("' + src + '")';
+      el.classList.add('ok');
+      el.addEventListener('click', function () { window.open(src, '_blank'); });
+    };
+    im.src = src;
   });
-});
-
-// visor de imágenes
-var lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg');
-document.addEventListener('click', function(e){
-  var t = e.target.closest('[data-img]');
-  if (t){ lbimg.src = t.dataset.img; lb.classList.add('open'); }
-});
-lb.addEventListener('click', function(){ lb.classList.remove('open'); });
-document.addEventListener('keydown', function(e){ if (e.key === 'Escape') lb.classList.remove('open'); });
-
-// resalta la sección visible en el menú
-var links = document.querySelectorAll('#nav a');
-if ('IntersectionObserver' in window){
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if (en.isIntersecting){
-        links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id); });
-      }
-    });
-  }, { rootMargin: '-30% 0px -60% 0px' });
-  document.querySelectorAll('main .sec').forEach(function(s){ io.observe(s); });
-}
+})();
 </script>
 </body>
 </html>
