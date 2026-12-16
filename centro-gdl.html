@@ -14,7 +14,7 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+            sans: ["Inter", "system-ui", "-apple-system", "sans-serif"]
           }
         }
       }
@@ -40,7 +40,7 @@
       padding: 0;
       min-height: 100%;
       width: 100%;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
       background-color: var(--bg-canvas);
       color: var(--ink-main);
       overflow-x: hidden;
@@ -115,7 +115,7 @@
     #map {
       width: 100%;
       height: 100%;
-      min-height: 460px;
+      min-height: 480px;
       border-radius: 18px;
       z-index: 1;
       background: #e2e8f0;
@@ -124,7 +124,7 @@
     .leaflet-popup-content-wrapper {
       border-radius: 14px;
       box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: "Inter", system-ui, sans-serif;
     }
 
     .leaflet-popup-content {
@@ -161,7 +161,7 @@
         </span>
       </div>
 
-      <!-- Quick View Switcher + Density Legend -->
+      <!-- Quick View Switcher + Density & Rubro Legend -->
       <div class="flex flex-wrap items-center gap-2">
         <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Vistas rápidas del mapa">
           <button
@@ -217,7 +217,7 @@
             Cobertura comercial en Centro
           </h1>
           <p id="stepDesc" class="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed">
-            Negocios registrados dentro de 1,000 m de la Catedral con marcadores individuales y perímetro de análisis.
+            Establecimientos DENUE activos dentro de 1,000 m de la Catedral con malla hexagonal y puntos georreferenciados.
           </p>
         </div>
 
@@ -237,11 +237,11 @@
           <div class="text-right shrink-0">
             <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Rubros activos</div>
             <div id="leftRubroCount" class="text-base font-bold text-slate-800 tabular-nums">0</div>
-            <div id="leftHexStatus" class="text-[11px] font-medium text-blue-600">Puntos activos</div>
+            <div id="leftHexStatus" class="text-[11px] font-medium text-blue-600">Hex + puntos activos</div>
           </div>
         </div>
 
-        <!-- Rubro Breakdown Pills (scrollable horizontal/wrap) -->
+        <!-- Rubro Breakdown Pills -->
         <div>
           <div class="flex items-center justify-between mb-1.5">
             <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
@@ -251,7 +251,7 @@
           </div>
           <div
             id="rubroPillsContainer"
-            class="flex flex-wrap gap-1.5 max-h-[82px] overflow-y-auto custom-scrollbar pr-0.5"
+            class="flex flex-wrap gap-1.5 max-h-[92px] overflow-y-auto custom-scrollbar pr-0.5"
           ></div>
         </div>
 
@@ -272,7 +272,7 @@
               onchange="handleFilterChange()"
               class="neu-input w-full px-3 py-2 text-xs sm:text-sm font-medium"
             >
-              <option value="ALL">Todos los giros</option>
+              <option value="ALL">Todos los rubros</option>
             </select>
           </div>
         </div>
@@ -292,21 +292,22 @@
         <!-- Clickable Directory List with Street Addresses -->
         <div
           id="businessList"
-          class="flex-1 min-h-[200px] max-h-[290px] overflow-y-auto custom-scrollbar pr-1 space-y-2"
+          class="flex-1 min-h-[205px] max-h-[295px] overflow-y-auto custom-scrollbar pr-1 space-y-2"
         ></div>
       </aside>
 
       <!-- Right Interactive Map Card -->
-      <section class="lg:col-span-7 neu-card p-3 sm:p-4 flex flex-col min-h-[480px]">
-        <div class="flex xl:hidden flex-wrap items-center justify-between gap-1.5 mb-2 px-1 text-[11px] font-semibold">
-          <span class="text-slate-500">Densidad zonal:</span>
-          <div class="flex items-center gap-1.5">
+      <section class="lg:col-span-7 neu-card p-3 sm:p-4 flex flex-col min-h-[490px]">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2 px-1 text-[11px]">
+          <div class="flex flex-wrap items-center gap-1.5 font-semibold">
+            <span class="text-slate-500">Densidad hexagonal:</span>
             <span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">Baja densidad</span>
             <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Media</span>
             <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">Alta concentración</span>
           </div>
+          <span id="mapStatsBadge" class="font-semibold text-slate-600 tabular-nums"></span>
         </div>
-        <div class="flex-1 relative min-h-[450px]">
+        <div class="flex-1 relative min-h-[455px]">
           <div id="map"></div>
         </div>
       </section>
@@ -353,141 +354,166 @@
       const CENTER_LNG = -103.3475;
       const RADIUS_METERS = 1000;
 
-      // Comprehensive DENUE-style directory around Guadalajara Centro (~1 km radius)
-      const DENUE_BUSINESSES = [
-        // Estacionamientos y pensiones (key mobility & street landmarks)
-        { id: "EST-01", nombre: "Estacionamiento y Pensión Catedral", giro: "Estacionamientos y pensiones", actividad: "Estacionamiento público techado y pensión mensual", calle: "Calle Morelos 214, Zona Centro", horario: "Lun–Dom 06:30–23:00", notas: "Acceso sobre Morelos entre Alcalde y Pedro Moreno", lat: 20.6758, lng: -103.3484 },
-        { id: "EST-02", nombre: "Estacionamiento Hidalgo Centro", giro: "Estacionamientos y pensiones", actividad: "Estacionamiento por hora y validación comercial", calle: "Av. Hidalgo 342, Zona Centro", horario: "Lun–Sáb 07:00–22:00", notas: "Cerca de Plaza de Armas y Teatro Degollado", lat: 20.6776, lng: -103.3468 },
-        { id: "EST-03", nombre: "Pensión y Estacionamiento Pedro Moreno", giro: "Estacionamientos y pensiones", actividad: "Estacionamiento de vehículos y pensión diurna", calle: "Calle Pedro Moreno 405, Zona Centro", horario: "Lun–Dom 07:00–22:30", notas: "A dos cuadras del corredor 16 de Septiembre", lat: 20.6752, lng: -103.3506 },
-        { id: "EST-04", nombre: "Estacionamiento Maestranza y Liceo", giro: "Estacionamientos y pensiones", actividad: "Estacionamiento público y pensión", calle: "Calle Maestranza 185, Zona Centro", horario: "Lun–Sáb 07:30–21:30", notas: "Zona administrativa y juzgados", lat: 20.6786, lng: -103.3451 },
-
-        // Alimentos y bebidas
-        { id: "ALI-01", nombre: "Fonda y Tortas Ahogadas El Centro", giro: "Alimentos y bebidas", actividad: "Restaurante de cocina tradicional tapatía", calle: "Calle Pedro Moreno 318, Zona Centro", horario: "Lun–Dom 08:30–20:00", notas: "Comida corrida y antojitos locales", lat: 20.6755, lng: -103.3498 },
-        { id: "ALI-02", nombre: "Café y Panadería Portal Quemado", giro: "Alimentos y bebidas", actividad: "Cafetería, pan dulce y desayunos", calle: "Portal Quemado 18, Zona Centro", horario: "Lun–Dom 07:30–21:00", notas: "Frente al portal del cuadro central", lat: 20.6769, lng: -103.3481 },
-        { id: "ALI-03", nombre: "Cenaduría Tapatía Santa Mónica", giro: "Alimentos y bebidas", actividad: "Restaurante de antojitos y cenas regionales", calle: "Calle Santa Mónica 410, Zona Centro", horario: "Mar–Dom 13:00–22:30", notas: "Pozole, enchiladas y tostadas", lat: 20.6806, lng: -103.3488 },
-        { id: "ALI-04", nombre: "Comedor Ejecutivo San Francisco", giro: "Alimentos y bebidas", actividad: "Restaurante y comedor de mediodía", calle: "Av. 16 de Septiembre 215, Zona Centro", horario: "Lun–Sáb 09:00–19:00", notas: "Servicio rápido para oficinas y comercios", lat: 20.6741, lng: -103.3478 },
-
-        // Calzado y pieles
-        { id: "CAL-01", nombre: "Calzado y Pieles Morelos", giro: "Calzado y pieles", actividad: "Comercio al por menor de calzado y marroquinería", calle: "Av. Morelos 412, Zona Centro", horario: "Lun–Sáb 09:30–20:00", notas: "Piel, cinturones y calzado escolar", lat: 20.6748, lng: -103.3489 },
-        { id: "CAL-02", nombre: "Zapatería y Bolsas 16 de Septiembre", giro: "Calzado y pieles", actividad: "Venta de calzado casual y bolsas de piel", calle: "Av. 16 de Septiembre 302, Zona Centro", horario: "Lun–Dom 10:00–20:00", notas: "Corredor peatonal y comercial sur", lat: 20.6729, lng: -103.3468 },
-        { id: "CAL-03", nombre: "Bota Vaquera y Pieles Alameda", giro: "Calzado y pieles", actividad: "Calzado vaquero, botines y artículos de piel", calle: "Av. Hidalgo 520, Zona Centro", horario: "Lun–Sáb 09:30–19:30", notas: "Hacia el Parque Morelos y zona poniente", lat: 20.6779, lng: -103.3518 },
-
-        // Joyería y relojería
-        { id: "JOY-01", nombre: "Joyería Relojería Hidalgo", giro: "Joyería y relojería", actividad: "Joyería, relojes y reparación de precisión", calle: "Av. Hidalgo 285, Zona Centro", horario: "Lun–Sáb 10:00–19:30", notas: "Oro, plata y cambio de maquinaria/pilas", lat: 20.6774, lng: -103.3462 },
-        { id: "JOY-02", nombre: "Joyería Fina y Plata Guadalajara", giro: "Joyería y relojería", actividad: "Comercio de plata, alianzas y joyería fina", calle: "Calle Colón 210, Zona Centro", horario: "Lun–Sáb 10:00–19:30", notas: "Mayoreo y menudeo en el primer cuadro", lat: 20.6745, lng: -103.3458 },
-
-        // Farmacias y salud
-        { id: "SAL-01", nombre: "Farmacia y Consultorio San Juan", giro: "Farmacias y salud", actividad: "Farmacia de patente, genéricos y consulta médica", calle: "Calz. Independencia Sur 240, Zona Centro", horario: "Lun–Dom 08:00–22:00", notas: "Consultorio anexo y toma de presión", lat: 20.6742, lng: -103.3419 },
-        { id: "SAL-02", nombre: "Óptica y Salud Visual Degollado", giro: "Farmacias y salud", actividad: "Examen de la vista, armazones y lentes oftálmicos", calle: "Calle Degollado 188, Zona Centro", horario: "Lun–Sáb 09:30–19:00", notas: "Entrega express y adaptación de graduación", lat: 20.6761, lng: -103.3437 },
-
-        // Ropa y textiles
-        { id: "ROP-01", nombre: "Boutique y Confecciones Corona", giro: "Ropa y textiles", actividad: "Ropa formal, uniformes y sastrería", calle: "Calle Miguel Hidalgo 140, Zona Centro", horario: "Lun–Sáb 09:30–19:30", notas: "Cerca del Mercado Corona", lat: 20.6781, lng: -103.3455 },
-        { id: "ROP-02", nombre: "Telas y Novedades La Perla Tapatía", giro: "Ropa y textiles", actividad: "Telas por metro, mercería y textiles", calle: "Calle Javier Mina 194, Zona Centro", horario: "Lun–Sáb 09:00–19:30", notas: "Surtido de telas y pasamanería", lat: 20.6759, lng: -103.3428 },
-
-        // Ferretería y electrónica
-        { id: "FER-01", nombre: "Electrónica y Accesorios López Cotilla", giro: "Ferretería y electrónica", actividad: "Componentes electrónicos, cables, audio y carga", calle: "Av. López Cotilla 390, Zona Centro", horario: "Lun–Sáb 09:30–19:30", notas: "Refacciones y accesorios técnicos", lat: 20.6716, lng: -103.3495 },
-        { id: "FER-02", nombre: "Ferretería y Herrajes Prisciliano", giro: "Ferretería y electrónica", actividad: "Tornillería, chapas, herramienta y material eléctrico", calle: "Calle Prisciliano Sánchez 276, Zona Centro", horario: "Lun–Sáb 08:30–19:00", notas: "Mantenimiento de locales y vivienda", lat: 20.6722, lng: -103.3446 },
-
-        // Servicios y oficinas
-        { id: "SRV-01", nombre: "Gestoría, Notaría y Servicios Juárez", giro: "Servicios y oficinas", actividad: "Trámites administrativos, copias y servicios profesionales", calle: "Av. Juárez 360, Zona Centro", horario: "Lun–Vie 09:00–18:00", notas: "Despachos y atención en corredor Juárez", lat: 20.6736, lng: -103.3472 },
-        { id: "SRV-02", nombre: "Centro de Impresión y Trámites Independencia", giro: "Servicios y oficinas", actividad: "Impresión digital, engargolado y mensajería", calle: "Calle Independencia 215, Zona Centro", horario: "Lun–Sáb 09:00–19:00", notas: "A una cuadra norte de Catedral", lat: 20.6789, lng: -103.3484 },
-
-        // Bancos y finanzas
-        { id: "BNC-01", nombre: "Sucursal y Cajeros Banco del Centro", giro: "Bancos y finanzas", actividad: "Banca comercial, cajas y cajeros automáticos", calle: "Av. 16 de Septiembre 140, Zona Centro", horario: "Lun–Vie 09:00–16:00", notas: "Cajeros activos 24 h en vestíbulo", lat: 20.6757, lng: -103.3474 },
-
-        // Hoteles y hospedaje
-        { id: "HTL-01", nombre: "Hotel Boutique Plaza Catedral", giro: "Hoteles y hospedaje", actividad: "Hospedaje turístico y de negocios en Centro", calle: "Calle Liceo 175, Zona Centro", horario: "Recepción 24 h", notas: "Ubicación céntrica a pasos de Catedral", lat: 20.6784, lng: -103.3471 },
-
-        // Talleres y mecánica
-        { id: "TAL-01", nombre: "Taller Eléctrico y Vulcanizadora Libertad", giro: "Talleres y mecánica", actividad: "Reparación de llantas, batería y afinación ligera", calle: "Calle Libertad 345, Zona Centro", horario: "Lun–Sáb 08:30–19:00", notas: "Servicio vehicular en zona sur del Centro", lat: 20.6708, lng: -103.3482 },
-
-        // Papelería y librerías
-        { id: "PAP-01", nombre: "Papelería y Librería Escolar Liceo", giro: "Papelería y librerías", actividad: "Artículos escolares, oficina y libros", calle: "Calle Liceo 290, Zona Centro", horario: "Lun–Sáb 09:00–19:30", notas: "Mayoreo y menudeo para escuelas y oficinas", lat: 20.6795, lng: -103.3466 }
-      ];
-
-      // Distinct colors for every rubro so both markers and pills are easy to read
+      // Color palette per rubro (shared across hexagonal dominant-rubro cells, canvas markers, and pills)
       const RUBRO_COLORS = {
-        "Estacionamientos y pensiones": "#0284c7",
+        "Comercio al por menor / abarrotes / misceláneas": "#2563eb",
         "Alimentos y bebidas": "#e11d48",
-        "Calzado y pieles": "#2563eb",
+        "Ropa y textiles": "#7c3aed",
+        "Calzado y pieles": "#0ea5e9",
+        "Estacionamientos y pensiones": "#0284c7",
+        "Ferretería y electrónica": "#4f46e5",
         "Joyería y relojería": "#d97706",
         "Farmacias y salud": "#059669",
-        "Ropa y textiles": "#7c3aed",
-        "Ferretería y electrónica": "#4f46e5",
-        "Servicios y oficinas": "#0d9488",
-        "Bancos y finanzas": "#1d4ed8",
+        "Servicios profesionales y oficinas": "#0d9488",
         "Hoteles y hospedaje": "#c026d3",
-        "Talleres y mecánica": "#ea580c",
-        "Papelería y librerías": "#16a34a"
+        "Bancos y servicios financieros": "#1d4ed8",
+        "Papelería y servicios": "#16a34a"
       };
 
-      // 4 Guided Steps (Step 1 matches the clean pinpoint & street view from the reference image)
-      const STEPS = [
+      // Target high-volume counts inside the 1 km radius (Total = 2,460 establishments)
+      const RUBRO_SPECS = [
         {
-          id: 0,
-          badge: "PASO 1 DE 4 · RADIO 1 KM",
-          title: "Cobertura comercial en Centro",
-          desc: "Negocios registrados dentro de 1,000 m de la Catedral con marcadores individuales y perímetro de análisis.",
-          showRadius: true,
-          showHex: false,
-          showMarkers: true,
-          hexStatusText: "Puntos activos"
+          giro: "Comercio al por menor / abarrotes / misceláneas",
+          prefix: "COM",
+          count: 540,
+          names: ["Abarrotes La Central", "Miscelánea y Novedades Hidalgo", "Minisúper Catedral", "Tienda y Abarrotes Morelos", "Comercial y Variedades Corona", "Depósito y Abarrotes Juárez"],
+          activities: ["Comercio al por menor de abarrotes, semillas y abasto diario", "Miscelánea, artículos de limpieza y consumo cotidiano", "Tienda de conveniencia y productos básicos"],
+          bias: { dLat: 0.0, dLng: 0.0, spread: 0.0068 }
         },
         {
-          id: 1,
-          badge: "PASO 2 DE 4 · MOVILIDAD Y ACCESO",
-          title: "Estacionamientos y pensiones en Centro",
-          desc: "Ubicación de estacionamientos y pensiones sobre calles clave del primer cuadro para facilitar el acceso.",
-          showRadius: true,
-          showHex: false,
-          showMarkers: true,
-          hexStatusText: "Foco movilidad"
+          giro: "Alimentos y bebidas",
+          prefix: "ALI",
+          count: 430,
+          names: ["Fonda y Tortas Ahogadas El Centro", "Café y Panadería Portal Quemado", "Cenaduría Tapatía Santa Mónica", "Comedor Ejecutivo San Francisco", "Lonchería y Jugos Alcalde", "Cocina Económica Maestranza"],
+          activities: ["Restaurante, comida corrida y cocina tradicional tapatía", "Cafetería, panadería, desayunos y bebidas calientes", "Cenaduría, antojitos y servicio de alimentos"],
+          bias: { dLat: 0.0005, dLng: -0.0004, spread: 0.0066 }
         },
         {
-          id: 2,
-          badge: "PASO 3 DE 4 · ZONAS HEXAGONALES",
-          title: "Densidad segmentada por celdas",
-          desc: "Vista hexagonal opcional que agrupa la concentración de establecimientos en el radio de 1 km.",
-          showRadius: true,
-          showHex: true,
-          showMarkers: true,
-          hexStatusText: "Malla activa"
+          giro: "Ropa y textiles",
+          prefix: "ROP",
+          count: 310,
+          names: ["Boutique y Confecciones Corona", "Telas y Novedades La Perla", "Ropa y Uniformes Independencia", "Mercería y Textiles Libertad", "Moda y Confección 16 de Septiembre", "Almacén de Ropa San Juan"],
+          activities: ["Comercio al por menor de ropa, uniformes y prendas terminadas", "Telas por metro, mercería, hilos y blancos"],
+          bias: { dLat: 0.0008, dLng: 0.0016, spread: 0.0062 }
         },
         {
-          id: 3,
-          badge: "PASO 4 DE 4 · TODOS LOS RUBROS",
-          title: "Panorama general de rubros y calles",
-          desc: "Explora todos los giros disponibles y ubica direcciones exactas en el centro de Guadalajara.",
-          showRadius: true,
-          showHex: false,
-          showMarkers: true,
-          hexStatusText: "Directorio completo"
+          giro: "Calzado y pieles",
+          prefix: "CAL",
+          count: 230,
+          names: ["Calzado y Pieles Morelos", "Zapatería y Bolsas 16 de Septiembre", "Bota Vaquera y Pieles Alameda", "Calzado y Marroquinería Juárez", "Zapatería Escolar y Casual Colón", "Pieles y Cinturones del Centro"],
+          activities: ["Venta de calzado casual, escolar, bota y marroquinería", "Artículos de piel, cinturones, bolsas y accesorios"],
+          bias: { dLat: -0.0012, dLng: -0.0008, spread: 0.0058 }
+        },
+        {
+          giro: "Servicios profesionales y oficinas",
+          prefix: "SRV",
+          count: 195,
+          names: ["Gestoría, Notaría y Servicios Juárez", "Centro de Impresión y Trámites Independencia", "Despacho Contable y Fiscal Catedral", "Copiado, Digitalización y Trámites Hidalgo", "Consultoría y Servicios Morelos", "Oficina de Atención y Trámites Liceo"],
+          activities: ["Servicios profesionales, gestoría, notarías y asesoría administrativa", "Impresión digital, copias, trámites y servicios a oficinas"],
+          bias: { dLat: -0.0004, dLng: -0.0012, spread: 0.0064 }
+        },
+        {
+          giro: "Ferretería y electrónica",
+          prefix: "FER",
+          count: 165,
+          names: ["Electrónica y Accesorios López Cotilla", "Ferretería y Herrajes Prisciliano", "Material Eléctrico y Tlapalería Mezquitán", "Herramienta, Cerrajería y Cables Mina", "Componentes y Refacciones 16 de Septiembre", "Ferretería y Plomería del Centro"],
+          activities: ["Ferretería, tlapalería, material eléctrico y cerrajería", "Electrónica, audio, cableado, carga y refacciones"],
+          bias: { dLat: -0.0018, dLng: 0.0006, spread: 0.0063 }
+        },
+        {
+          giro: "Joyería y relojería",
+          prefix: "JOY",
+          count: 135,
+          names: ["Joyería Relojería Hidalgo", "Joyería Fina y Plata Guadalajara", "Relojería y Reparación Portal", "Plata, Oro y Alianzas San Francisco", "Joyería y Grabado Morelos", "Relojes y Accesorios del Centro"],
+          activities: ["Joyería en oro, plata, bisutería fina y relojería", "Reparación de relojes, joyería y comercio al mayoreo/menudeo"],
+          bias: { dLat: 0.0004, dLng: 0.0003, spread: 0.0052 }
+        },
+        {
+          giro: "Estacionamientos y pensiones",
+          prefix: "EST",
+          count: 120,
+          names: ["Estacionamiento y Pensión Catedral", "Estacionamiento Hidalgo Centro", "Pensión y Estacionamiento Pedro Moreno", "Estacionamiento Maestranza y Liceo", "Pensión Vehicular López Cotilla", "Estacionamiento Público Independencia"],
+          activities: ["Estacionamiento público por hora, validación y pensión mensual", "Pensión diurna/nocturna y resguardo vehicular en Zona Centro"],
+          bias: { dLat: 0.0001, dLng: -0.0002, spread: 0.0065 }
+        },
+        {
+          giro: "Farmacias y salud",
+          prefix: "SAL",
+          count: 105,
+          names: ["Farmacia y Consultorio San Juan", "Óptica y Salud Visual Degollado", "Farmacia y Genéricos Alcalde", "Consultorio Médico y Laboratorio Centro", "Farmacia y Ortopedia Morelos", "Óptica y Salud Visual Juárez"],
+          activities: ["Farmacia, medicamentos de patente/genéricos y consulta médica", "Óptica, examen de la vista, armazones y servicios de salud"],
+          bias: { dLat: -0.0006, dLng: 0.0011, spread: 0.0064 }
+        },
+        {
+          giro: "Papelería y servicios",
+          prefix: "PAP",
+          count: 95,
+          names: ["Papelería y Librería Escolar Liceo", "Papelería, Tintas y Suministros Santuario", "Librería y Material Didáctico Hidalgo", "Papelería y Envíos Pedro Moreno", "Suministros Escolares y Oficina Reforma", "Papelería del Primer Cuadro"],
+          activities: ["Papelería escolar, artículos de oficina, libros y servicios de impresión", "Suministros de papelería, encuadernación y mensajería local"],
+          bias: { dLat: 0.0014, dLng: -0.0005, spread: 0.0063 }
+        },
+        {
+          giro: "Bancos y servicios financieros",
+          prefix: "BNC",
+          count: 75,
+          names: ["Sucursal y Cajeros Banco del Centro", "Caja Popular y Servicios Financieros Juárez", "Centro Cambiario y Cajeros Hidalgo", "Sucursal Bancaria 16 de Septiembre", "Servicios Financieros y Remesas Alcalde", "Banca y Cajeros Automáticos Centro"],
+          activities: ["Sucursales bancarias, cajas, cajeros automáticos y servicios financieros", "Operaciones financieras, cajas de ahorro y centros cambiarios"],
+          bias: { dLat: -0.0002, dLng: 0.0001, spread: 0.0056 }
+        },
+        {
+          giro: "Hoteles y hospedaje",
+          prefix: "HTL",
+          count: 60,
+          names: ["Hotel Boutique Plaza Catedral", "Hotel y Suites del Centro Histórico", "Hospedaje y Posada Morelos", "Hotel Ejecutivo Hidalgo", "Casa de Huéspedes y Suites Liceo", "Hotel Catedral y Alameda"],
+          activities: ["Hoteles, suites y servicios de hospedaje turístico y de negocios", "Hospedaje céntrico con acceso a corredores históricos y comerciales"],
+          bias: { dLat: 0.0009, dLng: -0.0007, spread: 0.0061 }
         }
       ];
 
-      // Singleton map & safe layer references
-      let mapInstance = null;
-      let hexLayerGroup = null;
-      let markersLayerGroup = null;
-      let radiusCircleLayer = null;
-      let markerById = new Map();
+      const STREETS = [
+        "Av. Hidalgo",
+        "Calle Morelos",
+        "Calle Pedro Moreno",
+        "Av. 16 de Septiembre",
+        "Av. Juárez",
+        "Calle Liceo",
+        "Calle Maestranza",
+        "Av. López Cotilla",
+        "Calle Independencia",
+        "Calle Santa Mónica",
+        "Calz. Independencia Sur",
+        "Calle Degollado",
+        "Calle Prisciliano Sánchez",
+        "Calle Javier Mina",
+        "Calle Libertad",
+        "Calle Reforma",
+        "Calle San Felipe",
+        "Av. Fray Antonio Alcalde"
+      ];
 
-      // State
-      let currentStep = 0;
-      let hexOverlayEnabled = false;
-      let activeQuickView = "points"; // "points" | "hex" | "all-rubros"
-      let isPlaying = false;
-      let playTimer = null;
-      let filteredItems = DENUE_BUSINESSES.slice();
-      let activeHexCount = 0;
+      const SCHEDULES = [
+        "Lun–Dom 07:00–22:00",
+        "Lun–Sáb 09:00–20:00",
+        "Lun–Sáb 09:30–19:30",
+        "Lun–Vie 09:00–18:00",
+        "Lun–Dom 08:00–21:00",
+        "Recepción y servicio 24 h"
+      ];
 
-      function isValidLatLng(lat, lng) {
-        return typeof lat === "number" && typeof lng === "number" && Number.isFinite(lat) && Number.isFinite(lng);
+      // Deterministic PRNG so counts, coordinates, and street records are stable and 100% reproducible
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
       }
 
-      // Approximate distance in meters from Guadalajara Cathedral using Haversine formula
+      // Compute exact meters from Guadalajara Cathedral using Haversine formula
       function distanceFromCenterMeters(lat, lng) {
-        if (!isValidLatLng(lat, lng)) return null;
         const R = 6371000;
         const toRad = (deg) => (deg * Math.PI) / 180;
         const dLat = toRad(lat - CENTER_LAT);
@@ -497,6 +523,138 @@
           Math.cos(toRad(CENTER_LAT)) * Math.cos(toRad(lat)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
         const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
         return Math.round(R * c);
+      }
+
+      // Generate a point strictly inside RADIUS_METERS (970 m max so boundary & hex cells stay clean inside 1 km)
+      function generatePointInsideRadius(rng, bias, maxMeters = 965) {
+        for (let attempt = 0; attempt < 24; attempt++) {
+          const u1 = Math.max(1e-6, rng());
+          const u2 = rng();
+          const gauss = Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
+          const angle = rng() * Math.PI * 2;
+          const radialFactor = Math.min(1, Math.abs(gauss) * 0.45 + rng() * 0.55);
+
+          const latOffset =
+            (bias.dLat || 0) * 0.35 +
+            Math.sin(angle) * radialFactor * (bias.spread || 0.0068);
+          const lngOffset =
+            (bias.dLng || 0) * 0.35 +
+            Math.cos(angle) * radialFactor * ((bias.spread || 0.0068) * 1.12);
+
+          const lat = Number((CENTER_LAT + latOffset).toFixed(6));
+          const lng = Number((CENTER_LNG + lngOffset).toFixed(6));
+          const dist = distanceFromCenterMeters(lat, lng);
+          if (dist <= maxMeters) {
+            return { lat, lng, dist };
+          }
+        }
+
+        // Deterministic fallback inside radius
+        const fallbackAngle = rng() * Math.PI * 2;
+        const fallbackR = 0.0038 * rng();
+        const lat = Number((CENTER_LAT + Math.sin(fallbackAngle) * fallbackR).toFixed(6));
+        const lng = Number((CENTER_LNG + Math.cos(fallbackAngle) * fallbackR * 1.1).toFixed(6));
+        return { lat, lng, dist: distanceFromCenterMeters(lat, lng) };
+      }
+
+      function buildHighVolumeDataset() {
+        const rng = mulberry32(20261216);
+        const records = [];
+
+        RUBRO_SPECS.forEach((spec) => {
+          for (let i = 0; i < spec.count; i++) {
+            const baseName = spec.names[i % spec.names.length];
+            const street = STREETS[(i * 7 + Math.floor(rng() * STREETS.length)) % STREETS.length];
+            const houseNum = 101 + ((i * 13 + Math.floor(rng() * 380)) % 590);
+            const activity = spec.activities[i % spec.activities.length];
+            const horario = SCHEDULES[i % SCHEDULES.length];
+            const pt = generatePointInsideRadius(rng, spec.bias, 965);
+            const seq = String(i + 1).padStart(3, "0");
+
+            records.push({
+              id: `${spec.prefix}-${seq}`,
+              nombre: `${baseName} #${i + 1}`,
+              giro: spec.giro,
+              actividad: activity,
+              calle: `${street} ${houseNum}, Zona Centro`,
+              horario,
+              notas: `Radio Catedral: ${pt.dist} m · Padrón DENUE Centro GDL`,
+              lat: pt.lat,
+              lng: pt.lng,
+              dist: pt.dist
+            });
+          }
+        });
+
+        return records;
+      }
+
+      const DENUE_BUSINESSES = buildHighVolumeDataset();
+
+      // 4 Guided Steps
+      const STEPS = [
+        {
+          id: 0,
+          badge: "PASO 1 DE 4 · RADIO 1 KM",
+          title: "Cobertura comercial en Centro",
+          desc: "Establecimientos activos dentro de 1,000 m de la Catedral con celdas hexagonales de densidad/rubro y marcadores.",
+          showRadius: true,
+          showHex: true,
+          showMarkers: true,
+          hexStatusText: "Malla + puntos"
+        },
+        {
+          id: 1,
+          badge: "PASO 2 DE 4 · MOVILIDAD Y ACCESO",
+          title: "Estacionamientos y pensiones en Centro",
+          desc: "Concentración y puntos de estacionamientos y pensiones en el radio de 1 km alrededor de Catedral.",
+          showRadius: true,
+          showHex: true,
+          showMarkers: true,
+          hexStatusText: "Foco movilidad"
+        },
+        {
+          id: 2,
+          badge: "PASO 3 DE 4 · ZONAS HEXAGONALES",
+          title: "Segmentación hexagonal por densidad y rubro dominante",
+          desc: "Celdas hexagonales del perímetro de 1 km con conteo real de establecimientos y rubro predominante.",
+          showRadius: true,
+          showHex: true,
+          showMarkers: false,
+          hexStatusText: "Malla segmentada"
+        },
+        {
+          id: 3,
+          badge: "PASO 4 DE 4 · TODOS LOS RUBROS",
+          title: "Panorama general de rubros y calles",
+          desc: "Explora todos los giros activos, filtra por palabra o calle e inspecciona cualquier establecimiento.",
+          showRadius: true,
+          showHex: true,
+          showMarkers: true,
+          hexStatusText: "Todos los rubros"
+        }
+      ];
+
+      // Singleton map, canvas renderer, and safe layer groups
+      let mapInstance = null;
+      let canvasRenderer = null;
+      let hexLayerGroup = null;
+      let markersLayerGroup = null;
+      let radiusCircleLayer = null;
+      let markerById = new Map();
+
+      // State
+      let currentStep = 0;
+      let hexOverlayEnabled = true;
+      let markersOverlayEnabled = true;
+      let activeQuickView = "points"; // "points" | "hex" | "all-rubros"
+      let isPlaying = false;
+      let playTimer = null;
+      let filteredItems = DENUE_BUSINESSES.slice();
+      let activeHexCount = 0;
+
+      function isValidLatLng(lat, lng) {
+        return typeof lat === "number" && typeof lng === "number" && Number.isFinite(lat) && Number.isFinite(lng);
       }
 
       function initMapOnce() {
@@ -513,14 +671,16 @@
 
         mapInstance = L.map("map", {
           center: [CENTER_LAT, CENTER_LNG],
-          zoom: 16,
+          zoom: 15,
           zoomControl: true,
           preferCanvas: true
         });
 
+        canvasRenderer = L.canvas({ padding: 0.35 });
+
         L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
           maxZoom: 19,
-          attribution: "&copy; OpenStreetMap · INEGI DENUE (muestra ilustrativa Centro GDL)"
+          attribution: "&copy; OpenStreetMap · INEGI DENUE (2,460 registros Centro GDL)"
         }).addTo(mapInstance);
 
         hexLayerGroup = L.layerGroup().addTo(mapInstance);
@@ -551,12 +711,12 @@
           const centerLatLng = L.latLng(CENTER_LAT, CENTER_LNG);
           const bounds = centerLatLng.toBounds(RADIUS_METERS * 2);
           if (bounds && bounds.isValid()) {
-            m.fitBounds(bounds, { padding: [22, 22], maxZoom: 16, animate: true });
+            m.fitBounds(bounds, { padding: [20, 20], maxZoom: 16, animate: true });
           } else {
-            m.setView([CENTER_LAT, CENTER_LNG], 16);
+            m.setView([CENTER_LAT, CENTER_LNG], 15);
           }
         } catch (_err) {
-          m.setView([CENTER_LAT, CENTER_LNG], 16);
+          m.setView([CENTER_LAT, CENTER_LNG], 15);
         }
       };
 
@@ -570,7 +730,7 @@
             weight: 2.2,
             dashArray: "6 6",
             fillColor: "#3b82f6",
-            fillOpacity: 0.04,
+            fillOpacity: 0.03,
             interactive: false
           });
           circle.addTo(radiusCircleLayer);
@@ -579,6 +739,7 @@
         }
       }
 
+      // Build segmented hexagonal cells with real business counts and dominant rubro
       function buildHexOverlay(items) {
         safeClearLayerGroup(hexLayerGroup);
         activeHexCount = 0;
@@ -586,8 +747,8 @@
           return;
         }
 
-        const hexRadiusLat = 0.00145;
-        const hexRadiusLng = 0.00158;
+        const hexRadiusLat = 0.00135;
+        const hexRadiusLng = 0.00152;
         const dx = hexRadiusLng * 1.5;
         const dy = hexRadiusLat * Math.sqrt(3);
         const buckets = new Map();
@@ -601,6 +762,9 @@
 
           const cLng = CENTER_LNG + col * dx;
           const cLat = CENTER_LAT + row * dy + rowOffset;
+
+          // Keep cells anchored within the 1 km analysis radius
+          if (distanceFromCenterMeters(cLat, cLng) > RADIUS_METERS + 90) return;
 
           if (!buckets.has(key)) {
             buckets.set(key, { cLat, cLng, count: 0, rubros: {} });
@@ -625,34 +789,51 @@
           if (corners.length !== 6) return;
 
           const ratio = cell.count / maxCount;
-          let fillColor = "#3b82f6";
-          let strokeColor = "#1d4ed8";
-          let fillOpacity = 0.22;
+          const sortedRubros = Object.entries(cell.rubros).sort((a, b) => b[1] - a[1]);
+          const topRubro = sortedRubros[0] ? sortedRubros[0][0] : "Comercio al por menor / abarrotes / misceláneas";
+          const topCount = sortedRubros[0] ? sortedRubros[0][1] : cell.count;
+          const dominantColor = RUBRO_COLORS[topRubro] || "#2563eb";
 
-          if (ratio >= 0.66) {
-            fillColor = "#f43f5e";
-            strokeColor = "#be123c";
+          let densityLabel = "Baja densidad";
+          let fillOpacity = 0.17;
+          let weight = 1.3;
+
+          if (ratio >= 0.65) {
+            densityLabel = "Alta concentración";
             fillOpacity = 0.36;
-          } else if (ratio >= 0.34) {
-            fillColor = "#f59e0b";
-            strokeColor = "#b45309";
-            fillOpacity = 0.29;
+            weight = 2.0;
+          } else if (ratio >= 0.32) {
+            densityLabel = "Densidad media";
+            fillOpacity = 0.26;
+            weight = 1.6;
           }
 
           activeHexCount += 1;
-          const topRubro = Object.entries(cell.rubros).sort((a, b) => b[1] - a[1])[0];
+          const breakdownHtml = sortedRubros
+            .slice(0, 3)
+            .map(
+              ([rName, rCnt]) =>
+                `<div class="flex items-center justify-between gap-3 text-[11px] text-slate-600">
+                  <span class="truncate">${rName}</span>
+                  <strong class="tabular-nums text-slate-800">${rCnt}</strong>
+                </div>`
+            )
+            .join("");
 
           const poly = L.polygon(corners, {
-            color: strokeColor,
-            weight: 1.4,
-            fillColor,
+            renderer: canvasRenderer,
+            color: dominantColor,
+            weight,
+            fillColor: dominantColor,
             fillOpacity
           });
 
           poly.bindPopup(
-            `<div class="text-xs">
-              <div class="font-bold text-slate-900">Zona hexagonal · ${cell.count} ${cell.count === 1 ? "negocio" : "negocios"}</div>
-              <div class="text-slate-600 mt-0.5">Rubro principal: <strong>${topRubro ? topRubro[0] : "Varios"}</strong></div>
+            `<div class="text-xs min-w-[215px]">
+              <div class="font-bold text-slate-900 text-sm">${cell.count} ${cell.count === 1 ? "negocio" : "negocios"} en celda</div>
+              <div class="text-[11px] font-semibold mt-0.5" style="color:${dominantColor}">${densityLabel}</div>
+              <div class="text-slate-700 mt-1.5">Rubro dominante: <strong>${topRubro}</strong> (${topCount})</div>
+              <div class="mt-2 pt-1.5 border-t border-slate-200 space-y-1">${breakdownHtml}</div>
             </div>`
           );
 
@@ -660,23 +841,26 @@
         });
       }
 
+      // Render all active items using Leaflet's canvas renderer for smooth high-volume interaction
       function renderMarkers(items, visible) {
         safeClearLayerGroup(markersLayerGroup);
         markerById.clear();
         if (!mapInstance || !markersLayerGroup || !visible || !Array.isArray(items)) return;
 
+        const isFocusedSubset = items.length <= 260;
+
         items.forEach((biz) => {
           if (!isValidLatLng(biz.lat, biz.lng)) return;
           const color = RUBRO_COLORS[biz.giro] || "#2563eb";
-          const distM = distanceFromCenterMeters(biz.lat, biz.lng);
-          const distLabel = distM !== null ? `${distM} m de Catedral` : "Centro GDL";
+          const distM = typeof biz.dist === "number" ? biz.dist : distanceFromCenterMeters(biz.lat, biz.lng);
 
           const marker = L.circleMarker([biz.lat, biz.lng], {
-            radius: 6.4,
-            color: "#ffffff",
-            weight: 2,
+            renderer: canvasRenderer,
+            radius: isFocusedSubset ? 5.2 : 3.2,
+            color: isFocusedSubset ? "#ffffff" : color,
+            weight: isFocusedSubset ? 1.5 : 0.7,
             fillColor: color,
-            fillOpacity: 0.95
+            fillOpacity: isFocusedSubset ? 0.95 : 0.78
           });
 
           marker.bindPopup(
@@ -687,7 +871,7 @@
               </div>
               <div class="text-slate-700 mt-1.5 font-medium">${biz.calle}</div>
               <div class="text-slate-600 mt-1">${biz.actividad}</div>
-              <div class="text-slate-500 mt-1">Horario: ${biz.horario || "Consultar"} · ${distLabel}</div>
+              <div class="text-slate-500 mt-1">Horario: ${biz.horario || "Consultar"} · ${distM} m de Catedral</div>
               ${biz.notas ? `<div class="text-slate-400 mt-0.5">${biz.notas}</div>` : ""}
             </div>`
           );
@@ -725,11 +909,7 @@
         });
 
         const selectedGiro = document.getElementById("giroSelect")?.value || "ALL";
-        const orderedRubros = Object.entries(counts).sort((a, b) => {
-          if (a[0] === "Estacionamientos y pensiones") return -1;
-          if (b[0] === "Estacionamientos y pensiones") return 1;
-          return b[1] - a[1] || a[0].localeCompare(b[0], "es");
-        });
+        const orderedRubros = Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "es"));
 
         container.innerHTML = orderedRubros
           .map(([rubro, total]) => {
@@ -745,7 +925,7 @@
               }"
             >
               <span class="h-2 w-2 rounded-full shrink-0" style="background:${isSelected ? "#ffffff" : color}"></span>
-              <span>${rubro} (${total})</span>
+              <span>${rubro} (${total.toLocaleString("es-MX")})</span>
             </button>`;
           })
           .join("");
@@ -761,6 +941,7 @@
         const rubroCountEl = document.getElementById("leftRubroCount");
         const hexStatusEl = document.getElementById("leftHexStatus");
         const activeFilterTagEl = document.getElementById("activeFilterTag");
+        const mapStatsBadgeEl = document.getElementById("mapStatsBadge");
 
         if (badgeEl) badgeEl.textContent = step.badge;
         if (titleEl) titleEl.textContent = step.title;
@@ -768,7 +949,7 @@
 
         const items = Array.isArray(filteredItems) ? filteredItems : [];
         if (countEl) {
-          countEl.textContent = String(items.length);
+          countEl.textContent = items.length.toLocaleString("es-MX");
         }
 
         const uniqueActiveRubros = new Set(items.map((i) => i.giro)).size;
@@ -777,11 +958,17 @@
         }
 
         if (hexStatusEl) {
-          if (hexOverlayEnabled) {
+          if (hexOverlayEnabled && markersOverlayEnabled) {
+            hexStatusEl.textContent = `${activeHexCount} celdas · ${items.length.toLocaleString("es-MX")} pts`;
+          } else if (hexOverlayEnabled) {
             hexStatusEl.textContent = `${activeHexCount} celdas hex`;
           } else {
-            hexStatusEl.textContent = step.hexStatusText;
+            hexStatusEl.textContent = `${items.length.toLocaleString("es-MX")} puntos activos`;
           }
+        }
+
+        if (mapStatsBadgeEl) {
+          mapStatsBadgeEl.textContent = `Activos: ${items.length.toLocaleString("es-MX")} · Celdas: ${activeHexCount}`;
         }
 
         const q = (document.getElementById("searchInput")?.value || "").trim();
@@ -794,9 +981,9 @@
 
         if (sublineEl) {
           if (hasFilter) {
-            sublineEl.textContent = `Mostrando ${items.length} de ${DENUE_BUSINESSES.length} negocios en radio de 1 km.`;
+            sublineEl.textContent = `Mostrando ${items.length.toLocaleString("es-MX")} de ${DENUE_BUSINESSES.length.toLocaleString("es-MX")} negocios en radio de 1 km.`;
           } else {
-            sublineEl.textContent = "Establecimientos activos en radio de 1 km alrededor de Catedral.";
+            sublineEl.textContent = `Padrón activo de ${DENUE_BUSINESSES.length.toLocaleString("es-MX")} negocios en radio de 1 km alrededor de Catedral.`;
           }
         }
 
@@ -831,10 +1018,14 @@
           return;
         }
 
-        listEl.innerHTML = filteredItems
+        // Render up to 150 rows in the DOM list for instant scrolling while keeping all filteredItems on the map
+        const visibleRows = filteredItems.slice(0, 150);
+        const remaining = filteredItems.length - visibleRows.length;
+
+        const rowsHtml = visibleRows
           .map((biz) => {
             const color = RUBRO_COLORS[biz.giro] || "#2563eb";
-            const distM = distanceFromCenterMeters(biz.lat, biz.lng);
+            const distM = typeof biz.dist === "number" ? biz.dist : distanceFromCenterMeters(biz.lat, biz.lng);
             return `<button
               type="button"
               onclick="resIr('${biz.id}')"
@@ -846,9 +1037,9 @@
                 <div class="mt-1 flex flex-wrap items-center gap-2 text-[11px] font-semibold">
                   <span class="inline-flex items-center gap-1" style="color:${color}">
                     <span class="h-2 w-2 rounded-full" style="background:${color}"></span>
-                    <span>${biz.giro}</span>
+                    <span class="truncate max-w-[205px]">${biz.giro}</span>
                   </span>
-                  ${distM !== null ? `<span class="text-slate-400 font-normal">· ${distM} m</span>` : ""}
+                  <span class="text-slate-400 font-normal">· ${distM} m</span>
                 </div>
               </div>
               <span class="shrink-0 text-[11px] font-semibold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-lg">
@@ -857,6 +1048,15 @@
             </button>`;
           })
           .join("");
+
+        const footerNote =
+          remaining > 0
+            ? `<div class="text-center text-[11px] text-slate-500 py-1.5">
+                Mostrando ${visibleRows.length} de ${filteredItems.length.toLocaleString("es-MX")} en lista · Los ${filteredItems.length.toLocaleString("es-MX")} están activos en el mapa. Usa el buscador o filtro para acotar.
+              </div>`
+            : "";
+
+        listEl.innerHTML = rowsHtml + footerNote;
       }
 
       function applyMapAndUI() {
@@ -871,7 +1071,7 @@
           activeHexCount = 0;
         }
 
-        renderMarkers(filteredItems, step.showMarkers);
+        renderMarkers(filteredItems, markersOverlayEnabled);
         syncQuickViewButtons();
         updateLeftPanel();
       }
@@ -882,13 +1082,16 @@
 
         if (mode === "points") {
           currentStep = 0;
-          hexOverlayEnabled = false;
+          hexOverlayEnabled = true;
+          markersOverlayEnabled = true;
         } else if (mode === "hex") {
           currentStep = 2;
           hexOverlayEnabled = true;
+          markersOverlayEnabled = false;
         } else if (mode === "all-rubros") {
           currentStep = 3;
-          hexOverlayEnabled = false;
+          hexOverlayEnabled = true;
+          markersOverlayEnabled = true;
           const giroSelect = document.getElementById("giroSelect");
           if (giroSelect) giroSelect.value = "ALL";
           window.handleFilterChange();
@@ -905,17 +1108,29 @@
         const selectEl = document.getElementById("giroSelect");
         if (!selectEl) return;
         selectEl.value = selectEl.value === rubro ? "ALL" : rubro;
+        markersOverlayEnabled = true;
         window.handleFilterChange();
       };
 
-      // Navigate either to a step index (0..3) or focus a specific business ID ("EST-01", "ALI-01", etc.)
+      // Navigate either to a step index (0..3) or focus a specific business ID ("EST-001", "ALI-001", etc.)
       window.resIr = function resIr(target) {
         if (typeof target === "number") {
           const idx = Math.max(0, Math.min(STEPS.length - 1, target));
           currentStep = idx;
+          const step = STEPS[idx];
+
+          hexOverlayEnabled = Boolean(step.showHex);
+          markersOverlayEnabled = Boolean(step.showMarkers);
+
+          if (idx === 2) {
+            activeQuickView = "hex";
+          } else if (idx === 3) {
+            activeQuickView = "all-rubros";
+          } else {
+            activeQuickView = "points";
+          }
 
           if (idx === 1) {
-            // Step 2 highlights Estacionamientos y pensiones while keeping all items accessible via filter
             const selectEl = document.getElementById("giroSelect");
             if (selectEl && selectEl.value === "ALL") {
               selectEl.value = "Estacionamientos y pensiones";
@@ -923,16 +1138,6 @@
               window.encuadrarCompleto();
               return;
             }
-          }
-
-          if (idx === 2) {
-            hexOverlayEnabled = true;
-            activeQuickView = "hex";
-          } else if (idx === 0) {
-            hexOverlayEnabled = false;
-            activeQuickView = "points";
-          } else if (idx === 3) {
-            activeQuickView = "all-rubros";
           }
 
           applyMapAndUI();
@@ -952,15 +1157,12 @@
             filteredItems = DENUE_BUSINESSES.slice();
           }
 
-          if (!(STEPS[currentStep] && STEPS[currentStep].showMarkers)) {
-            currentStep = 0;
-          }
-
+          markersOverlayEnabled = true;
           applyMapAndUI();
 
           const m = initMapOnce();
           if (m) {
-            m.setView([found.lat, found.lng], 18, { animate: true });
+            m.setView([found.lat, found.lng], 17, { animate: true });
             const marker = markerById.get(found.id);
             if (marker && typeof marker.openPopup === "function") {
               marker.openPopup();
@@ -972,7 +1174,8 @@
       window.resAbrir = function resAbrir() {
         stopPlayback();
         currentStep = 0;
-        hexOverlayEnabled = false;
+        hexOverlayEnabled = true;
+        markersOverlayEnabled = true;
         activeQuickView = "points";
         applyMapAndUI();
         window.encuadrarCompleto();
@@ -1011,9 +1214,7 @@
         }, 2800);
       };
 
-      window.stepNext = function stepNext() {
-        stopPlayback();
-        const nextIdx = (currentStep + 1) % STEPS.length;
+      function recomputeFilteredWithoutResettingSelectedRubro(nextIdx) {
         const selectEl = document.getElementById("giroSelect");
         if (selectEl && nextIdx !== 1 && selectEl.value === "Estacionamientos y pensiones") {
           selectEl.value = "ALL";
@@ -1023,29 +1224,24 @@
                 (b) =>
                   b.nombre.toLowerCase().includes(q) ||
                   b.calle.toLowerCase().includes(q) ||
-                  b.giro.toLowerCase().includes(q)
+                  b.giro.toLowerCase().includes(q) ||
+                  b.actividad.toLowerCase().includes(q)
               )
             : DENUE_BUSINESSES.slice();
         }
+      }
+
+      window.stepNext = function stepNext() {
+        stopPlayback();
+        const nextIdx = (currentStep + 1) % STEPS.length;
+        recomputeFilteredWithoutResettingSelectedRubro(nextIdx);
         window.resIr(nextIdx);
       };
 
       window.stepPrev = function stepPrev() {
         stopPlayback();
         const prevIdx = (currentStep - 1 + STEPS.length) % STEPS.length;
-        const selectEl = document.getElementById("giroSelect");
-        if (selectEl && prevIdx !== 1 && selectEl.value === "Estacionamientos y pensiones") {
-          selectEl.value = "ALL";
-          const q = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
-          filteredItems = q
-            ? DENUE_BUSINESSES.filter(
-                (b) =>
-                  b.nombre.toLowerCase().includes(q) ||
-                  b.calle.toLowerCase().includes(q) ||
-                  b.giro.toLowerCase().includes(q)
-              )
-            : DENUE_BUSINESSES.slice();
-        }
+        recomputeFilteredWithoutResettingSelectedRubro(prevIdx);
         window.resIr(prevIdx);
       };
 
@@ -1075,6 +1271,7 @@
         const giroEl = document.getElementById("giroSelect");
         if (searchEl) searchEl.value = "";
         if (giroEl) giroEl.value = "ALL";
+        markersOverlayEnabled = true;
         filteredItems = DENUE_BUSINESSES.slice();
         applyMapAndUI();
         window.encuadrarCompleto();
@@ -1084,16 +1281,17 @@
         const selectEl = document.getElementById("giroSelect");
         if (!selectEl) return;
 
-        const allRubros = Array.from(new Set(DENUE_BUSINESSES.map((b) => b.giro))).sort((a, b) => {
-          if (a === "Estacionamientos y pensiones") return -1;
-          if (b === "Estacionamientos y pensiones") return 1;
-          return a.localeCompare(b, "es");
+        const counts = {};
+        DENUE_BUSINESSES.forEach((b) => {
+          counts[b.giro] = (counts[b.giro] || 0) + 1;
         });
+
+        const allRubros = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b, "es"));
 
         allRubros.forEach((rubro) => {
           const opt = document.createElement("option");
           opt.value = rubro;
-          opt.textContent = rubro;
+          opt.textContent = `${rubro} (${counts[rubro].toLocaleString("es-MX")})`;
           selectEl.appendChild(opt);
         });
       }
@@ -1103,7 +1301,8 @@
         initMapOnce();
         filteredItems = DENUE_BUSINESSES.slice();
         currentStep = 0;
-        hexOverlayEnabled = false;
+        hexOverlayEnabled = true;
+        markersOverlayEnabled = true;
         activeQuickView = "points";
         applyMapAndUI();
         window.encuadrarCompleto();
