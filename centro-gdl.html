@@ -168,17 +168,17 @@
             id="quickViewPoints"
             type="button"
             onclick="setQuickView('points')"
-            class="neu-pill neu-pill-active px-3 py-1 text-xs font-semibold text-slate-700"
+            class="neu-pill px-3 py-1 text-xs font-semibold text-slate-700"
           >
-            Vista general / Puntos
+            Puntos y detalle
           </button>
           <button
             id="quickViewHex"
             type="button"
             onclick="setQuickView('hex')"
-            class="neu-pill px-3 py-1 text-xs font-semibold text-slate-700"
+            class="neu-pill neu-pill-active px-3 py-1 text-xs font-semibold text-slate-700"
           >
-            Zonas hexagonales
+            Segmentación por rubro
           </button>
           <button
             id="quickViewAllRubros"
@@ -307,8 +307,57 @@
           </div>
           <span id="mapStatsBadge" class="font-semibold text-slate-600 tabular-nums"></span>
         </div>
-        <div class="flex-1 relative min-h-[455px]">
-          <div id="map"></div>
+
+        <!-- Map + Side Contextual Inspector Row -->
+        <div class="flex-1 flex flex-col md:flex-row gap-3 min-h-[455px]">
+          <div class="flex-1 relative min-h-[340px] md:min-h-[455px]">
+            <div id="map"></div>
+          </div>
+
+          <!-- Side Inspector Card right next to the map -->
+          <aside
+            id="mapSideInspector"
+            aria-label="Ficha contextual del elemento seleccionado en el mapa"
+            class="w-full md:w-[255px] xl:w-[275px] shrink-0 rounded-2xl bg-white/90 border border-slate-200/80 shadow-sm p-3.5 flex flex-col justify-between gap-3"
+          >
+            <div id="inspectorBody" class="space-y-2.5 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-bold uppercase tracking-wider">
+                  Inspector lateral
+                </span>
+                <span class="text-[11px] text-slate-400 font-medium">Sin selección</span>
+              </div>
+              <h2 class="text-sm font-bold text-slate-900 leading-snug">
+                Relación visual y textual
+              </h2>
+              <p class="text-slate-600 leading-relaxed">
+                Haz clic en un <strong>punto</strong> o en una <strong>celda hexagonal</strong> del mapa (o en <em>Ubicar</em> en la lista) para ver su ficha aquí al lado sin perder el mapa de vista.
+              </p>
+              <div class="rounded-xl bg-slate-50 border border-slate-200/70 p-2.5 space-y-1.5 text-[11px] text-slate-600">
+                <div class="font-semibold text-slate-800">Qué verás aquí:</div>
+                <div>• Punto: nombre, rubro, calle, actividad, horario y distancia a Catedral.</div>
+                <div>• Celda: conteo real, nivel de densidad y top 3 rubros.</div>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-200/70 flex items-center justify-between gap-2 text-[11px]">
+              <button
+                type="button"
+                onclick="window.encuadrarCompleto()"
+                class="font-semibold text-blue-600 hover:text-blue-800"
+              >
+                Reencuadrar 1 km
+              </button>
+              <button
+                id="btnClearInspector"
+                type="button"
+                onclick="clearSelectionInspector()"
+                class="font-semibold text-slate-500 hover:text-slate-800"
+              >
+                Limpiar ficha
+              </button>
+            </div>
+          </aside>
         </div>
       </section>
     </div>
@@ -591,37 +640,37 @@
 
       const DENUE_BUSINESSES = buildHighVolumeDataset();
 
-      // 4 Guided Steps
+      // 4 Guided Steps (Step 0 starts clean with segmented hex zones and no raw point cloud)
       const STEPS = [
         {
           id: 0,
           badge: "PASO 1 DE 4 · RADIO 1 KM",
-          title: "Cobertura comercial en Centro",
-          desc: "Establecimientos activos dentro de 1,000 m de la Catedral con celdas hexagonales de densidad/rubro y marcadores.",
+          title: "¿Qué hay en el Centro por rubro?",
+          desc: "Segmentación hexagonal por rubro dominante en un radio de 1 km. Selecciona un rubro o busca para ver los puntos específicos.",
           showRadius: true,
           showHex: true,
-          showMarkers: true,
-          hexStatusText: "Malla + puntos"
+          showMarkers: false,
+          hexStatusText: "Segmentación limpia"
         },
         {
           id: 1,
           badge: "PASO 2 DE 4 · MOVILIDAD Y ACCESO",
           title: "Estacionamientos y pensiones en Centro",
-          desc: "Concentración y puntos de estacionamientos y pensiones en el radio de 1 km alrededor de Catedral.",
+          desc: "Concentración y puntos específicos de estacionamientos y pensiones en el radio de 1 km alrededor de Catedral.",
           showRadius: true,
           showHex: true,
           showMarkers: true,
-          hexStatusText: "Foco movilidad"
+          hexStatusText: "Rubro enfocado"
         },
         {
           id: 2,
-          badge: "PASO 3 DE 4 · ZONAS HEXAGONALES",
-          title: "Segmentación hexagonal por densidad y rubro dominante",
-          desc: "Celdas hexagonales del perímetro de 1 km con conteo real de establecimientos y rubro predominante.",
+          badge: "PASO 3 DE 4 · PUNTOS Y DETALLE",
+          title: "Puntos georreferenciados en el Centro",
+          desc: "Visualización detallada de los puntos activos y celdas hexagonales para inspeccionar establecimientos.",
           showRadius: true,
           showHex: true,
-          showMarkers: false,
-          hexStatusText: "Malla segmentada"
+          showMarkers: true,
+          hexStatusText: "Hex + puntos"
         },
         {
           id: 3,
@@ -643,15 +692,16 @@
       let radiusCircleLayer = null;
       let markerById = new Map();
 
-      // State
+      // State: default to clean segmented hex view without raw point clutter on first load
       let currentStep = 0;
       let hexOverlayEnabled = true;
-      let markersOverlayEnabled = true;
-      let activeQuickView = "points"; // "points" | "hex" | "all-rubros"
+      let markersOverlayEnabled = false;
+      let activeQuickView = "hex"; // "hex" | "points" | "all-rubros"
       let isPlaying = false;
       let playTimer = null;
       let filteredItems = DENUE_BUSINESSES.slice();
       let activeHexCount = 0;
+      let selectedInspection = null;
 
       function isValidLatLng(lat, lng) {
         return typeof lat === "number" && typeof lng === "number" && Number.isFinite(lat) && Number.isFinite(lng);
@@ -828,6 +878,21 @@
             fillOpacity
           });
 
+          const cellData = {
+            count: cell.count,
+            densityLabel,
+            topRubro,
+            topCount,
+            dominantColor,
+            topBreakdown: sortedRubros.slice(0, 3),
+            cLat: cell.cLat,
+            cLng: cell.cLng
+          };
+
+          poly.on("click", function () {
+            renderSideInspectorHex(cellData);
+          });
+
           poly.bindPopup(
             `<div class="text-xs min-w-[215px]">
               <div class="font-bold text-slate-900 text-sm">${cell.count} ${cell.count === 1 ? "negocio" : "negocios"} en celda</div>
@@ -863,6 +928,10 @@
             fillOpacity: isFocusedSubset ? 0.95 : 0.78
           });
 
+          marker.on("click", function () {
+            renderSideInspectorPoint(biz);
+          });
+
           marker.bindPopup(
             `<div class="text-xs max-w-[250px]">
               <div class="font-bold text-slate-900 text-sm">${biz.nombre}</div>
@@ -881,234 +950,315 @@
         });
       }
 
-      function syncQuickViewButtons() {
-        const btnPoints = document.getElementById("quickViewPoints");
-        const btnHex = document.getElementById("quickViewHex");
-        const btnAll = document.getElementById("quickViewAllRubros");
+      function renderSideInspectorPoint(biz) {
+        if (!biz) return;
+        selectedInspection = { type: "point", data: biz };
+        const bodyEl = document.getElementById("inspectorBody");
+        if (!bodyEl) return;
 
-        [btnPoints, btnHex, btnAll].forEach((btn) => {
-          if (btn) btn.classList.remove("neu-pill-active");
-        });
+        const color = RUBRO_COLORS[biz.giro] || "#2563eb";
+        const distM = typeof biz.dist === "number" ? biz.dist : distanceFromCenterMeters(biz.lat, biz.lng);
 
-        if (activeQuickView === "hex" && btnHex) {
-          btnHex.classList.add("neu-pill-active");
-        } else if (activeQuickView === "all-rubros" && btnAll) {
-          btnAll.classList.add("neu-pill-active");
-        } else if (btnPoints) {
-          btnPoints.classList.add("neu-pill-active");
-        }
+        bodyEl.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider" style="background:${color}1f;color:${color}">
+              Establecimiento · ${biz.id}
+            </span>
+            <span class="text-[11px] font-semibold text-slate-500 tabular-nums">${distM} m</span>
+          </div>
+          <h2 class="text-sm font-bold text-slate-900 leading-snug">${biz.nombre}</h2>
+          <div class="text-[11px] font-semibold" style="color:${color}">${biz.giro}</div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200/75 p-2.5 space-y-1.5 text-[11px]">
+            <div><span class="font-semibold text-slate-500">Dirección:</span> <span class="text-slate-800 font-medium">${biz.calle}</span></div>
+            <div><span class="font-semibold text-slate-500">Giro / Actividad:</span> <span class="text-slate-700">${biz.actividad}</span></div>
+            <div><span class="font-semibold text-slate-500">Horario:</span> <span class="text-slate-700">${biz.horario || "Consultar"}</span></div>
+          </div>
+          <div class="text-[11px] text-slate-500 tabular-nums">
+            Coord: ${biz.lat.toFixed(4)}° N, ${Math.abs(biz.lng).toFixed(4)}° W
+          </div>
+        `;
       }
 
-      function renderRubroPills() {
+      function renderSideInspectorHex(cell) {
+        if (!cell) return;
+        selectedInspection = { type: "hex", data: cell };
+        const bodyEl = document.getElementById("inspectorBody");
+        if (!bodyEl) return;
+
+        const breakdownRows = (cell.topBreakdown || [])
+          .map(([rName, rCnt]) => {
+            const rColor = RUBRO_COLORS[rName] || "#2563eb";
+            return `<div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="inline-flex items-center gap-1.5 min-w-0 text-slate-700">
+                <span class="h-2 w-2 rounded-full shrink-0" style="background:${rColor}"></span>
+                <span class="truncate">${rName}</span>
+              </span>
+              <strong class="tabular-nums text-slate-900 shrink-0">${rCnt}</strong>
+            </div>`;
+          })
+          .join("");
+
+        bodyEl.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider" style="background:${cell.dominantColor}1f;color:${cell.dominantColor}">
+              Celda hexagonal
+            </span>
+            <span class="text-[11px] font-semibold" style="color:${cell.dominantColor}">${cell.densityLabel}</span>
+          </div>
+          <h2 class="text-sm font-bold text-slate-900 leading-snug">
+            ${cell.count.toLocaleString("es-MX")} ${cell.count === 1 ? "negocio en celda" : "negocios en celda"}
+          </h2>
+          <div class="rounded-xl bg-slate-50 border border-slate-200/75 p-2.5 space-y-1 text-[11px]">
+            <div class="font-semibold text-slate-500">Rubro dominante:</div>
+            <div class="font-bold text-slate-800">${cell.topRubro} (${cell.topCount})</div>
+          </div>
+          <div class="space-y-1.5">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Principales rubros en celda</div>
+            ${breakdownRows}
+          </div>
+        `;
+      }
+
+      window.clearSelectionInspector = function clearSelectionInspector() {
+        selectedInspection = null;
+        const bodyEl = document.getElementById("inspectorBody");
+        if (!bodyEl) return;
+        bodyEl.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-bold uppercase tracking-wider">
+              Inspector lateral
+            </span>
+            <span class="text-[11px] text-slate-400 font-medium">Sin selección</span>
+          </div>
+          <h2 class="text-sm font-bold text-slate-900 leading-snug">
+            Relación visual y textual
+          </h2>
+          <p class="text-slate-600 leading-relaxed">
+            Haz clic en un <strong>punto</strong> o en una <strong>celda hexagonal</strong> del mapa (o en <em>Ubicar</em> en la lista) para ver su ficha aquí al lado sin perder el mapa de vista.
+          </p>
+          <div class="rounded-xl bg-slate-50 border border-slate-200/70 p-2.5 space-y-1.5 text-[11px] text-slate-600">
+            <div class="font-semibold text-slate-800">Qué verás aquí:</div>
+            <div>• Punto: nombre, rubro, calle, actividad, horario y distancia a Catedral.</div>
+            <div>• Celda: conteo real, nivel de densidad y top 3 rubros.</div>
+          </div>
+        `;
+      };
+
+      // Update quick-view toggle buttons ("points" | "hex" | "all-rubros")
+      window.setQuickView = function setQuickView(mode) {
+        stopPlayback();
+        activeQuickView = mode;
+        const giroEl = document.getElementById("giroSelect");
+
+        if (mode === "points") {
+          hexOverlayEnabled = true;
+          markersOverlayEnabled = true;
+        } else if (mode === "hex") {
+          hexOverlayEnabled = true;
+          markersOverlayEnabled = false;
+        } else if (mode === "all-rubros") {
+          if (giroEl) giroEl.value = "ALL";
+          const q = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+          filteredItems = q
+            ? DENUE_BUSINESSES.filter(
+                (b) =>
+                  b.nombre.toLowerCase().includes(q) ||
+                  b.calle.toLowerCase().includes(q) ||
+                  b.giro.toLowerCase().includes(q) ||
+                  b.actividad.toLowerCase().includes(q)
+              )
+            : DENUE_BUSINESSES.slice();
+          hexOverlayEnabled = true;
+          markersOverlayEnabled = true;
+        }
+
+        applyMapAndUI();
+      };
+
+      function syncQuickViewButtons() {
+        const mapBtn = {
+          points: document.getElementById("quickViewPoints"),
+          hex: document.getElementById("quickViewHex"),
+          "all-rubros": document.getElementById("quickViewAllRubros")
+        };
+        Object.entries(mapBtn).forEach(([key, btn]) => {
+          if (!btn) return;
+          btn.classList.toggle("neu-pill-active", activeQuickView === key);
+        });
+      }
+
+      function renderRubroPills(items, selectedRubro) {
         const container = document.getElementById("rubroPillsContainer");
         if (!container) return;
 
         const counts = {};
-        DENUE_BUSINESSES.forEach((biz) => {
-          counts[biz.giro] = (counts[biz.giro] || 0) + 1;
+        items.forEach((b) => {
+          counts[b.giro] = (counts[b.giro] || 0) + 1;
         });
 
-        const selectedGiro = document.getElementById("giroSelect")?.value || "ALL";
-        const orderedRubros = Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "es"));
+        const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+        const rubroCountEl = document.getElementById("leftRubroCount");
+        if (rubroCountEl) {
+          rubroCountEl.textContent = String(sorted.length);
+        }
 
-        container.innerHTML = orderedRubros
-          .map(([rubro, total]) => {
+        const activeTagEl = document.getElementById("activeFilterTag");
+        if (activeTagEl) {
+          activeTagEl.textContent = selectedRubro && selectedRubro !== "ALL" ? "Rubro filtrado" : "";
+        }
+
+        container.innerHTML = sorted
+          .map(([rubro, cnt]) => {
             const color = RUBRO_COLORS[rubro] || "#2563eb";
-            const isSelected = selectedGiro === rubro;
+            const isSelected = selectedRubro === rubro;
+            const safeRubro = rubro.replace(/'/g, "\\'");
             return `<button
               type="button"
-              onclick="selectRubroPill('${rubro.replace(/'/g, "\\'")}')"
-              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition ${
+              onclick="window.selectRubroPill('${safeRubro}')"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold transition ${
                 isSelected
-                  ? "bg-blue-600 text-white border-blue-600 shadow-sm"
-                  : "bg-white/90 text-slate-700 border-slate-200/80 hover:bg-white"
+                  ? "bg-blue-600 text-white shadow-sm"
+                  : "bg-white/90 text-slate-700 border border-slate-200/80 hover:border-blue-300"
               }"
             >
               <span class="h-2 w-2 rounded-full shrink-0" style="background:${isSelected ? "#ffffff" : color}"></span>
-              <span>${rubro} (${total.toLocaleString("es-MX")})</span>
+              <span class="truncate max-w-[165px]">${rubro}</span>
+              <span class="tabular-nums opacity-80">${cnt.toLocaleString("es-MX")}</span>
             </button>`;
           })
           .join("");
       }
 
-      function updateLeftPanel() {
-        const step = STEPS[currentStep] || STEPS[0];
-        const badgeEl = document.getElementById("headerStepBadge");
-        const titleEl = document.getElementById("stepTitle");
-        const descEl = document.getElementById("stepDesc");
-        const countEl = document.getElementById("leftCount");
-        const sublineEl = document.getElementById("leftSubline");
-        const rubroCountEl = document.getElementById("leftRubroCount");
-        const hexStatusEl = document.getElementById("leftHexStatus");
-        const activeFilterTagEl = document.getElementById("activeFilterTag");
-        const mapStatsBadgeEl = document.getElementById("mapStatsBadge");
+      function renderBusinessList(items) {
+        const listEl = document.getElementById("businessList");
+        if (!listEl) return;
 
-        if (badgeEl) badgeEl.textContent = step.badge;
-        if (titleEl) titleEl.textContent = step.title;
-        if (descEl) descEl.textContent = step.desc;
-
-        const items = Array.isArray(filteredItems) ? filteredItems : [];
-        if (countEl) {
-          countEl.textContent = items.length.toLocaleString("es-MX");
+        if (!Array.isArray(items) || items.length === 0) {
+          listEl.innerHTML = `
+            <div class="rounded-xl bg-white/80 border border-slate-200/75 p-4 text-center text-xs text-slate-500">
+              No se encontraron establecimientos con los filtros actuales.
+            </div>
+          `;
+          return;
         }
 
-        const uniqueActiveRubros = new Set(items.map((i) => i.giro)).size;
-        if (rubroCountEl) {
-          rubroCountEl.textContent = String(uniqueActiveRubros);
-        }
+        // Render up to 60 items at a time to keep DOM updates snappy across 2,460 records
+        const previewSlice = items.slice(0, 60);
+        const rowsHtml = previewSlice
+          .map((biz) => {
+            const color = RUBRO_COLORS[biz.giro] || "#2563eb";
+            const distM = typeof biz.dist === "number" ? biz.dist : distanceFromCenterMeters(biz.lat, biz.lng);
+            return `<article class="rounded-xl bg-white/90 border border-slate-200/75 p-2.5 flex items-start justify-between gap-2.5 hover:border-blue-300 transition">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="h-2 w-2 rounded-full shrink-0" style="background:${color}"></span>
+                  <h3 class="text-xs font-bold text-slate-900 truncate">${biz.nombre}</h3>
+                </div>
+                <div class="text-[11px] text-slate-600 truncate mt-0.5">${biz.calle}</div>
+                <div class="text-[10px] text-slate-400 mt-0.5">${biz.giro} · ${distM} m</div>
+              </div>
+              <button
+                type="button"
+                onclick="window.resIr('${biz.id}')"
+                class="shrink-0 px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white text-[11px] font-semibold transition"
+              >
+                Ubicar
+              </button>
+            </article>`;
+          })
+          .join("");
 
-        if (hexStatusEl) {
-          if (hexOverlayEnabled && markersOverlayEnabled) {
-            hexStatusEl.textContent = `${activeHexCount} celdas · ${items.length.toLocaleString("es-MX")} pts`;
-          } else if (hexOverlayEnabled) {
-            hexStatusEl.textContent = `${activeHexCount} celdas hex`;
-          } else {
-            hexStatusEl.textContent = `${items.length.toLocaleString("es-MX")} puntos activos`;
-          }
-        }
+        const extraNotice =
+          items.length > previewSlice.length
+            ? `<div class="text-center text-[11px] text-slate-500 py-1">
+                Mostrando ${previewSlice.length} de ${items.length.toLocaleString("es-MX")} coincidencias. Refina la búsqueda o el rubro para acotar.
+              </div>`
+            : "";
 
-        if (mapStatsBadgeEl) {
-          mapStatsBadgeEl.textContent = `Activos: ${items.length.toLocaleString("es-MX")} · Celdas: ${activeHexCount}`;
-        }
-
-        const q = (document.getElementById("searchInput")?.value || "").trim();
-        const g = document.getElementById("giroSelect")?.value || "ALL";
-        const hasFilter = q.length > 0 || g !== "ALL";
-
-        if (activeFilterTagEl) {
-          activeFilterTagEl.textContent = g !== "ALL" ? g : q ? `Filtro: "${q}"` : "Todos los rubros";
-        }
-
-        if (sublineEl) {
-          if (hasFilter) {
-            sublineEl.textContent = `Mostrando ${items.length.toLocaleString("es-MX")} de ${DENUE_BUSINESSES.length.toLocaleString("es-MX")} negocios en radio de 1 km.`;
-          } else {
-            sublineEl.textContent = `Padrón activo de ${DENUE_BUSINESSES.length.toLocaleString("es-MX")} negocios en radio de 1 km alrededor de Catedral.`;
-          }
-        }
-
-        renderRubroPills();
-        renderStepDots();
-        renderBusinessList();
+        listEl.innerHTML = rowsHtml + extraNotice;
       }
 
       function renderStepDots() {
         const dotsEl = document.getElementById("stepDots");
         if (!dotsEl) return;
-        dotsEl.innerHTML = STEPS.map((s, idx) => {
+        dotsEl.innerHTML = STEPS.map((st, idx) => {
           const active = idx === currentStep;
           return `<button
             type="button"
-            onclick="resIr(${idx})"
-            title="${s.title}"
+            onclick="window.resIr(${idx})"
             aria-label="Ir al paso ${idx + 1}"
-            class="h-2.5 rounded-full transition-all ${active ? "w-7 bg-blue-600" : "w-2.5 bg-slate-300 hover:bg-slate-400"}"
+            class="h-2.5 rounded-full transition-all ${
+              active ? "w-6 bg-blue-600" : "w-2.5 bg-slate-300 hover:bg-slate-400"
+            }"
           ></button>`;
         }).join("");
       }
 
-      function renderBusinessList() {
-        const listEl = document.getElementById("businessList");
-        if (!listEl) return;
-
-        if (!Array.isArray(filteredItems) || filteredItems.length === 0) {
-          listEl.innerHTML = `<div class="rounded-2xl bg-white/80 p-4 text-center text-xs sm:text-sm text-slate-500 border border-slate-200/75">
-            No se encontraron negocios con ese criterio. Usa "Limpiar filtros" para ver todo el Centro.
-          </div>`;
-          return;
-        }
-
-        // Render up to 150 rows in the DOM list for instant scrolling while keeping all filteredItems on the map
-        const visibleRows = filteredItems.slice(0, 150);
-        const remaining = filteredItems.length - visibleRows.length;
-
-        const rowsHtml = visibleRows
-          .map((biz) => {
-            const color = RUBRO_COLORS[biz.giro] || "#2563eb";
-            const distM = typeof biz.dist === "number" ? biz.dist : distanceFromCenterMeters(biz.lat, biz.lng);
-            return `<button
-              type="button"
-              onclick="resIr('${biz.id}')"
-              class="w-full text-left rounded-2xl bg-white/90 hover:bg-white p-3 border border-slate-200/75 shadow-sm transition flex items-start justify-between gap-2.5"
-            >
-              <div class="min-w-0">
-                <div class="font-semibold text-xs sm:text-sm text-slate-900 truncate">${biz.nombre}</div>
-                <div class="text-[11px] text-slate-600 truncate mt-0.5">${biz.calle}</div>
-                <div class="mt-1 flex flex-wrap items-center gap-2 text-[11px] font-semibold">
-                  <span class="inline-flex items-center gap-1" style="color:${color}">
-                    <span class="h-2 w-2 rounded-full" style="background:${color}"></span>
-                    <span class="truncate max-w-[205px]">${biz.giro}</span>
-                  </span>
-                  <span class="text-slate-400 font-normal">· ${distM} m</span>
-                </div>
-              </div>
-              <span class="shrink-0 text-[11px] font-semibold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-lg">
-                Ubicar
-              </span>
-            </button>`;
-          })
-          .join("");
-
-        const footerNote =
-          remaining > 0
-            ? `<div class="text-center text-[11px] text-slate-500 py-1.5">
-                Mostrando ${visibleRows.length} de ${filteredItems.length.toLocaleString("es-MX")} en lista · Los ${filteredItems.length.toLocaleString("es-MX")} están activos en el mapa. Usa el buscador o filtro para acotar.
-              </div>`
-            : "";
-
-        listEl.innerHTML = rowsHtml + footerNote;
-      }
-
+      // Central UI + Leaflet layer synchronization function
       function applyMapAndUI() {
         initMapOnce();
         const step = STEPS[currentStep] || STEPS[0];
-        renderRadiusCircle(step.showRadius);
+        const selectedRubro = document.getElementById("giroSelect")?.value || "ALL";
 
-        if (hexOverlayEnabled || step.showHex) {
+        // Update step metadata
+        const badgeEl = document.getElementById("headerStepBadge");
+        const titleEl = document.getElementById("stepTitle");
+        const descEl = document.getElementById("stepDesc");
+        if (badgeEl) badgeEl.textContent = step.badge;
+        if (titleEl) titleEl.textContent = step.title;
+        if (descEl) descEl.textContent = step.desc;
+
+        // Update KPI counter and status labels
+        const countEl = document.getElementById("leftCount");
+        const sublineEl = document.getElementById("leftSubline");
+        const hexStatusEl = document.getElementById("leftHexStatus");
+        if (countEl) countEl.textContent = filteredItems.length.toLocaleString("es-MX");
+        if (sublineEl) {
+          sublineEl.textContent =
+            selectedRubro !== "ALL"
+              ? `Filtrado por ${selectedRubro} dentro del radio de 1 km.`
+              : "Establecimientos activos en radio de 1 km alrededor de Catedral.";
+        }
+        if (hexStatusEl) {
+          hexStatusEl.textContent = markersOverlayEnabled
+            ? "Hex + puntos activos"
+            : step.hexStatusText || "Segmentación limpia";
+        }
+
+        // Update map layers
+        renderRadiusCircle(step.showRadius !== false);
+        if (hexOverlayEnabled) {
           buildHexOverlay(filteredItems);
         } else {
           safeClearLayerGroup(hexLayerGroup);
           activeHexCount = 0;
         }
-
         renderMarkers(filteredItems, markersOverlayEnabled);
-        syncQuickViewButtons();
-        updateLeftPanel();
-      }
 
-      window.setQuickView = function setQuickView(mode) {
-        stopPlayback();
-        activeQuickView = mode;
-
-        if (mode === "points") {
-          currentStep = 0;
-          hexOverlayEnabled = true;
-          markersOverlayEnabled = true;
-        } else if (mode === "hex") {
-          currentStep = 2;
-          hexOverlayEnabled = true;
-          markersOverlayEnabled = false;
-        } else if (mode === "all-rubros") {
-          currentStep = 3;
-          hexOverlayEnabled = true;
-          markersOverlayEnabled = true;
-          const giroSelect = document.getElementById("giroSelect");
-          if (giroSelect) giroSelect.value = "ALL";
-          window.handleFilterChange();
-          window.encuadrarCompleto();
-          return;
+        const statsBadgeEl = document.getElementById("mapStatsBadge");
+        if (statsBadgeEl) {
+          const ptsLabel = markersOverlayEnabled
+            ? `${filteredItems.length.toLocaleString("es-MX")} puntos`
+            : "Puntos ocultos";
+          statsBadgeEl.textContent = `${activeHexCount} celdas · ${ptsLabel}`;
         }
 
-        applyMapAndUI();
-        window.encuadrarCompleto();
-      };
+        // Sync left directory, pills, step dots, and quick-view pills
+        renderRubroPills(filteredItems, selectedRubro);
+        renderBusinessList(filteredItems);
+        renderStepDots();
+        syncQuickViewButtons();
+      }
 
       window.selectRubroPill = function selectRubroPill(rubro) {
         stopPlayback();
         const selectEl = document.getElementById("giroSelect");
         if (!selectEl) return;
-        selectEl.value = selectEl.value === rubro ? "ALL" : rubro;
-        markersOverlayEnabled = true;
+        const nextVal = selectEl.value === rubro ? "ALL" : rubro;
+        selectEl.value = nextVal;
+        // Reveal specific points as soon as a rubro is selected; return to clean hex overview if cleared
+        markersOverlayEnabled = nextVal !== "ALL";
+        activeQuickView = nextVal !== "ALL" ? "points" : "hex";
         window.handleFilterChange();
       };
 
@@ -1122,7 +1272,7 @@
           hexOverlayEnabled = Boolean(step.showHex);
           markersOverlayEnabled = Boolean(step.showMarkers);
 
-          if (idx === 2) {
+          if (idx === 0) {
             activeQuickView = "hex";
           } else if (idx === 3) {
             activeQuickView = "all-rubros";
@@ -1159,6 +1309,7 @@
 
           markersOverlayEnabled = true;
           applyMapAndUI();
+          renderSideInspectorPoint(found);
 
           const m = initMapOnce();
           if (m) {
@@ -1175,8 +1326,8 @@
         stopPlayback();
         currentStep = 0;
         hexOverlayEnabled = true;
-        markersOverlayEnabled = true;
-        activeQuickView = "points";
+        markersOverlayEnabled = false;
+        activeQuickView = "hex";
         applyMapAndUI();
         window.encuadrarCompleto();
       };
@@ -1248,6 +1399,13 @@
       window.handleFilterChange = function handleFilterChange() {
         const q = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
         const g = document.getElementById("giroSelect")?.value || "ALL";
+        const hasActiveFilter = q.length > 0 || g !== "ALL";
+
+        // Automatically reveal specific points when searching or filtering by rubro
+        if (hasActiveFilter) {
+          markersOverlayEnabled = true;
+          activeQuickView = "points";
+        }
 
         filteredItems = DENUE_BUSINESSES.filter((biz) => {
           const matchesRubro = g === "ALL" || biz.giro === g;
@@ -1271,7 +1429,10 @@
         const giroEl = document.getElementById("giroSelect");
         if (searchEl) searchEl.value = "";
         if (giroEl) giroEl.value = "ALL";
-        markersOverlayEnabled = true;
+        currentStep = 0;
+        hexOverlayEnabled = true;
+        markersOverlayEnabled = false;
+        activeQuickView = "hex";
         filteredItems = DENUE_BUSINESSES.slice();
         applyMapAndUI();
         window.encuadrarCompleto();
@@ -1302,8 +1463,8 @@
         filteredItems = DENUE_BUSINESSES.slice();
         currentStep = 0;
         hexOverlayEnabled = true;
-        markersOverlayEnabled = true;
-        activeQuickView = "points";
+        markersOverlayEnabled = false;
+        activeQuickView = "hex";
         applyMapAndUI();
         window.encuadrarCompleto();
       });
