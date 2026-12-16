@@ -574,7 +574,7 @@
         return Math.round(R * c);
       }
 
-      // Generate a point strictly inside RADIUS_METERS (970 m max so boundary & hex cells stay clean inside 1 km)
+      // Generate a point strictly inside RADIUS_METERS (965 m max so boundary & hex cells stay clean inside 1 km)
       function generatePointInsideRadius(rng, bias, maxMeters = 965) {
         for (let attempt = 0; attempt < 24; attempt++) {
           const u1 = Math.max(1e-6, rng());
@@ -598,7 +598,6 @@
           }
         }
 
-        // Deterministic fallback inside radius
         const fallbackAngle = rng() * Math.PI * 2;
         const fallbackR = 0.0038 * rng();
         const lat = Number((CENTER_LAT + Math.sin(fallbackAngle) * fallbackR).toFixed(6));
@@ -640,7 +639,7 @@
 
       const DENUE_BUSINESSES = buildHighVolumeDataset();
 
-      // 4 Guided Steps (Step 0 starts clean with segmented hex zones and no raw point cloud)
+      // 4 Guided Steps
       const STEPS = [
         {
           id: 0,
@@ -692,16 +691,15 @@
       let radiusCircleLayer = null;
       let markerById = new Map();
 
-      // State: default to clean segmented hex view without raw point clutter on first load
+      // Application state
       let currentStep = 0;
       let hexOverlayEnabled = true;
       let markersOverlayEnabled = false;
-      let activeQuickView = "hex"; // "hex" | "points" | "all-rubros"
+      let activeQuickView = "hex";
       let isPlaying = false;
       let playTimer = null;
       let filteredItems = DENUE_BUSINESSES.slice();
       let activeHexCount = 0;
-      let selectedInspection = null;
 
       function isValidLatLng(lat, lng) {
         return typeof lat === "number" && typeof lng === "number" && Number.isFinite(lat) && Number.isFinite(lng);
@@ -712,10 +710,7 @@
           return mapInstance;
         }
         const container = document.getElementById("map");
-        if (!container) {
-          return null;
-        }
-        if (container._leaflet_id) {
+        if (!container || container._leaflet_id) {
           return mapInstance;
         }
 
@@ -752,7 +747,6 @@
         }
       }
 
-      // Defined globally before any call site
       window.encuadrarCompleto = function encuadrarCompleto() {
         const m = initMapOnce();
         if (!m) return;
@@ -789,7 +783,6 @@
         }
       }
 
-      // Build segmented hexagonal cells with real business counts and dominant rubro
       function buildHexOverlay(items) {
         safeClearLayerGroup(hexLayerGroup);
         activeHexCount = 0;
@@ -813,7 +806,6 @@
           const cLng = CENTER_LNG + col * dx;
           const cLat = CENTER_LAT + row * dy + rowOffset;
 
-          // Keep cells anchored within the 1 km analysis radius
           if (distanceFromCenterMeters(cLat, cLng) > RADIUS_METERS + 90) return;
 
           if (!buckets.has(key)) {
@@ -906,7 +898,6 @@
         });
       }
 
-      // Render all active items using Leaflet's canvas renderer for smooth high-volume interaction
       function renderMarkers(items, visible) {
         safeClearLayerGroup(markersLayerGroup);
         markerById.clear();
@@ -952,7 +943,6 @@
 
       function renderSideInspectorPoint(biz) {
         if (!biz) return;
-        selectedInspection = { type: "point", data: biz };
         const bodyEl = document.getElementById("inspectorBody");
         if (!bodyEl) return;
 
@@ -981,7 +971,6 @@
 
       function renderSideInspectorHex(cell) {
         if (!cell) return;
-        selectedInspection = { type: "hex", data: cell };
         const bodyEl = document.getElementById("inspectorBody");
         if (!bodyEl) return;
 
@@ -1020,7 +1009,6 @@
       }
 
       window.clearSelectionInspector = function clearSelectionInspector() {
-        selectedInspection = null;
         const bodyEl = document.getElementById("inspectorBody");
         if (!bodyEl) return;
         bodyEl.innerHTML = `
@@ -1044,7 +1032,6 @@
         `;
       };
 
-      // Update quick-view toggle buttons ("points" | "hex" | "all-rubros")
       window.setQuickView = function setQuickView(mode) {
         stopPlayback();
         activeQuickView = mode;
@@ -1142,7 +1129,6 @@
           return;
         }
 
-        // Render up to 60 items at a time to keep DOM updates snappy across 2,460 records
         const previewSlice = items.slice(0, 60);
         const rowsHtml = previewSlice
           .map((biz) => {
@@ -1181,7 +1167,7 @@
       function renderStepDots() {
         const dotsEl = document.getElementById("stepDots");
         if (!dotsEl) return;
-        dotsEl.innerHTML = STEPS.map((st, idx) => {
+        dotsEl.innerHTML = STEPS.map((_st, idx) => {
           const active = idx === currentStep;
           return `<button
             type="button"
@@ -1194,13 +1180,11 @@
         }).join("");
       }
 
-      // Central UI + Leaflet layer synchronization function
       function applyMapAndUI() {
         initMapOnce();
         const step = STEPS[currentStep] || STEPS[0];
         const selectedRubro = document.getElementById("giroSelect")?.value || "ALL";
 
-        // Update step metadata
         const badgeEl = document.getElementById("headerStepBadge");
         const titleEl = document.getElementById("stepTitle");
         const descEl = document.getElementById("stepDesc");
@@ -1208,7 +1192,6 @@
         if (titleEl) titleEl.textContent = step.title;
         if (descEl) descEl.textContent = step.desc;
 
-        // Update KPI counter and status labels
         const countEl = document.getElementById("leftCount");
         const sublineEl = document.getElementById("leftSubline");
         const hexStatusEl = document.getElementById("leftHexStatus");
@@ -1225,7 +1208,6 @@
             : step.hexStatusText || "Segmentación limpia";
         }
 
-        // Update map layers
         renderRadiusCircle(step.showRadius !== false);
         if (hexOverlayEnabled) {
           buildHexOverlay(filteredItems);
@@ -1243,7 +1225,6 @@
           statsBadgeEl.textContent = `${activeHexCount} celdas · ${ptsLabel}`;
         }
 
-        // Sync left directory, pills, step dots, and quick-view pills
         renderRubroPills(filteredItems, selectedRubro);
         renderBusinessList(filteredItems);
         renderStepDots();
@@ -1256,13 +1237,11 @@
         if (!selectEl) return;
         const nextVal = selectEl.value === rubro ? "ALL" : rubro;
         selectEl.value = nextVal;
-        // Reveal specific points as soon as a rubro is selected; return to clean hex overview if cleared
         markersOverlayEnabled = nextVal !== "ALL";
         activeQuickView = nextVal !== "ALL" ? "points" : "hex";
         window.handleFilterChange();
       };
 
-      // Navigate either to a step index (0..3) or focus a specific business ID ("EST-001", "ALI-001", etc.)
       window.resIr = function resIr(target) {
         if (typeof target === "number") {
           const idx = Math.max(0, Math.min(STEPS.length - 1, target));
@@ -1401,7 +1380,6 @@
         const g = document.getElementById("giroSelect")?.value || "ALL";
         const hasActiveFilter = q.length > 0 || g !== "ALL";
 
-        // Automatically reveal specific points when searching or filtering by rubro
         if (hasActiveFilter) {
           markersOverlayEnabled = true;
           activeQuickView = "points";
