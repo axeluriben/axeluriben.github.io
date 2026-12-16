@@ -251,29 +251,34 @@
           </div>
           <div
             id="rubroPillsContainer"
-            class="flex flex-wrap gap-1.5 max-h-[92px] overflow-y-auto custom-scrollbar pr-0.5"
+            class="flex flex-wrap gap-1.5 max-h-[168px] overflow-y-auto custom-scrollbar pr-0.5"
           ></div>
         </div>
 
-        <!-- Search & Rubro Selector -->
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-          <div class="sm:col-span-7">
-            <input
-              id="searchInput"
-              type="search"
-              placeholder="Buscar negocio, calle o giro..."
-              oninput="handleFilterChange()"
-              class="neu-input w-full px-3.5 py-2 text-xs sm:text-sm"
-            />
+        <!-- Secondary Search & Rubro Selector (Next level) -->
+        <div class="pt-1 border-t border-slate-200/70">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+            Búsqueda puntual y filtro fino
           </div>
-          <div class="sm:col-span-5">
-            <select
-              id="giroSelect"
-              onchange="handleFilterChange()"
-              class="neu-input w-full px-3 py-2 text-xs sm:text-sm font-medium"
-            >
-              <option value="ALL">Todos los rubros</option>
-            </select>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <div class="sm:col-span-7">
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Buscar negocio, calle o giro..."
+                oninput="handleFilterChange()"
+                class="neu-input w-full px-3 py-1.5 text-xs"
+              />
+            </div>
+            <div class="sm:col-span-5">
+              <select
+                id="giroSelect"
+                onchange="handleFilterChange()"
+                class="neu-input w-full px-2.5 py-1.5 text-xs font-medium"
+              >
+                <option value="ALL">Todos los rubros</option>
+              </select>
+            </div>
           </div>
         </div>
 
@@ -292,12 +297,12 @@
         <!-- Clickable Directory List with Street Addresses -->
         <div
           id="businessList"
-          class="flex-1 min-h-[205px] max-h-[295px] overflow-y-auto custom-scrollbar pr-1 space-y-2"
+          class="flex-1 min-h-[170px] max-h-[235px] overflow-y-auto custom-scrollbar pr-1 space-y-2"
         ></div>
       </aside>
 
-      <!-- Right Interactive Map Card -->
-      <section class="lg:col-span-7 neu-card p-3 sm:p-4 flex flex-col min-h-[490px]">
+      <!-- Right Interactive Map Card (Full width of right column without duplicate side inspector) -->
+      <section class="lg:col-span-7 neu-card p-3 sm:p-4 flex flex-col min-h-[500px]">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2 px-1 text-[11px]">
           <div class="flex flex-wrap items-center gap-1.5 font-semibold">
             <span class="text-slate-500">Densidad hexagonal:</span>
@@ -308,56 +313,8 @@
           <span id="mapStatsBadge" class="font-semibold text-slate-600 tabular-nums"></span>
         </div>
 
-        <!-- Map + Side Contextual Inspector Row -->
-        <div class="flex-1 flex flex-col md:flex-row gap-3 min-h-[455px]">
-          <div class="flex-1 relative min-h-[340px] md:min-h-[455px]">
-            <div id="map"></div>
-          </div>
-
-          <!-- Side Inspector Card right next to the map -->
-          <aside
-            id="mapSideInspector"
-            aria-label="Ficha contextual del elemento seleccionado en el mapa"
-            class="w-full md:w-[255px] xl:w-[275px] shrink-0 rounded-2xl bg-white/90 border border-slate-200/80 shadow-sm p-3.5 flex flex-col justify-between gap-3"
-          >
-            <div id="inspectorBody" class="space-y-2.5 text-xs">
-              <div class="flex items-center justify-between gap-2">
-                <span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-bold uppercase tracking-wider">
-                  Inspector lateral
-                </span>
-                <span class="text-[11px] text-slate-400 font-medium">Sin selección</span>
-              </div>
-              <h2 class="text-sm font-bold text-slate-900 leading-snug">
-                Relación visual y textual
-              </h2>
-              <p class="text-slate-600 leading-relaxed">
-                Haz clic en un <strong>punto</strong> o en una <strong>celda hexagonal</strong> del mapa (o en <em>Ubicar</em> en la lista) para ver su ficha aquí al lado sin perder el mapa de vista.
-              </p>
-              <div class="rounded-xl bg-slate-50 border border-slate-200/70 p-2.5 space-y-1.5 text-[11px] text-slate-600">
-                <div class="font-semibold text-slate-800">Qué verás aquí:</div>
-                <div>• Punto: nombre, rubro, calle, actividad, horario y distancia a Catedral.</div>
-                <div>• Celda: conteo real, nivel de densidad y top 3 rubros.</div>
-              </div>
-            </div>
-
-            <div class="pt-2 border-t border-slate-200/70 flex items-center justify-between gap-2 text-[11px]">
-              <button
-                type="button"
-                onclick="window.encuadrarCompleto()"
-                class="font-semibold text-blue-600 hover:text-blue-800"
-              >
-                Reencuadrar 1 km
-              </button>
-              <button
-                id="btnClearInspector"
-                type="button"
-                onclick="clearSelectionInspector()"
-                class="font-semibold text-slate-500 hover:text-slate-800"
-              >
-                Limpiar ficha
-              </button>
-            </div>
-          </aside>
+        <div class="flex-1 relative min-h-[465px]">
+          <div id="map"></div>
         </div>
       </section>
     </div>
@@ -420,6 +377,7 @@
       };
 
       // Target high-volume counts inside the 1 km radius (Total = 2,460 establishments)
+      // Each rubro is anchored to concentrated commercial pockets/corridors in Centro GDL instead of uniform scatter
       const RUBRO_SPECS = [
         {
           giro: "Comercio al por menor / abarrotes / misceláneas",
@@ -427,7 +385,11 @@
           count: 540,
           names: ["Abarrotes La Central", "Miscelánea y Novedades Hidalgo", "Minisúper Catedral", "Tienda y Abarrotes Morelos", "Comercial y Variedades Corona", "Depósito y Abarrotes Juárez"],
           activities: ["Comercio al por menor de abarrotes, semillas y abasto diario", "Miscelánea, artículos de limpieza y consumo cotidiano", "Tienda de conveniencia y productos básicos"],
-          bias: { dLat: 0.0, dLng: 0.0, spread: 0.0068 }
+          clusters: [
+            { dLat: 0.0004, dLng: -0.0005, spread: 0.0024, weight: 0.45 },
+            { dLat: -0.0014, dLng: 0.0018, spread: 0.0022, weight: 0.35 },
+            { dLat: 0.0022, dLng: 0.0011, spread: 0.0020, weight: 0.20 }
+          ]
         },
         {
           giro: "Alimentos y bebidas",
@@ -435,7 +397,11 @@
           count: 430,
           names: ["Fonda y Tortas Ahogadas El Centro", "Café y Panadería Portal Quemado", "Cenaduría Tapatía Santa Mónica", "Comedor Ejecutivo San Francisco", "Lonchería y Jugos Alcalde", "Cocina Económica Maestranza"],
           activities: ["Restaurante, comida corrida y cocina tradicional tapatía", "Cafetería, panadería, desayunos y bebidas calientes", "Cenaduría, antojitos y servicio de alimentos"],
-          bias: { dLat: 0.0005, dLng: -0.0004, spread: 0.0066 }
+          clusters: [
+            { dLat: 0.0011, dLng: -0.0012, spread: 0.0021, weight: 0.50 },
+            { dLat: -0.0016, dLng: -0.0011, spread: 0.0019, weight: 0.30 },
+            { dLat: 0.0002, dLng: 0.0015, spread: 0.0018, weight: 0.20 }
+          ]
         },
         {
           giro: "Ropa y textiles",
@@ -443,7 +409,10 @@
           count: 310,
           names: ["Boutique y Confecciones Corona", "Telas y Novedades La Perla", "Ropa y Uniformes Independencia", "Mercería y Textiles Libertad", "Moda y Confección 16 de Septiembre", "Almacén de Ropa San Juan"],
           activities: ["Comercio al por menor de ropa, uniformes y prendas terminadas", "Telas por metro, mercería, hilos y blancos"],
-          bias: { dLat: 0.0008, dLng: 0.0016, spread: 0.0062 }
+          clusters: [
+            { dLat: 0.0015, dLng: 0.0024, spread: 0.0019, weight: 0.65 },
+            { dLat: -0.0008, dLng: 0.0028, spread: 0.0016, weight: 0.35 }
+          ]
         },
         {
           giro: "Calzado y pieles",
@@ -451,7 +420,10 @@
           count: 230,
           names: ["Calzado y Pieles Morelos", "Zapatería y Bolsas 16 de Septiembre", "Bota Vaquera y Pieles Alameda", "Calzado y Marroquinería Juárez", "Zapatería Escolar y Casual Colón", "Pieles y Cinturones del Centro"],
           activities: ["Venta de calzado casual, escolar, bota y marroquinería", "Artículos de piel, cinturones, bolsas y accesorios"],
-          bias: { dLat: -0.0012, dLng: -0.0008, spread: 0.0058 }
+          clusters: [
+            { dLat: -0.0024, dLng: -0.0014, spread: 0.0018, weight: 0.70 },
+            { dLat: -0.0017, dLng: -0.0022, spread: 0.0015, weight: 0.30 }
+          ]
         },
         {
           giro: "Servicios profesionales y oficinas",
@@ -459,7 +431,10 @@
           count: 195,
           names: ["Gestoría, Notaría y Servicios Juárez", "Centro de Impresión y Trámites Independencia", "Despacho Contable y Fiscal Catedral", "Copiado, Digitalización y Trámites Hidalgo", "Consultoría y Servicios Morelos", "Oficina de Atención y Trámites Liceo"],
           activities: ["Servicios profesionales, gestoría, notarías y asesoría administrativa", "Impresión digital, copias, trámites y servicios a oficinas"],
-          bias: { dLat: -0.0004, dLng: -0.0012, spread: 0.0064 }
+          clusters: [
+            { dLat: -0.0005, dLng: -0.0026, spread: 0.0018, weight: 0.65 },
+            { dLat: 0.0018, dLng: -0.0019, spread: 0.0016, weight: 0.35 }
+          ]
         },
         {
           giro: "Ferretería y electrónica",
@@ -467,7 +442,10 @@
           count: 165,
           names: ["Electrónica y Accesorios López Cotilla", "Ferretería y Herrajes Prisciliano", "Material Eléctrico y Tlapalería Mezquitán", "Herramienta, Cerrajería y Cables Mina", "Componentes y Refacciones 16 de Septiembre", "Ferretería y Plomería del Centro"],
           activities: ["Ferretería, tlapalería, material eléctrico y cerrajería", "Electrónica, audio, cableado, carga y refacciones"],
-          bias: { dLat: -0.0018, dLng: 0.0006, spread: 0.0063 }
+          clusters: [
+            { dLat: -0.0028, dLng: 0.0012, spread: 0.0018, weight: 0.75 },
+            { dLat: -0.0021, dLng: 0.0022, spread: 0.0014, weight: 0.25 }
+          ]
         },
         {
           giro: "Joyería y relojería",
@@ -475,7 +453,10 @@
           count: 135,
           names: ["Joyería Relojería Hidalgo", "Joyería Fina y Plata Guadalajara", "Relojería y Reparación Portal", "Plata, Oro y Alianzas San Francisco", "Joyería y Grabado Morelos", "Relojes y Accesorios del Centro"],
           activities: ["Joyería en oro, plata, bisutería fina y relojería", "Reparación de relojes, joyería y comercio al mayoreo/menudeo"],
-          bias: { dLat: 0.0004, dLng: 0.0003, spread: 0.0052 }
+          clusters: [
+            { dLat: 0.0005, dLng: 0.0004, spread: 0.0013, weight: 0.80 },
+            { dLat: -0.0003, dLng: 0.0009, spread: 0.0011, weight: 0.20 }
+          ]
         },
         {
           giro: "Estacionamientos y pensiones",
@@ -483,7 +464,10 @@
           count: 120,
           names: ["Estacionamiento y Pensión Catedral", "Estacionamiento Hidalgo Centro", "Pensión y Estacionamiento Pedro Moreno", "Estacionamiento Maestranza y Liceo", "Pensión Vehicular López Cotilla", "Estacionamiento Público Independencia"],
           activities: ["Estacionamiento público por hora, validación y pensión mensual", "Pensión diurna/nocturna y resguardo vehicular en Zona Centro"],
-          bias: { dLat: 0.0001, dLng: -0.0002, spread: 0.0065 }
+          clusters: [
+            { dLat: 0.0013, dLng: -0.0024, spread: 0.0022, weight: 0.55 },
+            { dLat: -0.0021, dLng: -0.0006, spread: 0.0020, weight: 0.45 }
+          ]
         },
         {
           giro: "Farmacias y salud",
@@ -491,7 +475,10 @@
           count: 105,
           names: ["Farmacia y Consultorio San Juan", "Óptica y Salud Visual Degollado", "Farmacia y Genéricos Alcalde", "Consultorio Médico y Laboratorio Centro", "Farmacia y Ortopedia Morelos", "Óptica y Salud Visual Juárez"],
           activities: ["Farmacia, medicamentos de patente/genéricos y consulta médica", "Óptica, examen de la vista, armazones y servicios de salud"],
-          bias: { dLat: -0.0006, dLng: 0.0011, spread: 0.0064 }
+          clusters: [
+            { dLat: -0.0011, dLng: 0.0021, spread: 0.0018, weight: 0.65 },
+            { dLat: 0.0024, dLng: -0.0008, spread: 0.0016, weight: 0.35 }
+          ]
         },
         {
           giro: "Papelería y servicios",
@@ -499,7 +486,10 @@
           count: 95,
           names: ["Papelería y Librería Escolar Liceo", "Papelería, Tintas y Suministros Santuario", "Librería y Material Didáctico Hidalgo", "Papelería y Envíos Pedro Moreno", "Suministros Escolares y Oficina Reforma", "Papelería del Primer Cuadro"],
           activities: ["Papelería escolar, artículos de oficina, libros y servicios de impresión", "Suministros de papelería, encuadernación y mensajería local"],
-          bias: { dLat: 0.0014, dLng: -0.0005, spread: 0.0063 }
+          clusters: [
+            { dLat: 0.0026, dLng: -0.0014, spread: 0.0017, weight: 0.70 },
+            { dLat: 0.0016, dLng: -0.0025, spread: 0.0014, weight: 0.30 }
+          ]
         },
         {
           giro: "Bancos y servicios financieros",
@@ -507,7 +497,10 @@
           count: 75,
           names: ["Sucursal y Cajeros Banco del Centro", "Caja Popular y Servicios Financieros Juárez", "Centro Cambiario y Cajeros Hidalgo", "Sucursal Bancaria 16 de Septiembre", "Servicios Financieros y Remesas Alcalde", "Banca y Cajeros Automáticos Centro"],
           activities: ["Sucursales bancarias, cajas, cajeros automáticos y servicios financieros", "Operaciones financieras, cajas de ahorro y centros cambiarios"],
-          bias: { dLat: -0.0002, dLng: 0.0001, spread: 0.0056 }
+          clusters: [
+            { dLat: -0.0004, dLng: 0.0001, spread: 0.0015, weight: 0.75 },
+            { dLat: -0.0012, dLng: -0.0019, spread: 0.0014, weight: 0.25 }
+          ]
         },
         {
           giro: "Hoteles y hospedaje",
@@ -515,7 +508,10 @@
           count: 60,
           names: ["Hotel Boutique Plaza Catedral", "Hotel y Suites del Centro Histórico", "Hospedaje y Posada Morelos", "Hotel Ejecutivo Hidalgo", "Casa de Huéspedes y Suites Liceo", "Hotel Catedral y Alameda"],
           activities: ["Hoteles, suites y servicios de hospedaje turístico y de negocios", "Hospedaje céntrico con acceso a corredores históricos y comerciales"],
-          bias: { dLat: 0.0009, dLng: -0.0007, spread: 0.0061 }
+          clusters: [
+            { dLat: 0.0019, dLng: -0.0017, spread: 0.0018, weight: 0.60 },
+            { dLat: -0.0015, dLng: -0.0023, spread: 0.0017, weight: 0.40 }
+          ]
         }
       ];
 
@@ -561,34 +557,52 @@
         };
       }
 
-      // Compute exact meters from Guadalajara Cathedral using Haversine formula
+      // Haversine distance in meters from the Guadalajara Cathedral center
       function distanceFromCenterMeters(lat, lng) {
-        const R = 6371000;
         const toRad = (deg) => (deg * Math.PI) / 180;
+        const earthRadiusMeters = 6371000;
         const dLat = toRad(lat - CENTER_LAT);
         const dLng = toRad(lng - CENTER_LNG);
         const a =
           Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-          Math.cos(toRad(CENTER_LAT)) * Math.cos(toRad(lat)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+          Math.cos(toRad(CENTER_LAT)) *
+            Math.cos(toRad(lat)) *
+            Math.sin(dLng / 2) *
+            Math.sin(dLng / 2);
         const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-        return Math.round(R * c);
+        return Math.round(earthRadiusMeters * c);
       }
 
-      // Generate a point strictly inside RADIUS_METERS (965 m max so boundary & hex cells stay clean inside 1 km)
-      function generatePointInsideRadius(rng, bias, maxMeters = 965) {
+      // Generate a point strictly inside RADIUS_METERS clustered around focused sub-zones per rubro
+      function generatePointInsideRadius(rng, clusters, maxMeters = 965) {
+        const list = Array.isArray(clusters) && clusters.length > 0
+          ? clusters
+          : [{ dLat: 0, dLng: 0, spread: 0.0025, weight: 1 }];
+
+        const roll = rng();
+        let acc = 0;
+        let chosen = list[list.length - 1];
+        for (let idx = 0; idx < list.length; idx++) {
+          acc += list[idx].weight || 1 / list.length;
+          if (roll <= acc) {
+            chosen = list[idx];
+            break;
+          }
+        }
+
         for (let attempt = 0; attempt < 24; attempt++) {
           const u1 = Math.max(1e-6, rng());
           const u2 = rng();
           const gauss = Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
           const angle = rng() * Math.PI * 2;
-          const radialFactor = Math.min(1, Math.abs(gauss) * 0.45 + rng() * 0.55);
+          const radialFactor = Math.min(1.25, Math.abs(gauss) * 0.55);
 
           const latOffset =
-            (bias.dLat || 0) * 0.35 +
-            Math.sin(angle) * radialFactor * (bias.spread || 0.0068);
+            (chosen.dLat || 0) +
+            Math.sin(angle) * radialFactor * (chosen.spread || 0.0022);
           const lngOffset =
-            (bias.dLng || 0) * 0.35 +
-            Math.cos(angle) * radialFactor * ((bias.spread || 0.0068) * 1.12);
+            (chosen.dLng || 0) +
+            Math.cos(angle) * radialFactor * ((chosen.spread || 0.0022) * 1.12);
 
           const lat = Number((CENTER_LAT + latOffset).toFixed(6));
           const lng = Number((CENTER_LNG + lngOffset).toFixed(6));
@@ -599,9 +613,9 @@
         }
 
         const fallbackAngle = rng() * Math.PI * 2;
-        const fallbackR = 0.0038 * rng();
-        const lat = Number((CENTER_LAT + Math.sin(fallbackAngle) * fallbackR).toFixed(6));
-        const lng = Number((CENTER_LNG + Math.cos(fallbackAngle) * fallbackR * 1.1).toFixed(6));
+        const fallbackR = 0.0022 * rng();
+        const lat = Number((CENTER_LAT + (chosen.dLat || 0) + Math.sin(fallbackAngle) * fallbackR).toFixed(6));
+        const lng = Number((CENTER_LNG + (chosen.dLng || 0) + Math.cos(fallbackAngle) * fallbackR * 1.1).toFixed(6));
         return { lat, lng, dist: distanceFromCenterMeters(lat, lng) };
       }
 
@@ -616,7 +630,7 @@
             const houseNum = 101 + ((i * 13 + Math.floor(rng() * 380)) % 590);
             const activity = spec.activities[i % spec.activities.length];
             const horario = SCHEDULES[i % SCHEDULES.length];
-            const pt = generatePointInsideRadius(rng, spec.bias, 965);
+            const pt = generatePointInsideRadius(rng, spec.clusters, 965);
             const seq = String(i + 1).padStart(3, "0");
 
             records.push({
@@ -870,21 +884,6 @@
             fillOpacity
           });
 
-          const cellData = {
-            count: cell.count,
-            densityLabel,
-            topRubro,
-            topCount,
-            dominantColor,
-            topBreakdown: sortedRubros.slice(0, 3),
-            cLat: cell.cLat,
-            cLng: cell.cLng
-          };
-
-          poly.on("click", function () {
-            renderSideInspectorHex(cellData);
-          });
-
           poly.bindPopup(
             `<div class="text-xs min-w-[215px]">
               <div class="font-bold text-slate-900 text-sm">${cell.count} ${cell.count === 1 ? "negocio" : "negocios"} en celda</div>
@@ -917,10 +916,6 @@
             weight: isFocusedSubset ? 1.5 : 0.7,
             fillColor: color,
             fillOpacity: isFocusedSubset ? 0.95 : 0.78
-          });
-
-          marker.on("click", function () {
-            renderSideInspectorPoint(biz);
           });
 
           marker.bindPopup(
@@ -1102,15 +1097,15 @@
             return `<button
               type="button"
               onclick="window.selectRubroPill('${safeRubro}')"
-              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold transition ${
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition ${
                 isSelected
                   ? "bg-blue-600 text-white shadow-sm"
-                  : "bg-white/90 text-slate-700 border border-slate-200/80 hover:border-blue-300"
+                  : "bg-white text-slate-800 border border-slate-300/80 hover:border-blue-400 shadow-xs"
               }"
             >
-              <span class="h-2 w-2 rounded-full shrink-0" style="background:${isSelected ? "#ffffff" : color}"></span>
-              <span class="truncate max-w-[165px]">${rubro}</span>
-              <span class="tabular-nums opacity-80">${cnt.toLocaleString("es-MX")}</span>
+              <span class="h-2.5 w-2.5 rounded-full shrink-0" style="background:${isSelected ? "#ffffff" : color}"></span>
+              <span>${rubro}</span>
+              <span class="tabular-nums opacity-85">${cnt.toLocaleString("es-MX")}</span>
             </button>`;
           })
           .join("");
@@ -1288,7 +1283,6 @@
 
           markersOverlayEnabled = true;
           applyMapAndUI();
-          renderSideInspectorPoint(found);
 
           const m = initMapOnce();
           if (m) {
