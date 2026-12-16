@@ -110,14 +110,14 @@ body.ana #bar,body.ana #mira,body.ana #leyZ,body.ana #filtro,body.ana #top [data
 .anaH .sub{margin:0}
 .anaH .btn{flex:0 0 auto}
 #resumen{position:absolute;inset:0;z-index:1400;display:flex;flex-direction:column;background:var(--bg);background-image:linear-gradient(rgba(33,82,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(33,82,255,.05) 1px,transparent 1px);background-size:32px 32px}
-.resTop{display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 22px 0}
+.resTop{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 20px 0}
 .resDots{display:flex;gap:7px;margin-right:auto;align-items:center}
 .resDots i{width:9px;height:9px;border-radius:50%;background:#cfd6e4}
 .resDots i.on{background:var(--blue);width:26px;border-radius:999px;transition:width .25s}
 .resDots span{font-size:13px;font-weight:600;color:var(--muted);margin-left:6px}
-.resEsc{flex:1;min-height:0;display:flex;align-items:stretch;justify-content:center;padding:12px 22px;position:relative;overflow:hidden}
-.resPie{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 24px calc(20px + env(safe-area-inset-bottom));background:rgba(255,255,255,.9);box-shadow:0 -8px 26px rgba(31,42,68,.08)}
-#resTxt{flex:1 1 420px;margin:0;font-size:clamp(17px,2.1vw,23px);font-weight:600;line-height:1.35;text-wrap:balance;animation:sube2 .3s ease-out both}
+.resEsc{flex:1;min-height:0;display:flex;align-items:stretch;justify-content:center;padding:8px 20px;position:relative;overflow:hidden}
+.resPie{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 22px calc(14px + env(safe-area-inset-bottom));background:rgba(255,255,255,.92);box-shadow:0 -8px 26px rgba(31,42,68,.08)}
+#resTxt{flex:1 1 420px;margin:0;font-size:clamp(16px,1.9vw,21px);font-weight:600;line-height:1.35;text-wrap:balance;animation:sube2 .3s ease-out both}
 .resCtl{display:flex;gap:8px}
 .resCtl .btn{flex:0 0 auto}
 @keyframes sube2{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -143,11 +143,11 @@ body.ana #bar,body.ana #mira,body.ana #leyZ,body.ana #filtro,body.ana #top [data
 .seg2n em{font-style:normal;color:var(--muted);font-weight:400}
 .e2c{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:26px;align-items:center}
 @media (max-width:820px){.e2c{grid-template-columns:minmax(0,1fr)}}
-.pmr{position:relative;width:100%;height:min(52vh,600px);min-height:280px;background:#fff;border-radius:16px;box-shadow:0 8px 26px rgba(31,42,68,.14);overflow:hidden}
+.pmr{position:relative;width:100%;height:100%;min-height:260px;background:#fff;border-radius:16px;box-shadow:0 8px 26px rgba(31,42,68,.14);overflow:hidden}
 .e .seg2n{margin-top:12px}
-.zp{position:absolute;transform:translate(-50%,-100%);background:var(--ink);color:#fff;box-shadow:0 4px 14px rgba(31,42,68,.35);font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;white-space:nowrap;animation:brota .25s ease-out both;margin-top:-8px}
+.zp{position:absolute;transform:translate(-50%,-100%);background:var(--ink);color:#fff;box-shadow:0 4px 14px rgba(31,42,68,.35);font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:8px;white-space:nowrap;animation:brota .25s ease-out both;margin-top:-6px}
 .zp::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-top-color:var(--ink);border-bottom:0}
-.zp em{font-style:normal;font-weight:400;opacity:.75;margin-left:6px}
+.zp em{font-style:normal;font-weight:400;opacity:.75;margin-left:5px}
 .zp.dest{background:var(--blue);font-size:14px;padding:7px 13px;z-index:2}.zp.dest::after{border-top-color:var(--blue)}
 .gl{list-style:none;margin:0;padding:0}
 .gl li{display:grid;grid-template-columns:14px 1fr;gap:4px 10px;padding:12px 12px;border-radius:12px;font-size:clamp(15px,1.5vw,18px);opacity:.45}
@@ -160,32 +160,32 @@ body.ana #bar,body.ana #mira,body.ana #leyZ,body.ana #filtro,body.ana #top [data
 .fin li{font-size:clamp(16px,1.8vw,21px);font-weight:600;padding:12px 0 12px 30px;border-bottom:1px solid var(--line);position:relative;animation:sube2 .3s ease-out both}
 .fin li::before{content:"";position:absolute;left:4px;top:20px;width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,var(--blue),var(--blue2))}
 /* Recorrido: barras y mapa real enlazados */
-.tenue .leaflet-tile-pane{filter:saturate(.28) brightness(1.05) contrast(.92)}
-.rs{display:grid;grid-template-columns:minmax(300px,5fr) minmax(0,9fr);gap:22px;width:100%;height:100%;min-height:0}
+.tenue .leaflet-tile-pane{filter:saturate(.22) brightness(1.06) contrast(.9)}
+.rs{display:grid;grid-template-columns:minmax(270px,4.5fr) minmax(0,9.5fr);gap:18px;width:100%;max-width:1360px;height:100%;min-height:0}
 .rsL{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:auto;padding:2px 4px 2px 2px}
-.rsL .ey{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin:0 0 4px}
-.rsL h2{font-size:clamp(20px,2.3vw,30px);margin:0 0 8px;text-wrap:balance}
-.rsNum{display:flex;align-items:baseline;gap:12px;margin:0 0 10px}
-.rsNum b{font-size:clamp(40px,5vw,68px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;background:linear-gradient(135deg,var(--blue),var(--blue2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.rsNum span{font-size:15px;font-weight:600;color:var(--muted)}
-.rsb{display:grid;grid-template-columns:14px minmax(0,1fr) 46px 48px;gap:4px 10px;align-items:center;width:100%;border:0;background:none;text-align:left;border-radius:12px;padding:8px 10px;font-size:15px;cursor:pointer;transition:opacity .2s,background .2s}
-.rsb i{width:13px;height:13px;border-radius:3px;background:var(--c)}
+.rsL .ey{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin:0 0 2px}
+.rsL h2{font-size:clamp(19px,2.1vw,27px);margin:0 0 6px;text-wrap:balance}
+.rsNum{display:flex;align-items:baseline;gap:10px;margin:0 0 8px}
+.rsNum b{font-size:clamp(34px,4.2vw,54px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;background:linear-gradient(135deg,var(--blue),var(--blue2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rsNum span{font-size:14px;font-weight:600;color:var(--muted)}
+.rsb{display:grid;grid-template-columns:13px minmax(0,1fr) 44px 44px;gap:3px 8px;align-items:center;width:100%;border:0;background:none;text-align:left;border-radius:11px;padding:6px 8px;font-size:13.5px;cursor:pointer;transition:opacity .2s,background .2s}
+.rsb i{width:12px;height:12px;border-radius:3px;background:var(--c)}
 .rsb b{font-weight:600;overflow-wrap:anywhere}
-.rsb em{font-style:normal;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
-.rsb strong{text-align:right;font-variant-numeric:tabular-nums}
-.rsb .bt{grid-column:2 / 5;height:9px}
-.rsb .bt span{height:9px}
-.rsb.ap{opacity:.38}
+.rsb em{font-style:normal;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;font-size:12.5px}
+.rsb strong{text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+.rsb .bt{grid-column:2 / 5;height:7px}
+.rsb .bt span{height:7px}
+.rsb.ap{opacity:.32}
 .rsb.on{background:#fff;box-shadow:0 8px 26px rgba(31,42,68,.12)}
 .rsb:hover{opacity:1}
-.rsc{grid-column:2 / 5;margin:4px 0 2px;padding:0;list-style:none;font-size:14px;animation:sube2 .25s ease-out both}
-.rsc li{display:flex;gap:8px;align-items:baseline;padding:3px 0}
-.rsc li::before{content:"";width:8px;height:8px;border-radius:50%;border:2.5px solid var(--c);flex:none;transform:translateY(1px)}
+.rsc{grid-column:2 / 5;margin:3px 0 1px;padding:0;list-style:none;font-size:12.5px;animation:sube2 .25s ease-out both}
+.rsc li{display:flex;gap:7px;align-items:baseline;padding:2px 0}
+.rsc li::before{content:"";width:7px;height:7px;border-radius:50%;border:2px solid var(--c);flex:none;transform:translateY(1px)}
 .rsc li span{color:var(--muted);margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
-.rsR{min-width:0;min-height:0;display:flex}
-.rsR .pmr{height:auto;flex:1;min-height:300px}
+.rsR{min-width:0;min-height:0;display:flex;align-items:center;justify-content:center}
+.rsR .pmr{height:100%;max-height:100%;width:100%;min-height:260px}
 .zp i{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--c);margin-right:7px}
-@media (max-width:820px){.rs{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,auto) minmax(300px,1fr);gap:12px}.rsL{max-height:40vh}.resEsc{padding:8px 12px}}
+@media (max-width:820px){.rs{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,auto) minmax(240px,1fr);gap:10px}.rsL{max-height:38vh}.resEsc{padding:6px 12px}}
 .cf{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,5fr);gap:24px;align-items:start}
 @media (max-width:900px){.cf{grid-template-columns:minmax(0,1fr)}}
 .gt td.sub2,.gt th.sub2{color:var(--muted);font-weight:400}
@@ -215,7 +215,7 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:18px 0 4px}
 .lz span{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .lzn{margin:6px 0 0;color:var(--muted);font-size:12px;line-height:1.35}
 #leyZ .btn{margin-top:8px;width:100%}
-.zl{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-weight:700;font-size:13px;color:var(--ink);text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 5px #fff,0 0 8px #fff}
+.zl{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-weight:700;font-size:11.5px;color:var(--ink);text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 5px #fff,0 0 8px #fff}
 .enl{border:0;background:none;color:var(--blue);font-weight:700;font-size:13px;padding:0 0 8px;display:block;margin:0 auto}
 .brand{background:var(--card);border-radius:999px;box-shadow:var(--shadow);padding:9px 16px;font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center;margin-right:auto}
 .brand b{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blue2))}
@@ -581,11 +581,11 @@ function cargarOSM(auto,soloCalles){
     if(!feats){if(!auto)toast("No se pudieron leer los negocios del mapa. Revisa la conexión.");return;}
     if(vias&&vias.length){var cs=ingerirCalles(vias);if(cs.s.length){calles=cs;escribir(KEY_CALLES,calles);}}
     if(demo){pintar();return;}
-    var quiere=!auto||leer(KEY_AUTO)!==false; // falso si el usuario quitó los negocios y esta lectura fue automática
+    var quiere=!auto||leer(KEY_AUTO)!==false;
     if(!quiere){pintar();return;}
     var nueva=ingerirOSM(feats);
     if(nueva.recs.length&&!(soloCalles&&base&&base.fuente==="osm")){baseOSM=nueva;escribir(KEY_OSM,baseOSM);guardar();}
-    if(soloCalles||(base&&base.fuente!=="osm")){ // no cambia la fuente principal; OpenStreetMap queda para comparar
+    if(soloCalles||(base&&base.fuente!=="osm")){
       pintar();if(!auto)toast("Se actualizaron los negocios de OpenStreetMap para la comparación.");return;
     }
     if(!nueva.recs.length){if(!auto)toast("El mapa no trae negocios registrados en esta zona.");pintar();return;}
@@ -595,7 +595,7 @@ function cargarOSM(auto,soloCalles){
     m=new maplibregl.Map({container:caja,interactive:false,attributionControl:false,fadeDuration:0,center:[CENTRO[1],CENTRO[0]],zoom:14,
       style:{version:8,sources:{o:src},layers:[{id:"p",type:"circle",source:"o","source-layer":"poi",paint:{"circle-radius":1,"circle-opacity":0}},
         {id:"c",type:"line",source:"o","source-layer":"transportation_name",paint:{"line-width":1,"line-opacity":0}}]}});
-    m.on("error",function(){ // si la fuente no responde, se cierra a los 6 s con lo que haya llegado
+    m.on("error",function(){
       setTimeout(function(){if(hecho)return;var f=[];try{f=m.querySourceFeatures("o",{sourceLayer:"poi"});}catch(e){}fin(f.length?f:null);},6000);
     });
     m.on("idle",function(){
@@ -606,7 +606,7 @@ function cargarOSM(auto,soloCalles){
     });
   }catch(e){fin(null);}
 }
-function centrosDenue(radio){ // círculos de 500 m que cubren el radio pedido
+function centrosDenue(radio){
   if(radio<=500)return [{c:CENTRO,r:radio}];
   var paso=700,k=Math.ceil((radio-300)/paso),out=[],mLat=1/111320,mLng=1/(111320*Math.cos(CENTRO[0]*Math.PI/180));
   for(var i=-k;i<=k;i++)for(var j=-k;j<=k;j++){
@@ -621,7 +621,6 @@ function estadoDenue(txt,mal){
   var e=$("#denueEstado");if(e){e.textContent=txt;e.classList.remove("hid");e.classList.toggle("mal",!!mal);}
   denueProg=mal?"":txt;denueError=mal?txt:"";avisoD=consultando&&!mal?txt:"";avisoPinta();pintarFuentes();
 }
-// auto: consulta iniciada por la página (al abrir o desde la tarjeta de comparación), sin pasar por la hoja de Datos
 function cargarDenue(auto){
   if(consultando||demo)return;
   var inp=$("#denueToken"),token=((inp&&inp.value)||tokenDenue()||"").trim();
@@ -636,7 +635,7 @@ function cargarDenue(auto){
     var nueva=ingerirDenue(todo,RADIO_DENUE);
     if(!nueva.recs.length){estadoDenue("El DENUE no devolvió establecimientos para esta zona. Revisa el token.",true);pintar();return;}
     denueProg="";denueError="";
-    if(demo){baseReal=nueva;escribir(KEY_BASE,nueva);return;} // llegó durante el ejemplo simulado: se aplica al salir
+    if(demo){baseReal=nueva;escribir(KEY_BASE,nueva);return;}
     aplicarBase(nueva,auto);
   }
   function sig(){
@@ -699,7 +698,6 @@ function nuevoGiro(nombre){
 var vista=leer(KEY_VISTA)||{c:CENTRO,z:17};
 var map=L.map("map",{zoomControl:false,maxZoom:21,zoomSnap:.25}).setView(vista.c,vista.z);
 map.attributionControl.setPrefix(false);
-/* Mapa de fondo: "vector" usa OpenFreeMap (sin llave ni registro); "osm" usa los mosaicos de OpenStreetMap, que exigen página publicada en https */
 var KEY_FONDO="centro_giros_fondo",fondo=leer(KEY_FONDO)||"vector",capaFondo=null;
 var ATR={vector:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &middot; <a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://openmaptiles.org">OpenMapTiles</a>',
          osm:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'};
@@ -741,7 +739,7 @@ function pintar(){
   var enfP=ana&&!!foco.gs;
   if(base)base.recs.forEach(function(r,i){
     var g=giro(r[3]);if(!g)return;
-    if(busq){ // con búsqueda solo se dibujan las coincidencias, visibles a cualquier acercamiento
+    if(busq){
       if(!busq.m[i])return;
       L.circleMarker([r[1],r[2]],{renderer:lienzoZ,pane:"zonas",radius:4,color:"#fff",weight:.8,fillColor:HL,fillOpacity:.95})
         .on("click",function(e){L.DomEvent.stopPropagation(e);detalleBase(i);}).addTo(gruposBase._busq||(gruposBase._busq=L.layerGroup().addTo(map)));
@@ -775,27 +773,25 @@ function pintar(){
 }
 
 /* ---------- Vista por zonas ---------- */
-/* Cada registro reparte peso en las celdas hexagonales cercanas; cada celda toma el color de la categoría con más peso. */
 var KEY_MODO="centro_giros_modo",KEY_LEY="centro_giros_leyenda";
 var KEY_PANTALLA="centro_giros_pantalla",vista=leer(KEY_PANTALLA);
 if(["analisis","zonas","puntos"].indexOf(vista)<0)vista="analisis";
 var modo=vista==="puntos"?"puntos":"zonas",ana=vista==="analisis";
 var foco={gs:null,li:null,z:null},AN=null,capaFoco=L.layerGroup().addTo(map);
 function seVe(g){return ana?(!foco.gs||!!foco.gs[g.id]):g.visible!==false;}
-/* Búsqueda en el mapa: resalta los negocios que coinciden y deja el resto en gris */
 var HL="#2152ff",busq=null,NN={b:null,a:null},NUBE={b:null,h:""};
 var SINON={zapato:["zapat","calzado"],tenis:["tenis","calzado"],celular:["celular","telefon"],telefono:["telefon","celular"],comida:["comida","restaurante","alimentos"],lente:["lentes","optic"],
   medicina:["farmac","medic"],doctor:["consultorio","medic"],dentista:["dental","dentist"],bano:["sanitario","bano"],banco:["banca","banco"],joya:["joy"],regalo:["regalo"],papeleria:["papeler"],mercado:["mercado"]};
 function tit(t){return String(t||"").toLowerCase().replace(/(^|[\s(.\-\/])([a-zñáéíóú])/g,function(m,a,b){return a+b.toUpperCase();});}
 function actCorta(a){a=String(a||"").replace(/^Comercio al por menor (de|en) /i,"").replace(/^Comercio al por mayor de /i,"Mayoreo de ");return a.charAt(0).toUpperCase()+a.slice(1);}
-function textoRec(){ // texto normalizado de cada negocio: nombre, actividad, categoría, calle y plaza
+function textoRec(){
   if(NN.b===base&&NN.a)return NN.a;
   var cat={};state.giros.forEach(function(g){cat[g.id]=norm(g.nombre);});
   var act=base.acts.map(norm),ca=(base.calles||[]).map(norm),pl=(base.plazas||[]).map(norm);
   NN={b:base,a:base.recs.map(function(r){return norm(r[4])+" | "+(act[r[5]]||"")+" | "+(cat[r[3]]||"")+" | "+(ca[r[7]]||"")+" | "+(pl[r[8]]||"");})};
   return NN.a;
 }
-function coincidencias(q){ // negocios cuyo texto contiene todas las palabras buscadas
+function coincidencias(q){
   var out=[];if(!base)return out;
   var ts=norm(q).trim().split(/\s+/).filter(Boolean).map(function(t){var b=t.length>4?t.replace(/(es|s)$/,""):t;return SINON[b]||SINON[t]||SINON[t.replace(/s$/,"")]||[b.length>=3?b:t];});
   if(!ts.length)return out;
@@ -815,7 +811,7 @@ function buscarEnMapa(q,etq,idx){
   if(ana){encuadrar();var ms=$("#mapSlot"),rc=ms.getBoundingClientRect();if(rc.top<70||rc.bottom>window.innerHeight)ms.scrollIntoView({block:"center",behavior:"smooth"});}
 }
 function quitarBusqueda(){busq=null;var bi=$("#bqIn");if(bi)bi.value="";pintar();}
-function resumenSel(pred){ // resumen de un conjunto de negocios de la base
+function resumenSel(pred){
   var o={n:0,semi:0,plaza:0,act:{},rub:{},pl:{},ca:{}};
   if(base)base.recs.forEach(function(r,i){
     if(!pred(r,i))return;o.n++;if(r[6])o.semi++;o.act[r[5]]=(o.act[r[5]]||0)+1;o.rub[r[3]]=(o.rub[r[3]]||0)+1;
@@ -825,13 +821,13 @@ function resumenSel(pred){ // resumen de un conjunto de negocios de la base
 }
 function pctTxt(v){return v>0&&v<1?"<1%":Math.round(v)+"%";}
 function topTxt(cnt,dicc,k){return Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];}).slice(0,k).map(function(i){return esc(tit(dicc[i]))+" ("+cnt[i].toLocaleString("es-MX")+")";}).join(", ");}
-function lineasLugar(o){ // plazas o pasajes y calles donde están los negocios del conjunto
+function lineasLugar(o){
   var h="";if(!base||!o.n)return h;
   if(base.plazas)h+='<p class="incN">Dentro de plazas, pasajes o mercados: <b>'+o.plaza.toLocaleString("es-MX")+' ('+pctTxt(100*o.plaza/o.n)+')</b>.'+(o.plaza?' No se ven desde la calle. Principales: '+topTxt(o.pl,base.plazas,3)+'.':"")+'</p>';
   if(base.calles&&Object.keys(o.ca).length)h+='<p class="incN">Calles con más negocios: '+topTxt(o.ca,base.calles,4)+'.</p>';
   return h;
 }
-function nube(){ // palabras más frecuentes en los nombres de los negocios
+function nube(){
   var el=$("#bqNube");if(!el)return;
   if(!base||demo){el.innerHTML="";return;}
   if(NUBE.b!==base){
@@ -843,9 +839,8 @@ function nube(){ // palabras más frecuentes en los nombres de los negocios
   }
   if(el.dataset.h!==NUBE.h.length+""){el.innerHTML=NUBE.h;el.dataset.h=NUBE.h.length+"";}
 }
-// Subfiltro dentro del rubro enfocado: una actividad (t:"a") o una categoría de un grupo (t:"g")
 function enSub(r){return !foco.sub||(foco.sub.t==="g"?r[3]===foco.sub.v:r[5]===foco.sub.v);}
-function mezcla(a,b,q){ // color intermedio entre dos colores #rrggbb
+function mezcla(a,b,q){
   if(!/^#[0-9a-f]{6}$/i.test(a)||!/^#[0-9a-f]{6}$/i.test(b))return b;
   var pa=parseInt(a.slice(1),16),pb=parseInt(b.slice(1),16),f=function(d){var x=pa>>d&255,y=pb>>d&255;return Math.round(x+(y-x)*q);};
   return "rgb("+f(16)+","+f(8)+","+f(0)+")";
@@ -869,7 +864,7 @@ function setVista(v,persistir){
   foco={gs:null,li:null,z:null};colocarMapa();pintar();
   if(ana)encuadrar();else{var gv=leer(KEY_VISTA);if(gv)map.setView(gv.c,gv.z,{animate:false});}
 }
-var ZONA={lado:30,radio:80,umbral:.6,zoomPuntos:18}; // metros (lado y radio cambian con el zoom)
+var ZONA={lado:30,radio:80,umbral:.6,zoomPuntos:18};
 function ladoZona(){var z=map.getZoom();return z>=16.5?30:z>=15.5?45:z>=14.5?70:110;}
 var CRS=L.CRS.EPSG3857,KM=1/Math.cos(CENTRO[0]*Math.PI/180);
 map.createPane("zonas").style.zIndex=350;
@@ -889,7 +884,7 @@ function visibilidadPuntos(){
     if(!ver&&map.hasLayer(gb))gb.remove();
   });
 }
-function muestras(it){ // puntos representativos de un registro (un tramo se muestrea cada 15 m)
+function muestras(it){
   if(it.tipo!=="tramo")return [it.coords];
   var out=[];
   for(var i=0;i<it.coords.length-1;i++){
@@ -906,9 +901,9 @@ function hexDe(q,r){
 function calcularZonas(){
   ZONA.lado=ladoZona();ZONA.radio=Math.round(ZONA.lado*2.7);ZONA.umbral=ZONA.lado>=70?1.4:.6;
   var S=ZONA.lado*KM,R=ZONA.radio*KM,C={},R3=Math.sqrt(3);
-  var bq=!!busq; // búsqueda activa: se resalta dónde hay más coincidencias
-  var enf=!bq&&ana&&!!foco.gs; // con un rubro enfocado se cuentan todos los rubros, para medir su proporción en cada celda
-  var fil=!bq&&!ana&&state.giros.some(function(g){return zonable(g)&&g.visible===false;}); // vista Zonas con categorías ocultas: igual, contra el total
+  var bq=!!busq;
+  var enf=!bq&&ana&&!!foco.gs;
+  var fil=!bq&&!ana&&state.giros.some(function(g){return zonable(g)&&g.visible===false;});
   var ctx=enf||fil||bq;
   function suma(lat,lng,gid,peso,f){
     var p=CRS.project(L.latLng(lat,lng)),h=hexDe((R3/3*p.x-p.y/3)/S,(2/3*p.y)/S);
@@ -933,10 +928,10 @@ function calcularZonas(){
   Object.keys(C).forEach(function(k){
     var c=C[k];if(c.t<ZONA.umbral)return;
     if(bq){c.ctx=1;c.bq=1;c.g=null;out[k]=c;return;}
-    if(ctx)c.p=(c.f||0)/(c.t+2); // el +2 evita que una celda con uno o dos negocios aparezca como dominada por el rubro
+    if(ctx)c.p=(c.f||0)/(c.t+2);
     if(enf){c.ctx=1;c.g=null;out[k]=c;return;}
     var mejor=null,mw=0;for(var id in c.w){if(fil){var gv=giro(id);if(!gv||gv.visible===false)continue;}if(c.w[id]>mw){mw=c.w[id];mejor=id;}}
-    if(fil){c.ctx=1;if(c.p<.08)mejor=null;} // sin participación suficiente de lo visible: la celda queda en gris
+    if(fil){c.ctx=1;if(c.p<.08)mejor=null;}
     c.g=mejor;c.wd=mw;out[k]=c;
   });
   return out;
@@ -950,7 +945,6 @@ function pintarZonas(){
   keys.forEach(function(k){
     var c=celdas[k],g=enf?null:giro(c.g),pts=[];if(!c.ctx&&!g)return;
     for(var i=0;i<6;i++){var a=Math.PI/180*(30+60*i);pts.push(CRS.unproject(L.point(c.x+S*Math.cos(a),c.y+S*Math.sin(a))));}
-    // Enfoque: gris donde el rubro casi no participa; color más intenso a mayor proporción del rubro en la celda
     var colC=c.bq?HL:enf?colF:(g?(g.color===GRIS?"#1f2a44":g.color):null),q=c.bq?(c.f&&ZONA.maxF?Math.pow(Math.min(1,c.f/ZONA.maxF),.6):0):(c.ctx&&colC?Math.min(1,c.p/.55):0),cq=c.ctx?(colC?mezcla("#8892a6",colC,Math.min(1,q*2.2)):"#8892a6"):null;
     var est=c.ctx?{color:cq,weight:1,opacity:.12,fillColor:cq,fillOpacity:(ana?.22:.3)+.5*q}
       :{color:g.color,weight:1,opacity:.16,fillColor:g.color,fillOpacity:.36+.32*Math.min(1,c.wd/2.5)};
@@ -958,7 +952,6 @@ function pintarZonas(){
     L.polygon(pts,est).on("click",function(e){L.DomEvent.stopPropagation(e);zonaDetalle(k);}).addTo(capaZonas).bringToBack();
   });
   if(enf||busq){etiquetas();leyenda(keys);return;}
-  // Grupos de celdas contiguas con la misma categoría dominante: sirven para rotular cada zona
   var visto={},VEC=[[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]];
   keys.forEach(function(k0){
     if(visto[k0])return;
@@ -976,7 +969,8 @@ function pintarZonas(){
 }
 function etiquetas(){
   capaEtq.clearLayers();if(modo!=="zonas"||(ana&&foco.li!=null))return;
-  var z=map.getZoom(),min=z>=17?3:z>=16?6:z>=15?14:40;
+  if(RES.mapa)return;
+  var z=map.getZoom(),min=z>=17.5?6:z>=16.5?12:z>=15.5?22:60;
   comps.forEach(function(c){
     var g=giro(c.g);if(!g||c.n<min)return;
     L.marker(CRS.unproject(L.point(c.x,c.y)),{pane:"etq",interactive:false,keyboard:false,
@@ -1011,7 +1005,7 @@ function leyenda(keys){
     });
     if(orden.length>7)h+='<p class="lzn">y '+(orden.length-7)+' categorías más.</p>';
     var solas=state.giros.filter(function(g){return zonable(g)&&g.visible!==false;});
-    if(solas.length===1&&base){ // segundo nivel: qué incluye la categoría que se ve sola
+    if(solas.length===1&&base){
       var g1=solas[0],o1=resumenSel(function(r){return r[3]===g1.id;}),ka=Object.keys(o1.act).sort(function(a,b){return o1.act[b]-o1.act[a];});
       if(o1.n){
         h+='<p class="lzn" style="margin-top:8px;font-weight:700;color:var(--ink)">Qué incluye</p>'+ka.slice(0,6).map(function(a){
@@ -1079,7 +1073,6 @@ function yE(sig){return /^h?i(?!e)/i.test(String(sig).trim())?" e ":" y ";}
 function nombreCalle(t){return t.replace(/^calle\s+/i,"").replace(/^avenida\s+/i,"Av. ").replace(/^calzada\s+/i,"Calz. ").replace(/^andador\s+/i,"And. ");}
 function nombreZona(lat,lng){
   if(calles&&calles.s.length){
-    // Calle más cercana al centro de la zona y, si existe, la calle que la cruza cerca de ahí
     var s=calles.s,kx=Math.cos(lat*Math.PI/180),M=111320,dA=Infinity,a=-1,i,dy,dx,d,cerca=[];
     for(i=0;i<s.length;i+=3){dy=(s[i]-lat)*M;dx=(s[i+1]-lng)*kx*M;d=Math.sqrt(dy*dy+dx*dx);if(d<dA){dA=d;a=s[i+2];}if(d<260)cerca.push([s[i],s[i+1],s[i+2],d]);}
     if(a>=0&&dA<250){
@@ -1096,7 +1089,7 @@ function nombreZona(lat,lng){
   var ang=Math.atan2((lng-CENTRO[1])*Math.cos(lat*Math.PI/180),lat-CENTRO[0])*180/Math.PI;if(ang<0)ang+=360;
   return "Zona "+["norte","noreste","oriente","sureste","sur","suroeste","poniente","noroeste"][Math.round(ang/45)%8];
 }
-function envolvente(pts){ // envolvente convexa (cadena monótona)
+function envolvente(pts){
   if(pts.length<3)return pts.slice();
   var p=pts.slice().sort(function(a,b){return a[0]-b[0]||a[1]-b[1];}),cr=function(o,a,b){return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);},lo=[],up=[],i;
   for(i=0;i<p.length;i++){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],p[i])<=0)lo.pop();lo.push(p[i]);}
@@ -1112,7 +1105,6 @@ function analizar(){
   var top=orden.slice(0,orden.length===9?9:8),resto=orden.slice(top.length);
   var izq=top.map(function(id){var g=giro(id),o={};o[id]=1;return {nombre:g.nombre,color:g.color,total:cnt[id],set:o};});
   if(resto.length){var o2={},t2=0;resto.forEach(function(id){o2[id]=1;t2+=cnt[id];});izq.push({nombre:"Otras "+resto.length+" categorías",color:GRIS,total:t2,set:o2});}
-  // Zonas: agrupación espacial de todos los negocios (k-medias con inicio determinista)
   var mLat=111320,mLng=111320*Math.cos(CENTRO[0]*Math.PI/180),X=P.map(function(p){return [(p[1]-CENTRO[1])*mLng,(p[0]-CENTRO[0])*mLat];});
   var k=n<40?Math.min(3,n):n<150?4:n<600?6:7,cen=[],asg=new Array(n),d2=function(a,b){return (a[0]-b[0])*(a[0]-b[0])+(a[1]-b[1])*(a[1]-b[1]);};
   if(n){
@@ -1148,7 +1140,20 @@ function limites(pts){
   var la=pts.map(function(q){return q[0];}).sort(function(a,b){return a-b;}),lo=pts.map(function(q){return q[1];}).sort(function(a,b){return a-b;}),k=Math.floor(pts.length*.03);
   return L.latLngBounds([la[k],lo[k]],[la[la.length-1-k],lo[lo.length-1-k]]);
 }
-/* Concentraciones de un rubro: grupos de negocios a menos de 110 m entre sí (agrupación por densidad) */
+function encuadreCompleto(){
+  if(base&&base.radio&&!demo){
+    return L.latLng(CENTRO).toBounds(base.radio*2).pad(.08);
+  }
+  if(AN&&AN.P.length)return limites(AN.P.map(function(p){return [p[0],p[1]];})).pad(.16);
+  return L.latLng(CENTRO).toBounds(2100);
+}
+function ajustarVistaCompleta(bounds,maxZ){
+  map.invalidateSize(false);
+  var z=map.getBoundsZoom(bounds,false,[16,16]);
+  if(maxZ!=null)z=Math.min(z,maxZ);
+  map.setView(bounds.getCenter(),z,{animate:false});
+}
+
 var CLU={firma:"",por:{}};
 function concentraciones(li){
   var A=AN;if(!A||!A.izq[li])return {n:0,grupos:[],vis:[],dispersos:0};
@@ -1157,7 +1162,7 @@ function concentraciones(li){
   var clave=A.izq[li].nombre;if(CLU.por[clave])return CLU.por[clave];
   var idx=[];A.P.forEach(function(p,i){if(A.deIzq[p[2]]===li)idx.push(i);});
   var n=idx.length,mLat=111320,mLng=111320*Math.cos(CENTRO[0]*Math.PI/180),X=idx.map(function(i){return [(A.P[i][1]-CENTRO[1])*mLng,(A.P[i][0]-CENTRO[0])*mLat];});
-  var eps=110,minimo=Math.max(4,Math.ceil(n*.03)),celda={},nv=new Array(n),et=new Array(n),g=0,i,t; // et: 0 sin revisar, -1 disperso, >0 grupo
+  var eps=110,minimo=Math.max(4,Math.ceil(n*.03)),celda={},nv=new Array(n),et=new Array(n),g=0,i,t;
   for(i=0;i<n;i++){et[i]=0;nv[i]=0;var kc=Math.floor(X[i][0]/eps)+","+Math.floor(X[i][1]/eps);(celda[kc]||(celda[kc]=[])).push(i);}
   function vecinos(a){var q=X[a],cx=Math.floor(q[0]/eps),cy=Math.floor(q[1]/eps),out=[];
     for(var u=-1;u<=1;u++)for(var v=-1;v<=1;v++){var c=celda[(cx+u)+","+(cy+v)];if(!c)continue;for(var w=0;w<c.length;w++){var z=X[c[w]],dx=z[0]-q[0],dy=z[1]-q[1];if(dx*dx+dy*dy<=eps*eps)out.push(c[w]);}}
@@ -1176,37 +1181,36 @@ function concentraciones(li){
     var nom=nombreZona(c[0],c[1]),b0=nom,q2=2;while(usados[nom])nom=b0+" ("+(q2++)+")";usados[nom]=1;
     return {total:m.length,pct:Math.round(100*m.length/n),c:c,nombre:nom,pts:pts,hull:envolvente(pts)};
   })};
-  res.vis=res.grupos.filter(function(x,q){return q<3&&(q===0||x.pct>=8);});
+  res.vis=res.grupos.filter(function(x,q){return q<2&&(q===0||x.pct>=12);});
   res.dispersos=n-res.grupos.reduce(function(a,x){return a+x.total;},0);
   CLU.por[clave]=res;return res;
 }
 function textoRubro(li){
-  var l=AN.izq[li],co=concentraciones(li),v=co.vis,f=function(x){return x.nombre+" ("+x.total+", "+x.pct+" %)";};
-  var ini=l.nombre+": "+l.total+(l.total===1?" negocio":" negocios")+", "+Math.round(100*l.total/AN.n)+" % del total. ";
-  if(!v.length)return ini+"No se identificó una concentración; los negocios están dispersos.";
-  if(v.length===1)return ini+"Se concentra en "+f(v[0])+".";
-  return ini+"Se concentra en "+v.length+" puntos: "+v.slice(0,-1).map(f).join(", ")+yE(v[v.length-1].nombre)+f(v[v.length-1])+".";
+  var l=AN.izq[li],co=concentraciones(li),v=co.vis,f=function(x){return x.nombre+" ("+x.pct+"%)";};
+  var ini=l.nombre+": "+l.total.toLocaleString("es-MX")+" lugares ("+Math.round(100*l.total/AN.n)+"%). ";
+  if(!v.length)return ini+"Repartido por todo el perímetro.";
+  if(v.length===1)return ini+"Fuerte en "+f(v[0])+".";
+  return ini+"Destaca en "+f(v[0])+" y "+f(v[1])+".";
 }
-function senalar(li,soloRedibujar){ // contornos y señaladores de las concentraciones de un rubro sobre el mapa real
+function senalar(li,soloRedibujar){
   capaFoco.clearLayers();
   var l=AN.izq[li];if(!l)return;var puestas=[],n=0;
   concentraciones(li).vis.map(function(x){
     if(x.hull.length>=3){
-      L.polygon(x.hull,{color:"#fff",weight:7,opacity:.9,fill:false,interactive:false}).addTo(capaFoco);
-      L.polygon(x.hull,{color:l.color,weight:3.5,opacity:1,fillColor:l.color,fillOpacity:.12,interactive:false}).addTo(capaFoco);
+      L.polygon(x.hull,{color:"#fff",weight:6,opacity:.92,fill:false,interactive:false}).addTo(capaFoco);
+      L.polygon(x.hull,{color:l.color,weight:3,opacity:1,fillColor:l.color,fillOpacity:.14,interactive:false}).addTo(capaFoco);
     }
     var maxLat=-Infinity,sLng=0;x.pts.forEach(function(q){if(q[0]>maxLat)maxLat=q[0];sLng+=q[1];});
-    var pt=map.latLngToContainerPoint([maxLat,sLng/x.pts.length]),txt=x.total+" · "+x.pct+" %";
-    return {x:pt.x,y:pt.y,w:(x.nombre.length+txt.length)*6.8+52,nombre:x.nombre,txt:txt};
+    var pt=map.latLngToContainerPoint([maxLat,sLng/x.pts.length]),txt=x.pct+"%";
+    return {x:pt.x,y:pt.y,w:(x.nombre.length+txt.length)*6.2+44,nombre:x.nombre,txt:txt};
   }).sort(function(a,b){return a.y-b.y;}).forEach(function(e){
     var mueve=true,vueltas=0;
-    while(mueve&&vueltas++<12){mueve=false;puestas.forEach(function(o){if(Math.abs(o.x-e.x)<(o.w+e.w)/2+4&&Math.abs(o.y-e.y)<32){e.y=o.y-33;mueve=true;}});}
+    while(mueve&&vueltas++<12){mueve=false;puestas.forEach(function(o){if(Math.abs(o.x-e.x)<(o.w+e.w)/2+6&&Math.abs(o.y-e.y)<28){e.y=o.y-29;mueve=true;}});}
     puestas.push(e);
     L.marker(map.containerPointToLatLng([e.x,e.y]),{pane:"etq",interactive:false,keyboard:false,
       icon:L.divIcon({className:"",iconSize:[0,0],html:'<div class="zp" style="--c:'+esc(l.color)+(soloRedibujar?";animation:none":";animation-delay:"+(n++*80)+"ms")+'"><i></i>'+esc(e.nombre)+'<em>'+e.txt+'</em></div>'})}).addTo(capaFoco);
   });
 }
-/* Comparación entre el DENUE (fuente principal) y OpenStreetMap, sobre la misma área */
 function compararFuentes(){
   if(!base||base.fuente==="osm"||!baseOSM)return null;
   var radio=Math.min(base.radio||1e9,baseOSM.radio||1e9),D={},O={},C={},nD=0,nO=0,conc=0,paso=60,mLat=111320,mLng=111320*Math.cos(CENTRO[0]*Math.PI/180),red={};
@@ -1257,9 +1261,8 @@ function pintarFuentes(){
 function encuadrar(acercar){
   if(!ana||!AN||!AN.n)return;
   var pts=[];
-  if(!acercar&&foco.z==null&&base&&base.radio&&!demo){ // vista general: el rubro se ve contra toda el área analizada
-    map.invalidateSize(false);
-    map.fitBounds(L.latLng(CENTRO).toBounds(base.radio*2).pad(.03),{maxZoom:17.5,animate:false});
+  if(!acercar&&foco.z==null&&base&&base.radio&&!demo){
+    ajustarVistaCompleta(encuadrarCompleto(),16.5);
     if(foco.li!=null&&!foco.sub)senalar(foco.li,true);
     return;
   }
@@ -1281,7 +1284,7 @@ function enfocar(li,zi){
 }
 var capaPerim=L.layerGroup().addTo(map),incLi=null,incAbierto=false;
 function radioTxt(){return base&&base.radio?(base.radio>=1000?(base.radio/1000)+" km":base.radio+" m"):"";}
-function pintarPerimetro(){ // área analizada: contorno punteado y exterior atenuado
+function pintarPerimetro(){
   capaPerim.clearLayers();
   if(!base||!base.radio||demo)return;
   var R=base.radio,kx=Math.cos(CENTRO[0]*Math.PI/180),aro=[];
@@ -1290,7 +1293,7 @@ function pintarPerimetro(){ // área analizada: contorno punteado y exterior ate
   L.polygon(aro,{color:"#1f2a44",weight:1.6,opacity:.75,dashArray:"5 7",fill:false,interactive:false}).addTo(capaPerim);
   L.marker(aro[0],{pane:"etq",interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:'<span class="per">Área analizada: radio de '+radioTxt()+'</span>'})}).addTo(capaPerim);
 }
-function pintarIncluye(){ // bajo el mapa: magnitud del rubro enfocado contra el total y desglose de lo que incluye
+function pintarIncluye(){
   var el=$("#anaInc"),A=AN;if(!el)return;
   var perim=base&&base.radio&&!demo?' La línea punteada marca el área analizada (radio de '+radioTxt()+' desde la Catedral).':"";
   if(busq&&A&&base){
@@ -1344,18 +1347,15 @@ function pintarAnalisis(){
   if(vacio)return;
   if(foco.li!=null&&!A.izq[foco.li])foco={gs:null,li:null,z:null};
   if(foco.z!=null&&!A.zonas[foco.z])foco.z=null;
-  // Barras
   var mx=A.izq.reduce(function(m,l){return Math.max(m,l.total);},1);
   $("#anaBars").innerHTML=A.izq.map(function(l,i){var p=100*l.total/A.n;
     return '<button class="br'+(foco.li===i?" on":"")+'" data-fg="'+i+'" style="--c:'+esc(l.color)+'"><i></i><b>'+esc(l.nombre)+'</b><div class="bt"><span style="width:'+(100*l.total/mx).toFixed(1)+'%"></span></div><em>'+l.total+'</em><strong>'+(p<1?"<1":Math.round(p))+'%</strong></button>';}).join("");
-  // Lectura
   var lec='<h3>Lectura</h3>';
   if(A.izq.length>=3){var s3=A.izq[0].total+A.izq[1].total+A.izq[2].total;lec+='<p>'+esc(A.izq[0].nombre)+', '+esc(A.izq[1].nombre)+' y '+esc(A.izq[2].nombre)+' suman '+Math.round(100*s3/A.n)+' % de los negocios registrados.</p>';}
   if(A.zonas.length)lec+='<p>La zona con más negocios es '+esc(A.zonas[0].nombre)+', con '+A.zonas[0].total+' ('+Math.round(100*A.zonas[0].total/A.n)+' % del total).</p>';
   if(demo)lec+='<p>Datos simulados para mostrar la vista.</p>';
   else if(base&&base.fuente==="osm")lec+='<p>Las cifras dependen de lo registrado en OpenStreetMap. Un rubro con pocos registros puede estar subrepresentado.</p>';
   $("#anaLec").innerHTML=lec;
-  // Sankey
   var W=820,H=452,NW=12,PAD=11,nl=A.izq.length,nz=A.zonas.length,sc=Math.min((H-PAD*(nl-1))/A.n,(H-PAD*(nz-1))/A.n),xl=190,xr=W-250,y=0,ly=[],ry=[],lo=[],ro=[],sv="",nd="";
   A.izq.forEach(function(l){ly.push(y);lo.push(0);y+=l.total*sc+PAD;});
   y=(H-(A.n*sc+PAD*(nz-1)))/2;A.zonas.forEach(function(z){ry.push(y);ro.push(0);y+=z.total*sc+PAD;});
@@ -1371,14 +1371,12 @@ function pintarAnalisis(){
   A.zonas.forEach(function(z,j){var h=Math.max(z.total*sc,2),cy=ry[j]+h/2,nom=z.nombre.length>26?z.nombre.slice(0,25)+"…":z.nombre;
     nd+='<g class="nd" data-fz="'+j+'"><rect x="'+xr+'" y="'+(ry[j]-3).toFixed(1)+'" width="250" height="'+(h+6).toFixed(1)+'" fill="transparent"/><rect x="'+xr+'" y="'+ry[j].toFixed(1)+'" width="'+NW+'" height="'+h.toFixed(1)+'" rx="3" fill="#1f2a44"/><text x="'+(xr+NW+8)+'" y="'+(cy+4.5).toFixed(1)+'" class="nl">'+esc(nom)+'<tspan class="ns" dx="6">'+z.total+'</tspan></text><title>'+esc(z.nombre)+': '+z.total+' negocios</title></g>';});
   $("#anaSankey").innerHTML='<div class="cols"><span style="padding-left:120px">Rubro</span><span style="padding-right:190px">Zona</span></div><svg viewBox="0 -6 '+W+' '+(H+12)+'" role="img" aria-label="Flujo de negocios de cada rubro a cada zona">'+sv+nd+'</svg>';
-  // Guía de visita: concentraciones de cada rubro
   $("#anaGuia").innerHTML='<table class="gt"><thead><tr><th>Si buscas</th><th>Dónde se concentra</th><th class="num">Negocios</th><th class="num">En esos puntos</th></tr></thead><tbody>'+
     A.izq.map(function(l,i){
       if(Object.keys(l.set).length>1)return "";
       var co=concentraciones(i),suma=co.vis.reduce(function(a,x){return a+x.total;},0);
       return '<tr class="'+(foco.li===i&&foco.z==null?"on":"")+'" data-fg="'+i+'" style="--c:'+esc(l.color)+'"><td><i></i>'+esc(l.nombre)+'</td><td>'+
         (co.vis.length?co.vis.map(function(x){return esc(x.nombre)+' ('+x.total+')';}).join("<br>"):"Sin concentración identificada")+'</td><td class="num">'+l.total+'</td><td class="num">'+(co.vis.length?Math.round(100*suma/l.total)+"%":"")+'</td></tr>';}).join("")+'</tbody></table>';
-  // Indicador de lo que muestra el mapa
   nube();
   var partes=[];if(foco.li!=null)partes.push(A.izq[foco.li].nombre);
   if(foco.sub&&foco.li!=null)partes.push(foco.sub.t==="g"?((giro(foco.sub.v)||{}).nombre||""):((base&&base.acts[foco.sub.v])||""));
@@ -1394,7 +1392,7 @@ function pintarAnalisis(){
   }
 }
 
-/* ---------- Recorrido animado: barras a la izquierda y mapa real a la derecha, enlazados ---------- */
+/* ---------- Recorrido animado: todo el círculo de un vistazo y sorpresa visual ---------- */
 var RES={i:0,t:null,pausa:false,voz:false,pasos:[],auto:false,mapa:false,contado:false};
 function cuentaHasta(el,n,ms,suf){
   var t0=performance.now();suf=suf||"";
@@ -1407,8 +1405,8 @@ function resBarras(act){
   var A=AN,mx=A.izq[0].total;
   $("#rsBars").innerHTML=A.izq.map(function(l,i){
     var p=100*l.total/A.n,es=act===i,lista="";
-    if(es){var co=concentraciones(i);lista='<ul class="rsc">'+(co.vis.length?co.vis.map(function(x){return '<li>'+esc(x.nombre)+'<span>'+x.total+' · '+x.pct+' %</span></li>';}).join(""):'<li>Sin concentración identificada</li>')+'</ul>';}
-    return '<button class="rsb'+(es?" on":act!=null?" ap":"")+'" data-rs="'+i+'" style="--c:'+esc(l.color)+'"><i></i><b>'+esc(l.nombre)+'</b><em>'+l.total+'</em><strong>'+(p<1?"<1":Math.round(p))+'%</strong>'+
+    if(es){var co=concentraciones(i);lista='<ul class="rsc">'+(co.vis.length?co.vis.map(function(x){return '<li>'+esc(x.nombre)+'<span>'+x.pct+'%</span></li>';}).join(""):'<li>Repartido en la zona</li>')+'</ul>';}
+    return '<button class="rsb'+(es?" on":act!=null?" ap":"")+'" data-rs="'+i+'" style="--c:'+esc(l.color)+'"><i></i><b>'+esc(l.nombre)+'</b><em>'+l.total.toLocaleString("es-MX")+'</em><strong>'+(p<1?"<1":Math.round(p))+'%</strong>'+
       '<div class="bt"><span style="width:'+(100*l.total/mx).toFixed(1)+'%;'+(RES.contado?"animation:none":"animation-delay:"+(i*50)+"ms")+'"></span></div>'+lista+'</button>';}).join("");
 }
 function resIr(i){
@@ -1416,44 +1414,44 @@ function resIr(i){
   RES.i=Math.max(0,Math.min(RES.pasos.length-1,i));
   var p=RES.pasos[RES.i],txt;
   busq=null;foco=p.li==null?{gs:null,li:null,z:null}:{gs:AN.izq[p.li].set,li:p.li,z:null};
-  pintar(); // repinta las áreas del mapa y, si hay rubro, señala sus concentraciones
-  var A=AN,radio=base?(base.radio>=1000?(base.radio/1000)+" km":base.radio+" m"):"";
+  pintar();
+  if(RES.mapa)ajustarVistaCompleta(encuadrarCompleto(),16.5);
+  var A=AN;
   $("#rsFin").classList.toggle("hid",p.tipo!=="fin");$("#rsBars").classList.toggle("hid",p.tipo==="fin");
   if(p.tipo==="todo"){
-    $("#rsEy").textContent="Composición del centro";$("#rsT").textContent="Qué hay y dónde está";
-    txt="Se registraron "+A.n.toLocaleString("es-MX")+" negocios"+(radio?" en un radio de "+radio+" desde la Catedral":"")+". En el mapa, cada área toma el color del rubro que predomina.";
+    $("#rsEy").textContent="Golpe de vista";$("#rsT").textContent="Todo en el mismo círculo";
+    txt="En la calle se siente como ruido; desde aquí ves "+A.n.toLocaleString("es-MX")+" negocios repartidos en manchas claras.";
     resBarras(null);
   }else if(p.tipo==="rubro"){
     $("#rsEy").textContent="Rubro "+RES.i+" de "+(RES.pasos.length-2);$("#rsT").textContent=A.izq[p.li].nombre;
     txt=textoRubro(p.li);resBarras(p.li);
     var act=$("#rsBars .rsb.on");if(act&&act.scrollIntoView)act.scrollIntoView({block:"nearest"});
   }else{
-    $("#rsEy").textContent="Resumen";$("#rsT").textContent="Hallazgos";
-    var a=A.izq[0],b=A.izq[1],c=A.izq[2],pc=function(v){return Math.round(100*v/A.n);},h=['<li>'+esc(a.nombre)+' es el rubro con más negocios: '+a.total+' ('+pc(a.total)+' %).</li>'];
-    if(c)h.push('<li>'+esc(a.nombre)+', '+esc(b.nombre)+' y '+esc(c.nombre)+' suman '+pc(a.total+b.total+c.total)+' % del total.</li>');
-    RES.pasos.filter(function(q){return q.tipo==="rubro";}).slice(0,3).forEach(function(q){var co=concentraciones(q.li);if(co.vis.length)h.push('<li>'+esc(A.izq[q.li].nombre)+' se concentra en '+esc(co.vis.map(function(x){return x.nombre;}).reduce(function(a,x,q,arr){return a+(q===0?"":q===arr.length-1?yE(x):", ")+x;},""))+'.</li>');});
-    if(demo)h.push('<li>Los datos de este ejemplo son simulados.</li>');
-    else if(base&&base.fuente==="osm")h.push('<li>Las cifras dependen de lo registrado en OpenStreetMap. Un rubro con pocos registros puede estar subrepresentado.</li>');
-    $("#rsFin").innerHTML='<ul class="fin">'+h.map(function(f,q){return f.replace("<li>",'<li style="animation-delay:'+(q*80)+'ms">');}).join("")+'</ul><div class="actions"><button class="btn" data-act="resCerrar">Ver el análisis</button><button class="btn alt" data-act="resRepetir">Repetir</button></div>';
-    txt="Fin del recorrido. El análisis completo permite revisar cada rubro en el mapa.";
+    $("#rsEy").textContent="El contraste";$("#rsT").textContent="Lo que salta a la vista";
+    var a=A.izq[0],b=A.izq[1],c=A.izq[2],pc=function(v){return Math.round(100*v/A.n);},h=['<li>'+esc(a.nombre)+' encabeza el mapa con '+pc(a.total)+'% de los negocios.</li>'];
+    if(c)h.push('<li>Solo tres rubros ('+esc(a.nombre)+', '+esc(b.nombre)+' y '+esc(c.nombre)+') concentran '+pc(a.total+b.total+c.total)+'% del total.</li>');
+    RES.pasos.filter(function(q){return q.tipo==="rubro";}).slice(0,2).forEach(function(q){var co=concentraciones(q.li);if(co.vis.length)h.push('<li>'+esc(A.izq[q.li].nombre)+' pesa más cerca de '+esc(co.vis[0].nombre)+'.</li>');});
+    if(demo)h.push('<li>Ejemplo con datos simulados.</li>');
+    $("#rsFin").innerHTML='<ul class="fin">'+h.map(function(f,q){return f.replace("<li>",'<li style="animation-delay:'+(q*80)+'ms">');}).join("")+'</ul><div class="actions"><button class="btn" data-act="resCerrar">Explorar libre</button><button class="btn alt" data-act="resRepetir">Repetir</button></div>';
+    txt="Listo. Toca cualquier barra o sal para moverte a tu ritmo.";
   }
   if(!RES.contado){RES.contado=true;cuentaHasta($("#rsNumB"),A.n,900);}else $("#rsNumB").textContent=A.n.toLocaleString("es-MX");
   var tx=$("#resTxt"),nuevo=tx.cloneNode(false);nuevo.textContent=txt;tx.parentNode.replaceChild(nuevo,tx);
   $("#resDots").innerHTML=RES.pasos.map(function(x,q){return '<i class="'+(q===RES.i?"on":"")+'"></i>';}).join("")+'<span>'+(RES.i+1)+' de '+RES.pasos.length+'</span>';
   $("#resPausa").textContent=RES.pausa?"Continuar":"Pausa";
   resHablar(txt);
-  if(!RES.pausa&&p.tipo!=="fin")RES.t=setTimeout(function(){resIr(RES.i+1);},Math.max(5200,1800+txt.length*(RES.voz?75:50)));
+  if(!RES.pausa&&p.tipo!=="fin")RES.t=setTimeout(function(){resIr(RES.i+1);},Math.max(5000,1600+txt.length*(RES.voz?75:48)));
 }
 function resAbrir(){
   if(!ana||!AN||!AN.n)return;
   RES.pasos=[{tipo:"todo",li:null}];
   AN.izq.forEach(function(l,i){if(Object.keys(l.set).length===1&&RES.pasos.length<=8)RES.pasos.push({tipo:"rubro",li:i});});
   RES.pasos.push({tipo:"fin",li:null});RES.pausa=false;RES.contado=false;
-  var m0=$("#map");if($("#resEsc").contains(m0))$("#mapSlot").appendChild(m0); // nunca vaciar la escena con el mapa adentro
-  $("#resEsc").innerHTML='<div class="rs"><div class="rsL"><p class="ey" id="rsEy"></p><h2 id="rsT"></h2><div class="rsNum"><b id="rsNumB">0</b><span>negocios registrados</span></div><div id="rsBars"></div><div id="rsFin" class="hid"></div></div><div class="rsR"><div class="pmr" id="resMapa"></div></div></div>';
+  var m0=$("#map");if($("#resEsc").contains(m0))$("#mapSlot").appendChild(m0);
+  $("#resEsc").innerHTML='<div class="rs"><div class="rsL"><p class="ey" id="rsEy"></p><h2 id="rsT"></h2><div class="rsNum"><b id="rsNumB">0</b><span>negocios</span></div><div id="rsBars"></div><div id="rsFin" class="hid"></div></div><div class="rsR"><div class="pmr" id="resMapa"></div></div></div>';
   $("#resumen").classList.remove("hid");
-  $("#resMapa").appendChild($("#map"));RES.mapa=true;map.invalidateSize(false);
-  map.fitBounds(limites(AN.P.map(function(p){return [p[0],p[1]];})).pad(.1),{animate:false,maxZoom:17.5}); // vista general fija durante todo el recorrido
+  $("#resMapa").appendChild($("#map"));RES.mapa=true;
+  ajustarVistaCompleta(encuadrarCompleto(),16.5);
   resIr(0);
 }
 function resCerrar(){
@@ -1463,12 +1461,11 @@ function resCerrar(){
   if(RES.mapa){RES.mapa=false;foco={gs:null,li:null,z:null};pintar();encuadrar();}
 }
 
-/* Ejemplo con datos simulados: no se guarda y no corresponde a negocios reales */
+/* Ejemplo con datos simulados */
 function datosDemo(){
   var sem=20261213;
   function rnd(){sem|=0;sem=sem+0x6D2B79F5|0;var t=Math.imul(sem^sem>>>15,1|sem);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;}
   function normal(){return (rnd()+rnd()+rnd()+rnd()-2)/.577;}
-  // [categoría, metros al este, metros al norte, registros, dispersión este-oeste, dispersión norte-sur]
   var grupos=[[0,-260,-120,34,110,28],[1,120,-260,46,150,45],[2,330,60,30,40,120],[3,-80,-380,26,120,30],[4,260,250,22,60,50],
     [5,-330,180,36,45,110],[6,-420,-300,20,70,40],[7,40,330,24,110,30],[10,-120,120,30,90,60],[10,380,-330,16,60,40],
     [8,-200,-190,14,60,25],[9,480,330,12,50,40],[11,150,-420,14,60,30]];
@@ -1517,7 +1514,7 @@ function gps(){
 }
 
 /* ---------- Barra de marcado ---------- */
-var borrador=null,lineaBorrador=null; // tramo en curso
+var borrador=null,lineaBorrador=null;
 function barra(){
   var el=$("#barIn");
   if(demo){
@@ -1555,7 +1552,6 @@ function abrirHoja(html,cerrarFn){
 }
 function cerrarHoja(){$("#hoja").classList.add("hid");$("#velo").classList.add("hid");$("#hoja").innerHTML="";var f=alCerrar;alCerrar=null;if(f)f();}
 
-/* Formulario de registro */
 var form=null;
 function abrirForm(datos){
   form=datos;
@@ -1592,7 +1588,6 @@ function formGuardar(){
   guardar();cerrarHoja();pintar();barra();toast("Guardado: "+nombre);
 }
 
-/* Detalle de un registro */
 function detalle(id,confirmar){
   var it=item(id);if(!it)return;var g=giro(it.giro)||{nombre:"Sin categoría",color:"#495057"};
   var f=new Date(it.ts).toLocaleDateString("es-MX",{day:"numeric",month:"short",year:"numeric"});
@@ -1604,7 +1599,6 @@ function detalle(id,confirmar){
       :'<div class="actions"><button class="btn ghost sm" data-act="borrar" data-id="'+id+'">Borrar</button><button class="btn alt" data-act="editar" data-id="'+id+'">Editar</button><button class="btn" data-act="cerrar">Cerrar</button></div>'));
 }
 
-/* Capas */
 var renombrando=null;
 function capas(){
   abrirHoja('<h2>Capas</h2><p class="sub">Activa o desactiva cada categoría para verla en el mapa.</p>'+
@@ -1625,7 +1619,6 @@ function capas(){
     '<div class="actions"><button class="btn" data-act="cerrar">Cerrar</button></div>',function(){renombrando=null;});
 }
 
-/* Búsqueda */
 function buscar(){
   abrirHoja('<h2>Buscar</h2><p class="sub">Busca por nombre del negocio, producto, categoría, calle o plaza. La búsqueda incluye las categorías ocultas.</p>'+
     '<input type="search" id="q" placeholder="Ejemplo: perfumes, tacos, relojes, Pedro Moreno" autocomplete="off"><ul class="lista" id="res"></ul>');
@@ -1657,7 +1650,6 @@ function ir(id){
   detalle(id);
 }
 
-/* Respaldo */
 function respaldo(abrirDenue){
   var token=tokenDenue(),h='<h2>Datos del mapa</h2>';
   h+='<span class="lb">Negocios en el mapa</span>';
@@ -1717,12 +1709,10 @@ function importar(file){
   rd.readAsText(file);
 }
 
-/* ---------- Avisos ---------- */
 var tToast=null;
 function toast(m){var t=$("#toast");t.textContent=m;t.classList.remove("hid");clearTimeout(tToast);tToast=setTimeout(ocultarToast,3200);}
 function ocultarToast(){$("#toast").classList.add("hid");}
 
-/* ---------- Eventos ---------- */
 document.addEventListener("click",function(e){
   var b=e.target.closest("[data-act],[data-giro],[data-clase],[data-fondo],[data-vista],[data-solo],[data-fg],[data-fz],[data-rs],[data-sub],[data-bq],[data-bqa]");if(!b)return;
   if(b.dataset.bq!==undefined){buscarEnMapa(b.dataset.bq);return;}
@@ -1804,12 +1794,10 @@ document.addEventListener("keydown",function(e){
 });
 $("#velo").addEventListener("click",cerrarHoja);
 
-// Consulta automática del DENUE al abrir, si todavía no es la fuente principal y no se quitó a mano
 var autoDenue=!demo&&leer(KEY_AUTO)!==false&&leer(KEY_DAUTO)!==false&&(!(base&&base.fuente!=="osm")||base.vd!==VD)&&navigator.onLine!==false;
 if(autoDenue)esperaDenue=true;
 colocarMapa();pintar();barra();if(ana)encuadrar();
 if(autoDenue)setTimeout(function(){cargarDenue(true);},400);
-// Lectura automática de negocios al abrir: si no hay base, o si la de OpenStreetMap tiene más de 7 días
 if(leer(KEY_AUTO)!==false&&(!base||(base.fuente==="osm"&&Date.now()-new Date(base.fecha).getTime()>7*864e5)))setTimeout(function(){cargarOSM(true);},1200);
 else if(!calles||(!baseOSM&&leer(KEY_AUTO)!==false))setTimeout(function(){cargarOSM(true,true);},1200);
 })();
