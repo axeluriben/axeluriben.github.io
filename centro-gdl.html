@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Análisis Comercial DENUE · Centro de Guadalajara</title>
+  <title>Análisis Comercial DENUE · Centro de Guadalajara (1.5 km)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -152,7 +152,7 @@
           id="headerStepBadge"
           class="inline-flex items-center px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-[11px] sm:text-xs font-extrabold tracking-wider uppercase"
         >
-          PASO 1 DE 4 · RADIO 1 KM
+          PASO 1 DE 4 · RADIO 1.5 KM
         </span>
         <span class="text-xs sm:text-[13px] font-medium text-slate-600">
           Centro: <strong class="font-semibold text-slate-800">20.6767° N, 103.3475° W</strong>
@@ -194,7 +194,7 @@
             onclick="window.encuadrarCompleto()"
             class="neu-pill px-3 py-1 text-xs font-semibold text-blue-700"
           >
-            Encuadrar 1 km
+            Encuadrar 1.5 km
           </button>
         </div>
 
@@ -214,10 +214,10 @@
       <aside class="lg:col-span-5 neu-card p-4 sm:p-5 flex flex-col gap-3">
         <div>
           <h1 id="stepTitle" class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
-            Cobertura comercial en Centro
+            Cobertura comercial en Centro (1.5 km)
           </h1>
           <p id="stepDesc" class="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed">
-            Establecimientos DENUE activos dentro de 1,000 m de la Catedral con malla hexagonal y puntos georreferenciados.
+            Establecimientos DENUE activos dentro de 1,500 m de la Catedral con malla hexagonal y puntos georreferenciados.
           </p>
         </div>
 
@@ -231,7 +231,7 @@
               <span class="text-sm font-semibold text-slate-600">negocios</span>
             </div>
             <p id="leftSubline" class="text-xs text-slate-500 mt-0.5">
-              Establecimientos activos en radio de 1 km alrededor de Catedral.
+              Establecimientos activos en radio de 1.5 km alrededor de Catedral.
             </p>
           </div>
           <div class="text-right shrink-0">
@@ -245,7 +245,7 @@
         <div>
           <div class="flex items-center justify-between mb-1.5">
             <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-              Desglose por rubro en el radio de 1 km
+              Desglose por rubro en el radio de 1.5 km
             </span>
             <span id="activeFilterTag" class="text-[11px] font-semibold text-blue-600"></span>
           </div>
@@ -428,10 +428,11 @@
     (function () {
       "use strict";
 
-      // Guadalajara Cathedral reference coordinates (1 km radius)
+      // Guadalajara Cathedral reference coordinates (1.5 km radius = 1,500 m)
       const CENTER_LAT = 20.6767;
       const CENTER_LNG = -103.3475;
-      const RADIUS_METERS = 1000;
+      const RADIUS_METERS = 1500;
+      const MAX_POINT_RADIUS_METERS = 1450;
 
       // Color palette per rubro (shared across hexagonal dominant-rubro cells, canvas markers, and pills)
       const RUBRO_COLORS = {
@@ -450,8 +451,8 @@
         "Sin rubro / Otros giros": "#64748b"
       };
 
-      // Target high-volume counts inside the 1 km radius (Total = 2,520 establishments, including uncategorized/other entries)
-      // Each rubro is anchored to concentrated commercial pockets/corridors in Centro GDL instead of uniform scatter
+      // High-volume dataset inside the 1.5 km radius (Total = 2,520 establishments, including uncategorized/other entries)
+      // Each rubro is anchored to concentrated commercial pockets/corridors across the expanded 1.5 km area
       const RUBRO_SPECS = [
         {
           giro: "Comercio al por menor / abarrotes / misceláneas",
@@ -460,10 +461,10 @@
           names: ["Abarrotes La Central", "Miscelánea y Novedades Hidalgo", "Minisúper Catedral", "Tienda y Abarrotes Morelos", "Comercial y Variedades Corona", "Depósito y Abarrotes Juárez"],
           activities: ["Comercio al por menor de abarrotes, semillas y abasto diario", "Miscelánea, artículos de limpieza y consumo cotidiano", "Tienda de conveniencia y productos básicos"],
           clusters: [
-            { dLat: 0.0005, dLng: -0.0004, spread: 0.0028, weight: 0.28 },
-            { dLat: 0.0046, dLng: -0.0008, spread: 0.0026, weight: 0.24 },
-            { dLat: -0.0006, dLng: 0.0052, spread: 0.0026, weight: 0.24 },
-            { dLat: -0.0042, dLng: -0.0028, spread: 0.0026, weight: 0.24 }
+            { dLat: 0.0005, dLng: -0.0004, spread: 0.0038, weight: 0.25 },
+            { dLat: 0.0062, dLng: -0.0012, spread: 0.0036, weight: 0.25 },
+            { dLat: -0.0008, dLng: 0.0068, spread: 0.0036, weight: 0.25 },
+            { dLat: -0.0058, dLng: -0.0038, spread: 0.0036, weight: 0.25 }
           ]
         },
         {
@@ -473,10 +474,10 @@
           names: ["Fonda y Tortas Ahogadas El Centro", "Café y Panadería Portal Quemado", "Cenaduría Tapatía Santa Mónica", "Comedor Ejecutivo San Francisco", "Lonchería y Jugos Alcalde", "Cocina Económica Maestranza"],
           activities: ["Restaurante, comida corrida y cocina tradicional tapatía", "Cafetería, panadería, desayunos y bebidas calientes", "Cenaduría, antojitos y servicio de alimentos"],
           clusters: [
-            { dLat: 0.0014, dLng: -0.0014, spread: 0.0025, weight: 0.30 },
-            { dLat: -0.0038, dLng: 0.0026, spread: 0.0025, weight: 0.26 },
-            { dLat: 0.0038, dLng: 0.0032, spread: 0.0024, weight: 0.22 },
-            { dLat: -0.0012, dLng: -0.0048, spread: 0.0024, weight: 0.22 }
+            { dLat: 0.0014, dLng: -0.0014, spread: 0.0035, weight: 0.28 },
+            { dLat: -0.0054, dLng: 0.0038, spread: 0.0035, weight: 0.26 },
+            { dLat: 0.0052, dLng: 0.0044, spread: 0.0034, weight: 0.23 },
+            { dLat: -0.0018, dLng: -0.0068, spread: 0.0034, weight: 0.23 }
           ]
         },
         {
@@ -486,9 +487,9 @@
           names: ["Boutique y Confecciones Corona", "Telas y Novedades La Perla", "Ropa y Uniformes Independencia", "Mercería y Textiles Libertad", "Moda y Confección 16 de Septiembre", "Almacén de Ropa San Juan"],
           activities: ["Comercio al por menor de ropa, uniformes y prendas terminadas", "Telas por metro, mercería, hilos y blancos"],
           clusters: [
-            { dLat: 0.0012, dLng: 0.0038, spread: 0.0024, weight: 0.45 },
-            { dLat: -0.0018, dLng: 0.0056, spread: 0.0022, weight: 0.35 },
-            { dLat: 0.0042, dLng: 0.0018, spread: 0.0020, weight: 0.20 }
+            { dLat: 0.0014, dLng: 0.0046, spread: 0.0034, weight: 0.42 },
+            { dLat: -0.0024, dLng: 0.0076, spread: 0.0032, weight: 0.35 },
+            { dLat: 0.0058, dLng: 0.0024, spread: 0.0030, weight: 0.23 }
           ]
         },
         {
@@ -498,9 +499,9 @@
           names: ["Calzado y Pieles Morelos", "Zapatería y Bolsas 16 de Septiembre", "Bota Vaquera y Pieles Alameda", "Calzado y Marroquinería Juárez", "Zapatería Escolar y Casual Colón", "Pieles y Cinturones del Centro"],
           activities: ["Venta de calzado casual, escolar, bota y marroquinería", "Artículos de piel, cinturones, bolsas y accesorios"],
           clusters: [
-            { dLat: -0.0032, dLng: -0.0018, spread: 0.0023, weight: 0.45 },
-            { dLat: -0.0058, dLng: -0.0005, spread: 0.0021, weight: 0.35 },
-            { dLat: -0.0018, dLng: -0.0042, spread: 0.0020, weight: 0.20 }
+            { dLat: -0.0042, dLng: -0.0024, spread: 0.0033, weight: 0.42 },
+            { dLat: -0.0078, dLng: -0.0008, spread: 0.0031, weight: 0.35 },
+            { dLat: -0.0024, dLng: -0.0058, spread: 0.0030, weight: 0.23 }
           ]
         },
         {
@@ -510,9 +511,9 @@
           names: ["Gestoría, Notaría y Servicios Juárez", "Centro de Impresión y Trámites Independencia", "Despacho Contable y Fiscal Catedral", "Copiado, Digitalización y Trámites Hidalgo", "Consultoría y Servicios Morelos", "Oficina de Atención y Trámites Liceo"],
           activities: ["Servicios profesionales, gestoría, notarías y asesoría administrativa", "Impresión digital, copias, trámites y servicios a oficinas"],
           clusters: [
-            { dLat: -0.0006, dLng: -0.0046, spread: 0.0024, weight: 0.45 },
-            { dLat: -0.0012, dLng: -0.0072, spread: 0.0022, weight: 0.30 },
-            { dLat: 0.0026, dLng: -0.0036, spread: 0.0022, weight: 0.25 }
+            { dLat: -0.0008, dLng: -0.0058, spread: 0.0034, weight: 0.42 },
+            { dLat: -0.0018, dLng: -0.0094, spread: 0.0032, weight: 0.33 },
+            { dLat: 0.0036, dLng: -0.0048, spread: 0.0032, weight: 0.25 }
           ]
         },
         {
@@ -522,9 +523,9 @@
           names: ["Electrónica y Accesorios López Cotilla", "Ferretería y Herrajes Prisciliano", "Material Eléctrico y Tlapalería Mezquitán", "Herramienta, Cerrajería y Cables Mina", "Componentes y Refacciones 16 de Septiembre", "Ferretería y Plomería del Centro"],
           activities: ["Ferretería, tlapalería, material eléctrico y cerrajería", "Electrónica, audio, cableado, carga y refacciones"],
           clusters: [
-            { dLat: -0.0046, dLng: 0.0028, spread: 0.0024, weight: 0.50 },
-            { dLat: -0.0068, dLng: 0.0016, spread: 0.0020, weight: 0.30 },
-            { dLat: -0.0026, dLng: 0.0044, spread: 0.0020, weight: 0.20 }
+            { dLat: -0.0062, dLng: 0.0036, spread: 0.0034, weight: 0.45 },
+            { dLat: -0.0092, dLng: 0.0022, spread: 0.0030, weight: 0.30 },
+            { dLat: -0.0036, dLng: 0.0062, spread: 0.0030, weight: 0.25 }
           ]
         },
         {
@@ -534,8 +535,8 @@
           names: ["Joyería Relojería Hidalgo", "Joyería Fina y Plata Guadalajara", "Relojería y Reparación Portal", "Plata, Oro y Alianzas San Francisco", "Joyería y Grabado Morelos", "Relojes y Accesorios del Centro"],
           activities: ["Joyería en oro, plata, bisutería fina y relojería", "Reparación de relojes, joyería y comercio al mayoreo/menudeo"],
           clusters: [
-            { dLat: 0.0006, dLng: 0.0006, spread: 0.0018, weight: 0.55 },
-            { dLat: -0.0014, dLng: 0.0022, spread: 0.0020, weight: 0.45 }
+            { dLat: 0.0006, dLng: 0.0006, spread: 0.0026, weight: 0.55 },
+            { dLat: -0.0018, dLng: 0.0032, spread: 0.0028, weight: 0.45 }
           ]
         },
         {
@@ -545,9 +546,9 @@
           names: ["Estacionamiento y Pensión Catedral", "Estacionamiento Hidalgo Centro", "Pensión y Estacionamiento Pedro Moreno", "Estacionamiento Maestranza y Liceo", "Pensión Vehicular López Cotilla", "Estacionamiento Público Independencia"],
           activities: ["Estacionamiento público por hora, validación y pensión mensual", "Pensión diurna/nocturna y resguardo vehicular en Zona Centro"],
           clusters: [
-            { dLat: 0.0028, dLng: -0.0048, spread: 0.0025, weight: 0.40 },
-            { dLat: -0.0038, dLng: -0.0045, spread: 0.0024, weight: 0.35 },
-            { dLat: 0.0048, dLng: 0.0028, spread: 0.0022, weight: 0.25 }
+            { dLat: 0.0038, dLng: -0.0064, spread: 0.0035, weight: 0.38 },
+            { dLat: -0.0052, dLng: -0.0062, spread: 0.0034, weight: 0.35 },
+            { dLat: 0.0068, dLng: 0.0038, spread: 0.0032, weight: 0.27 }
           ]
         },
         {
@@ -557,9 +558,9 @@
           names: ["Farmacia y Consultorio San Juan", "Óptica y Salud Visual Degollado", "Farmacia y Genéricos Alcalde", "Consultorio Médico y Laboratorio Centro", "Farmacia y Ortopedia Morelos", "Óptica y Salud Visual Juárez"],
           activities: ["Farmacia, medicamentos de patente/genéricos y consulta médica", "Óptica, examen de la vista, armazones y servicios de salud"],
           clusters: [
-            { dLat: 0.0054, dLng: -0.0014, spread: 0.0023, weight: 0.45 },
-            { dLat: -0.0024, dLng: 0.0062, spread: 0.0022, weight: 0.35 },
-            { dLat: -0.0052, dLng: 0.0044, spread: 0.0020, weight: 0.20 }
+            { dLat: 0.0074, dLng: -0.0018, spread: 0.0033, weight: 0.42 },
+            { dLat: -0.0032, dLng: 0.0084, spread: 0.0032, weight: 0.33 },
+            { dLat: -0.0072, dLng: 0.0062, spread: 0.0030, weight: 0.25 }
           ]
         },
         {
@@ -569,8 +570,8 @@
           names: ["Papelería y Librería Escolar Liceo", "Papelería, Tintas y Suministros Santuario", "Librería y Material Didáctico Hidalgo", "Papelería y Envíos Pedro Moreno", "Suministros Escolares y Oficina Reforma", "Papelería del Primer Cuadro"],
           activities: ["Papelería escolar, artículos de oficina, libros y servicios de impresión", "Suministros de papelería, encuadernación y mensajería local"],
           clusters: [
-            { dLat: 0.0062, dLng: -0.0026, spread: 0.0022, weight: 0.50 },
-            { dLat: 0.0036, dLng: -0.0054, spread: 0.0022, weight: 0.50 }
+            { dLat: 0.0084, dLng: -0.0036, spread: 0.0032, weight: 0.50 },
+            { dLat: 0.0048, dLng: -0.0074, spread: 0.0032, weight: 0.50 }
           ]
         },
         {
@@ -580,8 +581,8 @@
           names: ["Sucursal y Cajeros Banco del Centro", "Caja Popular y Servicios Financieros Juárez", "Centro Cambiario y Cajeros Hidalgo", "Sucursal Bancaria 16 de Septiembre", "Servicios Financieros y Remesas Alcalde", "Banca y Cajeros Automáticos Centro"],
           activities: ["Sucursales bancarias, cajas, cajeros automáticos y servicios financieros", "Operaciones financieras, cajas de ahorro y centros cambiarios"],
           clusters: [
-            { dLat: -0.0004, dLng: 0.0002, spread: 0.0020, weight: 0.50 },
-            { dLat: -0.0028, dLng: -0.0058, spread: 0.0022, weight: 0.50 }
+            { dLat: -0.0004, dLng: 0.0002, spread: 0.0028, weight: 0.50 },
+            { dLat: -0.0038, dLng: -0.0078, spread: 0.0032, weight: 0.50 }
           ]
         },
         {
@@ -591,8 +592,8 @@
           names: ["Hotel Boutique Plaza Catedral", "Hotel y Suites del Centro Histórico", "Hospedaje y Posada Morelos", "Hotel Ejecutivo Hidalgo", "Casa de Huéspedes y Suites Liceo", "Hotel Catedral y Alameda"],
           activities: ["Hoteles, suites y servicios de hospedaje turístico y de negocios", "Hospedaje céntrico con acceso a corredores históricos y comerciales"],
           clusters: [
-            { dLat: 0.0038, dLng: -0.0036, spread: 0.0024, weight: 0.50 },
-            { dLat: -0.0044, dLng: -0.0012, spread: 0.0023, weight: 0.50 }
+            { dLat: 0.0052, dLng: -0.0048, spread: 0.0034, weight: 0.50 },
+            { dLat: -0.0062, dLng: -0.0018, spread: 0.0033, weight: 0.50 }
           ]
         },
         {
@@ -613,9 +614,9 @@
             "Actividad comercial diversa registrada en el padrón del Centro"
           ],
           clusters: [
-            { dLat: 0.0016, dLng: -0.0028, spread: 0.0032, weight: 0.35 },
-            { dLat: -0.0025, dLng: 0.0024, spread: 0.0034, weight: 0.35 },
-            { dLat: 0.0032, dLng: 0.0018, spread: 0.0032, weight: 0.30 }
+            { dLat: 0.0022, dLng: -0.0038, spread: 0.0044, weight: 0.35 },
+            { dLat: -0.0036, dLng: 0.0034, spread: 0.0046, weight: 0.35 },
+            { dLat: 0.0044, dLng: 0.0026, spread: 0.0044, weight: 0.30 }
           ]
         }
       ];
@@ -678,11 +679,11 @@
         return Math.round(earthRadiusMeters * c);
       }
 
-      // Generate a point strictly inside RADIUS_METERS clustered around focused sub-zones per rubro
-      function generatePointInsideRadius(rng, clusters, maxMeters = 965) {
+      // Generate a point strictly inside MAX_POINT_RADIUS_METERS clustered around focused sub-zones per rubro
+      function generatePointInsideRadius(rng, clusters, maxMeters = MAX_POINT_RADIUS_METERS) {
         const list = Array.isArray(clusters) && clusters.length > 0
           ? clusters
-          : [{ dLat: 0, dLng: 0, spread: 0.0025, weight: 1 }];
+          : [{ dLat: 0, dLng: 0, spread: 0.0035, weight: 1 }];
 
         const roll = rng();
         let acc = 0;
@@ -695,19 +696,19 @@
           }
         }
 
-        for (let attempt = 0; attempt < 24; attempt++) {
+        for (let attempt = 0; attempt < 28; attempt++) {
           const u1 = Math.max(1e-6, rng());
           const u2 = rng();
           const gauss = Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
           const angle = rng() * Math.PI * 2;
-          const radialFactor = Math.min(1.25, Math.abs(gauss) * 0.55);
+          const radialFactor = Math.min(1.35, Math.abs(gauss) * 0.62);
 
           const latOffset =
             (chosen.dLat || 0) +
-            Math.sin(angle) * radialFactor * (chosen.spread || 0.0022);
+            Math.sin(angle) * radialFactor * (chosen.spread || 0.0032);
           const lngOffset =
             (chosen.dLng || 0) +
-            Math.cos(angle) * radialFactor * ((chosen.spread || 0.0022) * 1.12);
+            Math.cos(angle) * radialFactor * ((chosen.spread || 0.0032) * 1.12);
 
           const lat = Number((CENTER_LAT + latOffset).toFixed(6));
           const lng = Number((CENTER_LNG + lngOffset).toFixed(6));
@@ -718,7 +719,7 @@
         }
 
         const fallbackAngle = rng() * Math.PI * 2;
-        const fallbackR = 0.0022 * rng();
+        const fallbackR = 0.0035 * rng();
         const lat = Number((CENTER_LAT + (chosen.dLat || 0) + Math.sin(fallbackAngle) * fallbackR).toFixed(6));
         const lng = Number((CENTER_LNG + (chosen.dLng || 0) + Math.cos(fallbackAngle) * fallbackR * 1.1).toFixed(6));
         return { lat, lng, dist: distanceFromCenterMeters(lat, lng) };
@@ -735,7 +736,7 @@
             const houseNum = 101 + ((i * 13 + Math.floor(rng() * 380)) % 590);
             const activity = spec.activities[i % spec.activities.length];
             const horario = SCHEDULES[i % SCHEDULES.length];
-            const pt = generatePointInsideRadius(rng, spec.clusters, 965);
+            const pt = generatePointInsideRadius(rng, spec.clusters, MAX_POINT_RADIUS_METERS);
             const seq = String(i + 1).padStart(3, "0");
 
             records.push({
@@ -745,7 +746,7 @@
               actividad: activity,
               calle: `${street} ${houseNum}, Zona Centro`,
               horario,
-              notas: `Radio Catedral: ${pt.dist} m · Padrón DENUE Centro GDL`,
+              notas: `Radio Catedral: ${pt.dist} m · Padrón DENUE Centro GDL (1.5 km)`,
               lat: pt.lat,
               lng: pt.lng,
               dist: pt.dist
@@ -758,7 +759,7 @@
 
       const DENUE_BUSINESSES = buildHighVolumeDataset();
 
-      // Verified Banamex / Citibanamex locations around Centro de Guadalajara so Street View and Maps open real addresses
+      // Verified Banamex / Citibanamex locations around Centro de Guadalajara (within 1.5 km) so Street View and Maps open real addresses
       const VERIFIED_BANAMEX_BRANCHES = [
         {
           id: "BNX-JUAREZ-237",
@@ -886,13 +887,13 @@
         });
       }
 
-      // 4 Guided Steps
+      // 4 Guided Steps (1.5 km radius)
       const STEPS = [
         {
           id: 0,
-          badge: "PASO 1 DE 4 · RADIO 1 KM",
+          badge: "PASO 1 DE 4 · RADIO 1.5 KM",
           title: "¿Qué hay en el Centro por rubro?",
-          desc: "Segmentación hexagonal por rubro dominante en un radio de 1 km. Selecciona un rubro o busca para ver los puntos específicos.",
+          desc: "Segmentación hexagonal por rubro dominante en un radio de 1.5 km. Selecciona un rubro o busca para ver los puntos específicos.",
           showRadius: true,
           showHex: true,
           showMarkers: false,
@@ -901,8 +902,8 @@
         {
           id: 1,
           badge: "PASO 2 DE 4 · MOVILIDAD Y ACCESO",
-          title: "Estacionamientos y pensiones en Centro",
-          desc: "Concentración y puntos específicos de estacionamientos y pensiones en el radio de 1 km alrededor de Catedral.",
+          title: "Estacionamientos y pensiones en Centro (1.5 km)",
+          desc: "Concentración y puntos específicos de estacionamientos y pensiones en el radio de 1.5 km alrededor de Catedral.",
           showRadius: true,
           showHex: true,
           showMarkers: true,
@@ -911,7 +912,7 @@
         {
           id: 2,
           badge: "PASO 3 DE 4 · PUNTOS Y DETALLE",
-          title: "Puntos georreferenciados en el Centro",
+          title: "Puntos georreferenciados en el Centro (1.5 km)",
           desc: "Visualización detallada de los puntos activos y celdas hexagonales para inspeccionar establecimientos.",
           showRadius: true,
           showHex: true,
@@ -921,7 +922,7 @@
         {
           id: 3,
           badge: "PASO 4 DE 4 · TODOS LOS RUBROS",
-          title: "Panorama general de rubros y calles",
+          title: "Panorama general de rubros y calles (1.5 km)",
           desc: "Explora todos los giros activos, filtra por palabra o calle e inspecciona cualquier establecimiento.",
           showRadius: true,
           showHex: true,
@@ -964,7 +965,7 @@
 
         mapInstance = L.map("map", {
           center: [CENTER_LAT, CENTER_LNG],
-          zoom: 15,
+          zoom: 14,
           zoomControl: true,
           preferCanvas: true
         });
@@ -973,7 +974,7 @@
 
         L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
           maxZoom: 19,
-          attribution: "&copy; OpenStreetMap · INEGI DENUE (2,505 registros Centro GDL)"
+          attribution: "&copy; OpenStreetMap · INEGI DENUE (2,520 registros · Radio 1.5 km Centro GDL)"
         }).addTo(mapInstance);
 
         hexLayerGroup = L.layerGroup().addTo(mapInstance);
@@ -1003,12 +1004,12 @@
           const centerLatLng = L.latLng(CENTER_LAT, CENTER_LNG);
           const bounds = centerLatLng.toBounds(RADIUS_METERS * 2);
           if (bounds && bounds.isValid()) {
-            m.fitBounds(bounds, { padding: [20, 20], maxZoom: 16, animate: true });
+            m.fitBounds(bounds, { padding: [20, 20], maxZoom: 15, animate: true });
           } else {
-            m.setView([CENTER_LAT, CENTER_LNG], 15);
+            m.setView([CENTER_LAT, CENTER_LNG], 14);
           }
         } catch (_err) {
-          m.setView([CENTER_LAT, CENTER_LNG], 15);
+          m.setView([CENTER_LAT, CENTER_LNG], 14);
         }
       };
 
@@ -1034,7 +1035,7 @@
       function buildHexOverlay(items) {
         safeClearLayerGroup(hexLayerGroup);
         activeHexCount = 0;
-        if (!mapInstance || !hexLayerGroup) {
+        if (!mapInstance || !hexLayerGroup || !hexOverlayEnabled) {
           return;
         }
 
@@ -1048,8 +1049,8 @@
 
         if (contextSource.length === 0) return;
 
-        const hexRadiusLat = 0.00135;
-        const hexRadiusLng = 0.00152;
+        const hexRadiusLat = 0.00175;
+        const hexRadiusLng = 0.00195;
         const dx = hexRadiusLng * 1.5;
         const dy = hexRadiusLat * Math.sqrt(3);
         const buckets = new Map();
@@ -1064,8 +1065,8 @@
           const cLng = CENTER_LNG + col * dx;
           const cLat = CENTER_LAT + row * dy + rowOffset;
 
-          // Cover the full 1 km radius circle cleanly without leaving outer sectors empty
-          if (distanceFromCenterMeters(cLat, cLng) > RADIUS_METERS + 120) return;
+          // Cover the full 1.5 km radius circle cleanly
+          if (distanceFromCenterMeters(cLat, cLng) > RADIUS_METERS + 150) return;
 
           if (!buckets.has(key)) {
             buckets.set(key, { cLat, cLng, count: 0, matchedCount: 0, rubros: {} });
@@ -1242,97 +1243,6 @@
         });
       }
 
-      function renderSideInspectorPoint(biz) {
-        if (!biz) return;
-        const bodyEl = document.getElementById("inspectorBody");
-        if (!bodyEl) return;
-
-        const color = RUBRO_COLORS[biz.giro] || "#2563eb";
-        const distM = typeof biz.dist === "number" ? biz.dist : distanceFromCenterMeters(biz.lat, biz.lng);
-
-        bodyEl.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider" style="background:${color}1f;color:${color}">
-              Establecimiento · ${biz.id}
-            </span>
-            <span class="text-[11px] font-semibold text-slate-500 tabular-nums">${distM} m</span>
-          </div>
-          <h2 class="text-sm font-bold text-slate-900 leading-snug">${biz.nombre}</h2>
-          <div class="text-[11px] font-semibold" style="color:${color}">${biz.giro}</div>
-          <div class="rounded-xl bg-slate-50 border border-slate-200/75 p-2.5 space-y-1.5 text-[11px]">
-            <div><span class="font-semibold text-slate-500">Dirección:</span> <span class="text-slate-800 font-medium">${biz.calle}</span></div>
-            <div><span class="font-semibold text-slate-500">Giro / Actividad:</span> <span class="text-slate-700">${biz.actividad}</span></div>
-            <div><span class="font-semibold text-slate-500">Horario:</span> <span class="text-slate-700">${biz.horario || "Consultar"}</span></div>
-          </div>
-          <div class="text-[11px] text-slate-500 tabular-nums">
-            Coord: ${biz.lat.toFixed(4)}° N, ${Math.abs(biz.lng).toFixed(4)}° W
-          </div>
-        `;
-      }
-
-      function renderSideInspectorHex(cell) {
-        if (!cell) return;
-        const bodyEl = document.getElementById("inspectorBody");
-        if (!bodyEl) return;
-
-        const breakdownRows = (cell.topBreakdown || [])
-          .map(([rName, rCnt]) => {
-            const rColor = RUBRO_COLORS[rName] || "#2563eb";
-            return `<div class="flex items-center justify-between gap-2 text-[11px]">
-              <span class="inline-flex items-center gap-1.5 min-w-0 text-slate-700">
-                <span class="h-2 w-2 rounded-full shrink-0" style="background:${rColor}"></span>
-                <span class="truncate">${rName}</span>
-              </span>
-              <strong class="tabular-nums text-slate-900 shrink-0">${rCnt}</strong>
-            </div>`;
-          })
-          .join("");
-
-        bodyEl.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider" style="background:${cell.dominantColor}1f;color:${cell.dominantColor}">
-              Celda hexagonal
-            </span>
-            <span class="text-[11px] font-semibold" style="color:${cell.dominantColor}">${cell.densityLabel}</span>
-          </div>
-          <h2 class="text-sm font-bold text-slate-900 leading-snug">
-            ${cell.count.toLocaleString("es-MX")} ${cell.count === 1 ? "negocio en celda" : "negocios en celda"}
-          </h2>
-          <div class="rounded-xl bg-slate-50 border border-slate-200/75 p-2.5 space-y-1 text-[11px]">
-            <div class="font-semibold text-slate-500">Rubro dominante:</div>
-            <div class="font-bold text-slate-800">${cell.topRubro} (${cell.topCount})</div>
-          </div>
-          <div class="space-y-1.5">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Principales rubros en celda</div>
-            ${breakdownRows}
-          </div>
-        `;
-      }
-
-      window.clearSelectionInspector = function clearSelectionInspector() {
-        const bodyEl = document.getElementById("inspectorBody");
-        if (!bodyEl) return;
-        bodyEl.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <span class="px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-bold uppercase tracking-wider">
-              Inspector lateral
-            </span>
-            <span class="text-[11px] text-slate-400 font-medium">Sin selección</span>
-          </div>
-          <h2 class="text-sm font-bold text-slate-900 leading-snug">
-            Relación visual y textual
-          </h2>
-          <p class="text-slate-600 leading-relaxed">
-            Haz clic en un <strong>punto</strong> o en una <strong>celda hexagonal</strong> del mapa (o en <em>Ubicar</em> en la lista) para ver su ficha aquí al lado sin perder el mapa de vista.
-          </p>
-          <div class="rounded-xl bg-slate-50 border border-slate-200/70 p-2.5 space-y-1.5 text-[11px] text-slate-600">
-            <div class="font-semibold text-slate-800">Qué verás aquí:</div>
-            <div>• Punto: nombre, rubro, calle, actividad, horario y distancia a Catedral.</div>
-            <div>• Celda: conteo real, nivel de densidad y top 3 rubros.</div>
-          </div>
-        `;
-      };
-
       window.setQuickView = function setQuickView(mode) {
         stopPlayback();
         activeQuickView = mode;
@@ -1379,7 +1289,7 @@
         const container = document.getElementById("rubroPillsContainer");
         if (!container) return;
 
-        // Always compute pill counts from the full 1 km dataset so all rubros remain visible and switchable
+        // Always compute pill counts from the full 1.5 km dataset so all rubros remain visible and switchable
         const totalCounts = {};
         const matchedCounts = {};
         DENUE_BUSINESSES.forEach((b) => {
@@ -1530,13 +1440,13 @@
 
         if (sublineEl) {
           if (selectedRubro !== "ALL" && query) {
-            sublineEl.textContent = `Filtrado por "${query}" en ${selectedRubro} (radio de 1 km).`;
+            sublineEl.textContent = `Filtrado por "${query}" en ${selectedRubro} (radio de 1.5 km).`;
           } else if (selectedRubro !== "ALL") {
-            sublineEl.textContent = `Filtrado por ${selectedRubro} dentro del radio de 1 km.`;
+            sublineEl.textContent = `Filtrado por ${selectedRubro} dentro del radio de 1.5 km.`;
           } else if (query) {
-            sublineEl.textContent = `Coincidencias para "${query}" dentro del radio de 1 km.`;
+            sublineEl.textContent = `Coincidencias para "${query}" dentro del radio de 1.5 km.`;
           } else {
-            sublineEl.textContent = "Establecimientos activos en radio de 1 km alrededor de Catedral.";
+            sublineEl.textContent = "Establecimientos activos en radio de 1.5 km alrededor de Catedral.";
           }
         }
 
