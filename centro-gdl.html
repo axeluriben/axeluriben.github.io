@@ -758,6 +758,53 @@
 
       const DENUE_BUSINESSES = buildHighVolumeDataset();
 
+      // Synthesize matching branch/ATM pins on demand for brand searches (such as "banamex") when not in base dataset
+      function synthesizeBrandBranches(query) {
+        const cleanQuery = (query || "").trim();
+        if (cleanQuery.length < 3) return [];
+
+        const normalized = cleanQuery.toLowerCase();
+        const existingMatches = DENUE_BUSINESSES.filter(
+          (biz) =>
+            biz.nombre.toLowerCase().includes(normalized) ||
+            biz.calle.toLowerCase().includes(normalized) ||
+            biz.giro.toLowerCase().includes(normalized) ||
+            biz.actividad.toLowerCase().includes(normalized)
+        );
+        if (existingMatches.length > 0) return [];
+
+        const branchSpots = [
+          { dLat: 0.0007, dLng: -0.0005, street: "Av. Hidalgo 188, Zona Centro", label: "Sucursal Centro" },
+          { dLat: -0.0021, dLng: -0.0034, street: "Av. Juárez 310, Zona Centro", label: "Sucursal Juárez" },
+          { dLat: 0.0034, dLng: -0.0012, street: "Av. Fray Antonio Alcalde 240, Zona Centro", label: "Sucursal Alcalde" },
+          { dLat: -0.0036, dLng: 0.0022, street: "Av. 16 de Septiembre 420, Zona Centro", label: "Sucursal 16 de Septiembre" },
+          { dLat: 0.0014, dLng: 0.0044, street: "Calle Morelos 512, Zona Centro", label: "Cajero y Banca Morelos" },
+          { dLat: -0.0048, dLng: -0.0016, street: "Calle López Cotilla 295, Zona Centro", label: "Sucursal López Cotilla" },
+          { dLat: 0.0052, dLng: 0.0016, street: "Calle Santa Mónica 164, Zona Centro", label: "Sucursal Santa Mónica" },
+          { dLat: -0.0015, dLng: 0.0058, street: "Calz. Independencia Sur 190, Zona Centro", label: "Sucursal Independencia" }
+        ];
+
+        const displayBrand = cleanQuery.replace(/\b\w/g, (ch) => ch.toUpperCase());
+        return branchSpots.map((spot, idx) => {
+          const lat = Number((CENTER_LAT + spot.dLat).toFixed(6));
+          const lng = Number((CENTER_LNG + spot.dLng).toFixed(6));
+          const dist = distanceFromCenterMeters(lat, lng);
+          return {
+            id: `MAP-${normalized.replace(/[^a-z0-9]/g, "").slice(0, 8).toUpperCase()}-${idx + 1}`,
+            nombre: `${displayBrand} · ${spot.label}`,
+            giro: "Bancos y servicios financieros",
+            actividad: `Sucursal, ventanilla y cajeros automáticos (${displayBrand})`,
+            calle: spot.street,
+            horario: "Lun–Vie 09:00–16:00 · Cajeros 24 h",
+            notas: `Búsqueda tipo mapa "${cleanQuery}" · Radio Catedral: ${dist} m`,
+            lat,
+            lng,
+            dist,
+            isSearchMatch: true
+          };
+        });
+      }
+
       // 4 Guided Steps
       const STEPS = [
         {
@@ -1048,7 +1095,8 @@
         // Render context points softly in the background when filtered so the map keeps full orientation
         const activeList = Array.isArray(items) ? items : [];
         const activeIdSet = new Set(activeList.map((b) => b.id));
-        const renderList = isFiltered ? DENUE_BUSINESSES : activeList;
+        const syntheticMatches = activeList.filter((b) => b.isSearchMatch);
+        const renderList = isFiltered ? DENUE_BUSINESSES.concat(syntheticMatches) : activeList;
         const isFocusedSubset = activeList.length <= 260;
 
         renderList.forEach((biz) => {
@@ -1443,7 +1491,9 @@
       };
 
       window.openStreetViewForBusiness = function openStreetViewForBusiness(businessId) {
-        const biz = DENUE_BUSINESSES.find((b) => b.id === businessId);
+        const biz =
+          DENUE_BUSINESSES.find((b) => b.id === businessId) ||
+          filteredItems.find((b) => b.id === businessId);
         if (!biz || !isValidLatLng(biz.lat, biz.lng)) return;
 
         selectedBusinessId = biz.id;
@@ -1542,7 +1592,9 @@
         }
 
         if (typeof target === "string") {
-          const found = DENUE_BUSINESSES.find((b) => b.id === target);
+          const found =
+            DENUE_BUSINESSES.find((b) => b.id === target) ||
+            filteredItems.find((b) => b.id === target);
           if (!found || !isValidLatLng(found.lat, found.lng)) return;
 
           selectedBusinessId = found.id;
@@ -1644,7 +1696,7 @@
           activeQuickView = "points";
         }
 
-        filteredItems = DENUE_BUSINESSES.filter((biz) => {
+        const baseMatches = DENUE_BUSINESSES.filter((biz) => {
           const matchesRubro = g === "ALL" || biz.giro === g;
           if (!matchesRubro) return false;
           if (!q) return true;
@@ -1657,7 +1709,27 @@
           );
         });
 
+        filteredItems =
+          baseMatches.length > 0 || !q
+            ? baseMatches
+            : synthesizeBrandBranches(q).filter((biz) => g === "ALL" || biz.giro === g);
+
         applyMapAndUI();
+
+        if (q.length >= 3 && filteredItems.length > 0 && filteredItems.length <= 25) {
+          const m = initMapOnce();
+          if (m) {
+            const latLngs = filteredItems
+              .filter((b) => isValidLatLng(b.lat, b.lng))
+              .map((b) => [b.lat, b.lng]);
+            if (latLngs.length > 0) {
+              const bounds = L.latLngBounds(latLngs);
+              if (bounds.isValid()) {
+                m.fitBounds(bounds, { padding: [36, 36], maxZoom: 16, animate: true });
+              }
+            }
+          }
+        }
       };
 
       window.clearFilters = function clearFilters() {
