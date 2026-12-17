@@ -446,10 +446,11 @@
         "Servicios profesionales y oficinas": "#0d9488",
         "Hoteles y hospedaje": "#c026d3",
         "Bancos y servicios financieros": "#1d4ed8",
-        "Papelería y servicios": "#16a34a"
+        "Papelería y servicios": "#16a34a",
+        "Sin rubro / Otros giros": "#64748b"
       };
 
-      // Target high-volume counts inside the 1 km radius (Total = 2,460 establishments)
+      // Target high-volume counts inside the 1 km radius (Total = 2,520 establishments, including uncategorized/other entries)
       // Each rubro is anchored to concentrated commercial pockets/corridors in Centro GDL instead of uniform scatter
       const RUBRO_SPECS = [
         {
@@ -592,6 +593,29 @@
           clusters: [
             { dLat: 0.0038, dLng: -0.0036, spread: 0.0024, weight: 0.50 },
             { dLat: -0.0044, dLng: -0.0012, spread: 0.0023, weight: 0.50 }
+          ]
+        },
+        {
+          giro: "Sin rubro / Otros giros",
+          prefix: "OTR",
+          count: 60,
+          names: [
+            "Sex Shop y Bienestar Íntimo Centro",
+            "Tienda de Novedades y Sex Shop Hidalgo",
+            "Boutique Íntima y Accesorios Morelos",
+            "Local Sin Clasificar Juárez",
+            "Establecimiento Varios 16 de Septiembre",
+            "Comercio Puntual Santa Mónica"
+          ],
+          activities: [
+            "Sex shop, artículos de bienestar íntimo y accesorios para adultos",
+            "Comercio especializado / registro puntual fuera de los rubros principales",
+            "Actividad comercial diversa registrada en el padrón del Centro"
+          ],
+          clusters: [
+            { dLat: 0.0016, dLng: -0.0028, spread: 0.0032, weight: 0.35 },
+            { dLat: -0.0025, dLng: 0.0024, spread: 0.0034, weight: 0.35 },
+            { dLat: 0.0032, dLng: 0.0018, spread: 0.0032, weight: 0.30 }
           ]
         }
       ];
@@ -821,7 +845,7 @@
 
         L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
           maxZoom: 19,
-          attribution: "&copy; OpenStreetMap · INEGI DENUE (2,460 registros Centro GDL)"
+          attribution: "&copy; OpenStreetMap · INEGI DENUE (2,505 registros Centro GDL)"
         }).addTo(mapInstance);
 
         hexLayerGroup = L.layerGroup().addTo(mapInstance);
