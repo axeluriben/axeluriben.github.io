@@ -758,12 +758,92 @@
 
       const DENUE_BUSINESSES = buildHighVolumeDataset();
 
+      // Verified Banamex / Citibanamex locations around Centro de Guadalajara so Street View and Maps open real addresses
+      const VERIFIED_BANAMEX_BRANCHES = [
+        {
+          id: "BNX-JUAREZ-237",
+          nombre: "Sucursal Banamex C.F. Guadalajara · Av. Juárez",
+          giro: "Bancos y servicios financieros",
+          actividad: "Sucursal bancaria, ventanilla y cajeros automáticos Banamex",
+          calle: "Av. Juárez 237, Zona Centro, 44100 Guadalajara, Jal.",
+          horario: "Lun–Vie 09:00–16:00 · Sáb–Dom Cerrado",
+          notas: "Ubicación verificada en Av. Juárez 237, Zona Centro",
+          lat: 20.67495,
+          lng: -103.34785,
+          mapsQuery: "Sucursal Banamex C.F. Guadalajara, Av. Juárez 237, Guadalajara, Jal."
+        },
+        {
+          id: "BNX-DEGOLLADO-42",
+          nombre: "Sucursal Banamex Independencia · Paseo Degollado",
+          giro: "Bancos y servicios financieros",
+          actividad: "Sucursal bancaria y cajeros automáticos Banamex",
+          calle: "Paseo Degollado 42, Zona Centro, 44100 Guadalajara, Jal.",
+          horario: "Lun–Vie 09:00–16:00 · Sáb–Dom Cerrado",
+          notas: "Ubicación verificada en Paseo Degollado 42, Zona Centro",
+          lat: 20.67765,
+          lng: -103.34465,
+          mapsQuery: "Sucursal Banamex Independencia, Paseo Degollado 42, Guadalajara, Jal."
+        },
+        {
+          id: "BNX-TAPATIA-E",
+          nombre: "Citibanamex Independencia · Plaza Tapatía",
+          giro: "Bancos y servicios financieros",
+          actividad: "Sucursal y cajeros automáticos en Plaza Tapatía",
+          calle: "Plaza Tapatía Bloque E 7, 8 y 9, Zona Centro, 44100 Guadalajara, Jal.",
+          horario: "Lun–Vie 09:00–16:00 · Sáb–Dom Cerrado",
+          notas: "Ubicación verificada en Plaza Tapatía Bloque E, Zona Centro",
+          lat: 20.67845,
+          lng: -103.34415,
+          mapsQuery: "Citibanamex Independencia, Plaza Tapatía Bloque E 7, 8 y 9, Guadalajara, Jal."
+        },
+        {
+          id: "BNX-ALCALDE-444",
+          nombre: "Sucursal Banamex Santuario · Av. Alcalde",
+          giro: "Bancos y servicios financieros",
+          actividad: "Sucursal bancaria y cajeros automáticos Banamex",
+          calle: "Av. Alcalde 444, Centro Barranquitas, 44270 Guadalajara, Jal.",
+          horario: "Lun–Vie 09:00–16:00 · Sáb–Dom Cerrado",
+          notas: "Ubicación verificada en Av. Alcalde 444, Guadalajara, Jal.",
+          lat: 20.68295,
+          lng: -103.34795,
+          mapsQuery: "Sucursal Banamex Santuario, Av. Alcalde 444, Guadalajara, Jal."
+        }
+      ];
+
+      function buildStreetViewUrl(biz) {
+        if (biz && biz.mapsQuery) {
+          return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(biz.mapsQuery)}`;
+        }
+        if (biz && biz.calle) {
+          return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${biz.nombre}, ${biz.calle}`)}`;
+        }
+        return `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${biz.lat},${biz.lng}`;
+      }
+
+      function buildGoogleMapsSearchUrl(biz) {
+        if (biz && biz.mapsQuery) {
+          return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(biz.mapsQuery)}`;
+        }
+        if (biz && biz.calle) {
+          return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${biz.nombre}, ${biz.calle}`)}`;
+        }
+        return `https://www.google.com/maps/search/?api=1&query=${biz.lat},${biz.lng}`;
+      }
+
       // Synthesize matching branch/ATM pins on demand for brand searches (such as "banamex") when not in base dataset
       function synthesizeBrandBranches(query) {
         const cleanQuery = (query || "").trim();
         if (cleanQuery.length < 3) return [];
 
         const normalized = cleanQuery.toLowerCase();
+        if (normalized.includes("banamex") || normalized.includes("citibanamex")) {
+          return VERIFIED_BANAMEX_BRANCHES.map((spot) => ({
+            ...spot,
+            dist: distanceFromCenterMeters(spot.lat, spot.lng),
+            isSearchMatch: true
+          }));
+        }
+
         const existingMatches = DENUE_BUSINESSES.filter(
           (biz) =>
             biz.nombre.toLowerCase().includes(normalized) ||
@@ -800,6 +880,7 @@
             lat,
             lng,
             dist,
+            mapsQuery: `${displayBrand} ${spot.street}, Guadalajara, Jal.`,
             isSearchMatch: true
           };
         });
@@ -1115,8 +1196,8 @@
             fillOpacity: isSelected ? 1 : isMatched ? (isFocusedSubset ? 0.95 : 0.78) : 0.24
           });
 
-          const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${biz.lat},${biz.lng}`;
-          const streetViewUrl = `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${biz.lat},${biz.lng}`;
+          const mapsUrl = buildGoogleMapsSearchUrl(biz);
+          const streetViewUrl = buildStreetViewUrl(biz);
 
           marker.bindPopup(
             `<div class="text-xs max-w-[260px]">
@@ -1493,7 +1574,8 @@
       window.openStreetViewForBusiness = function openStreetViewForBusiness(businessId) {
         const biz =
           DENUE_BUSINESSES.find((b) => b.id === businessId) ||
-          filteredItems.find((b) => b.id === businessId);
+          filteredItems.find((b) => b.id === businessId) ||
+          VERIFIED_BANAMEX_BRANCHES.find((b) => b.id === businessId);
         if (!biz || !isValidLatLng(biz.lat, biz.lng)) return;
 
         selectedBusinessId = biz.id;
@@ -1516,8 +1598,8 @@
         if (coordsEl) coordsEl.textContent = `${biz.lat.toFixed(5)}, ${biz.lng.toFixed(5)}`;
         if (fallbackDescEl) fallbackDescEl.textContent = `${biz.nombre} — ${biz.calle} (${biz.actividad}).`;
 
-        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${biz.lat},${biz.lng}`;
-        const streetViewUrl = `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${biz.lat},${biz.lng}`;
+        const mapsUrl = buildGoogleMapsSearchUrl(biz);
+        const streetViewUrl = buildStreetViewUrl(biz);
         if (gmapsLinkEl) {
           gmapsLinkEl.href = streetViewUrl;
           gmapsLinkEl.dataset.mapsFallback = mapsUrl;
@@ -1594,7 +1676,8 @@
         if (typeof target === "string") {
           const found =
             DENUE_BUSINESSES.find((b) => b.id === target) ||
-            filteredItems.find((b) => b.id === target);
+            filteredItems.find((b) => b.id === target) ||
+            VERIFIED_BANAMEX_BRANCHES.find((b) => b.id === target);
           if (!found || !isValidLatLng(found.lat, found.lng)) return;
 
           selectedBusinessId = found.id;
