@@ -162,6 +162,8 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 .job{color:#8793a5}.job.on{color:#e9edf2}
 .ph{background-position:center;background-repeat:no-repeat;background-size:cover}.ph[data-fit=contain]{background-size:contain}.ph.ok{cursor:zoom-in;color:transparent}.ph.ok:hover,.ph.ok:focus-visible{outline:2px solid #5aa2ff;outline-offset:2px}
+.cert-img{width:100%;aspect-ratio:4 / 3;object-fit:cover;background:#111722;border-radius:6px;display:block;cursor:zoom-in}
+.cert-img:hover,.cert-img:focus-visible{outline:2px solid #5aa2ff;outline-offset:2px}
 .lbx{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(5,8,12,.95)}
 .lbx figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:calc(100vw - 150px)}
 .lbx img{display:block;max-width:100%;max-height:calc(100vh - 120px);object-fit:contain;border-radius:6px;background:#111722}
@@ -175,10 +177,6 @@ html{scroll-behavior:smooth}
 .molex-ul{margin:16px 0 0;padding-left:20px;color:#c9d2de}
 .molex-ul li{margin-bottom:10px;line-height:1.55}
 .molex-ul strong{color:#e9edf2}
-.sol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:28px}
-.sol-card{border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:20px 22px;background:#0c1017}
-.sol-card h3{margin:0 0 8px;font-family:Archivo,sans-serif;font-weight:600;font-size:18px;color:#e9edf2}
-.sol-card p{margin:0;font-size:14.5px;line-height:1.5;color:#b4bfcd}
 </style>
 </head>
 <body>
@@ -314,20 +312,6 @@ html{scroll-behavior:smooth}
 <p style="margin: 0; color: #b4bfcd">También se evaluaron redes convolucionales y template matching. Equipo: robot, cámara y escáner 3D.</p>
 </div>
 </div>
-
-<div class="rv" style="margin-top: 84px">
-<p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5aa2ff">SOLUCIONES DE MANUFACTURA DIGITAL DESARROLLADAS · MOLEX GUADALAJARA</p>
-<h3 style="margin: 0 0 12px; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(24px, 2.8vw, 36px); line-height: 1.1; letter-spacing: -.02em">Sistemas en uso diario</h3>
-<p style="margin: 0; max-width: 780px; color: #b4bfcd">Sistemas diseñados y programados en SQL Server, C# ASP.NET, Python y JavaScript para gestionar la operación de cuatro turnos del taller de moldes.</p>
-<div class="sol-grid">
-<div class="sol-card"><h3>Base de datos y tableros</h3><p>Historial unificado con tableros de fallas, confiabilidad (MTBF/MTTR), quejas de calidad y tiempo muerto.</p></div>
-<div class="sol-card"><h3>PM digital multi-turno</h3><p>Aplicación paso a paso para estandarizar el mantenimiento preventivo y dejar evidencia comparable.</p></div>
-<div class="sol-card"><h3>Cambios de número de parte</h3><p>Aplicación que señala directamente sobre el plano los componentes que cambian en cada transición.</p></div>
-<div class="sol-card"><h3>Planeador y capacidad</h3><p>Validación de cada orden contra el estado de mantenimiento del molde y modelo de carga por técnico.</p></div>
-<div class="sol-card"><h3>Bitácora y matriz de habilidades</h3><p>Seguimiento de desempeño técnico alineado a competencias requeridas por tarea.</p></div>
-<div class="sol-card"><h3>Visión por computadora</h3><p>Validación automatizada del armado del molde y detección de anomalías en pieza (YOLO / CNN).</p></div>
-</div>
-</div>
 </section>
 
 <section id="ejercicio" style="padding: 140px clamp(20px, 5vw, 80px) 0">
@@ -353,66 +337,63 @@ html{scroll-behavior:smooth}
 <h2 class="rv" style="margin: 0 0 20px; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(34px, 4.6vw, 68px); line-height: 1; letter-spacing: -.03em">Certificados, reconocimientos y docencia</h2>
 <p class="rv" style="margin: 0 0 48px; max-width: 780px; color: #b4bfcd">Licenciatura en Ciencias de la Computación, Universidad de Sonora, con formación en inteligencia artificial y aprendizaje automático. Participación académica, certificaciones técnicas y formación de nuevas generaciones en la Academia de Moldeo.</p>
 
-<article class="rv" style="margin-bottom: 36px; display: flex; flex-wrap: wrap; gap: 28px 44px; align-items: center; border: 1px solid rgba(90,162,255,.45); border-radius: 12px; padding: 24px; background: #0d1626">
-<div class="ph" data-fit="cover" data-src="images/escuelita.jpg" role="img" aria-label="Instructor de la Academia de Moldeo en TE Connectivity" style="flex: 1 1 320px; min-width: 0; aspect-ratio: 16 / 10; background: #111722; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Foto Academia de Moldeo (images/escuelita.jpg)</div>
-<div style="flex: 1 1 340px; min-width: 0">
-<p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .06em; color: #5aa2ff">LOGRO DESTACADO · TE CONNECTIVITY · HERMOSILLO</p>
-<h3 style="margin: 0 0 12px; font-family: Archivo, sans-serif; font-weight: 700; font-size: clamp(22px, 2.2vw, 30px); line-height: 1.15">Instructor de la Academia de Moldeo ("La Escuelita")</h3>
-<p style="margin: 0; color: #c9d2de; font-size: 15.5px; line-height: 1.55">Diseñé e impartí el programa de entrenamiento técnico para la segunda generación de la Academia de Moldeo de la planta, estableciendo la matriz de habilidades por tarea y evaluando a cada técnico contra un perfil de egreso definido.</p>
-</div>
-</article>
-
 <div style="display: flex; flex-wrap: wrap; gap: 24px">
 <article class="card rv" style="flex: 1 1 320px; min-width: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 16px; background: #0c1017">
-<div class="ph" data-fit="contain" data-src="images/estrella.jpg" role="img" aria-label="Reconocimiento ECE Star Award, Gold Tier" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Reconocimiento ECE Star</div>
+<img class="cert-img" src="images/aca.jpeg" alt="Instructor de la Academia de Moldeo en TE Connectivity" loading="lazy" style="object-fit: cover">
+<p style="margin: 16px 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5aa2ff">TE Connectivity · Hermosillo</p>
+<h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">Instructor de la Academia de Moldeo ("La Escuelita")</h3>
+<p style="margin: 0; font-size: 14px; color: #b4bfcd">Entrenamiento técnico de la 2da generación y evaluación contra perfil de egreso.</p>
+</article>
+<article class="card rv" style="flex: 1 1 320px; min-width: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 16px; background: #0c1017">
+<img class="cert-img" src="images/estrella.jpg" alt="Reconocimiento ECE Star Award, Gold Tier" loading="lazy" style="object-fit: contain">
 <p style="margin: 16px 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5aa2ff">TE Connectivity · Hermosillo</p>
 <h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">ECE Star Award, Gold Tier</h3>
 <p style="margin: 0; font-size: 14px; color: #b4bfcd">Por ideas de mejora en moldeo con el equipo "Las 500 de Hermosillo".</p>
 </article>
 <article class="card rv" style="flex: 1 1 320px; min-width: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 16px; background: #0c1017">
-<div class="ph" data-fit="contain" data-src="images/kaizen.jpeg" role="img" aria-label="Constancia del Kaizen Event Broken Insert" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Constancia Kaizen</div>
+<img class="cert-img" src="images/kaizen.jpeg" alt="Constancia del Kaizen Event Broken Insert" loading="lazy" style="object-fit: contain">
 <p style="margin: 16px 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5aa2ff">TE Connectivity · Empalme · Jul 2022</p>
 <h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">Kaizen Event "Broken Insert"</h3>
 <p style="margin: 0; font-size: 14px; color: #b4bfcd">Evento de mejora sobre la recurrencia de inserto roto.</p>
 </article>
 <article class="card rv" style="flex: 1 1 320px; min-width: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 16px; background: #0c1017">
-<div class="ph" data-fit="contain" data-src="images/certificado.jpg" role="img" aria-label="Constancia de ponencia: Ciencia de datos en la Dark Web" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Constancia de ponencia</div>
+<img class="cert-img" src="images/certificado.jpg" alt="Constancia de ponencia: Ciencia de datos en la Dark Web" loading="lazy" style="object-fit: contain">
 <p style="margin: 16px 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5aa2ff">Universidad de Sonora · Mar 2020</p>
 <h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">Ponencia "Ciencia de datos en la Dark Web"</h3>
 <p style="margin: 0 0 10px; font-size: 14px; color: #b4bfcd">30 Semana Nacional de Investigación y Docencia en Matemáticas.</p>
 <a href="https://semana.mat.uson.mx/semanaxxx/" target="_blank" rel="noopener" style="font-size: 14px">Ver el evento</a>
 </article>
 <article class="card rv" style="flex: 1 1 320px; min-width: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 16px; background: #0c1017">
-<div class="ph" data-fit="contain" data-src="images/rjg.jpeg" role="img" aria-label="Constancia RJG Academy: Fundamentos de Moldeo por Inyección Sistemático" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Constancia RJG</div>
+<img class="cert-img" src="images/rjg.jpeg" alt="Constancia RJG Academy: Fundamentos de Moldeo por Inyección Sistemático" loading="lazy" style="object-fit: contain">
 <p style="margin: 16px 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5aa2ff">RJG Academy · Oct 2023</p>
 <h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">Fundamentos de Moldeo por Inyección Sistemático</h3>
 </article>
 <article class="card rv" style="flex: 1 1 320px; min-width: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 16px; background: #0c1017">
-<div class="ph" data-fit="contain" data-src="images/neural.png" role="img" aria-label="Certificado: Neural Networks and Deep Learning" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Certificado Coursera</div>
+<img class="cert-img" src="images/neural.png" alt="Certificado: Neural Networks and Deep Learning" loading="lazy" style="object-fit: contain">
 <p style="margin: 16px 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5aa2ff">DeepLearning.AI · Jul 2020</p>
 <h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">Neural Networks and Deep Learning</h3>
 <a href="https://coursera.org/share/3de65404a788978506fb458b29b35232" target="_blank" rel="noopener" style="font-size: 14px">Verificar en Coursera</a>
 </article>
 <article class="card rv" style="flex: 1 1 320px; min-width: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 16px; background: #0c1017">
-<div class="ph" data-fit="contain" data-src="images/sequence.png" role="img" aria-label="Certificado: Sequence Models" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Certificado Coursera</div>
+<img class="cert-img" src="images/sequence.png" alt="Certificado: Sequence Models" loading="lazy" style="object-fit: contain">
 <p style="margin: 16px 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5aa2ff">DeepLearning.AI · Jun 2020</p>
 <h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">Sequence Models</h3>
 <a href="https://coursera.org/share/871790acd412e1f264d943d61d77b13d" target="_blank" rel="noopener" style="font-size: 14px">Verificar en Coursera</a>
 </article>
 <article class="card rv" style="flex: 1 1 320px; min-width: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 16px; background: #0c1017">
-<div class="ph" data-fit="contain" data-src="images/convo.png" role="img" aria-label="Certificado: Convolutional Neural Networks" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Certificado Coursera</div>
+<img class="cert-img" src="images/convo.png" alt="Certificado: Convolutional Neural Networks" loading="lazy" style="object-fit: contain">
 <p style="margin: 16px 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5aa2ff">DeepLearning.AI · Abr 2020</p>
 <h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">Convolutional Neural Networks</h3>
 <a href="https://coursera.org/share/c8a99ff6f577d34fd3516dad40e2c690" target="_blank" rel="noopener" style="font-size: 14px">Verificar en Coursera</a>
 </article>
 <article class="card rv" style="flex: 1 1 320px; min-width: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 16px; background: #0c1017">
-<div class="ph" data-fit="contain" data-src="images/programming.png" role="img" aria-label="Certificado: R Programming" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Certificado Coursera</div>
+<img class="cert-img" src="images/programming.png" alt="Certificado: R Programming" loading="lazy" style="object-fit: contain">
 <p style="margin: 16px 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5aa2ff">Johns Hopkins University · Ene 2016</p>
 <h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">R Programming, con distinción</h3>
 <a href="https://coursera.org/share/0905b60185ca77ae46c87566cf40fafa" target="_blank" rel="noopener" style="font-size: 14px">Verificar en Coursera</a>
 </article>
 <article class="card rv" style="flex: 1 1 320px; min-width: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 16px; background: #0c1017">
-<div class="ph" data-fit="contain" data-src="images/toolbox.png" role="img" aria-label="Certificado: The Data Scientist's Toolbox" style="width: 100%; aspect-ratio: 4 / 3; background: #111722; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9aa7b8">Certificado Coursera</div>
+<img class="cert-img" src="images/toolbox.png" alt="Certificado: The Data Scientist's Toolbox" loading="lazy" style="object-fit: contain">
 <p style="margin: 16px 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5aa2ff">Johns Hopkins University · Jul 2015</p>
 <h3 style="margin: 0 0 10px; font-family: Archivo, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.2">The Data Scientist's Toolbox, con distinción</h3>
 <a href="https://coursera.org/share/f37c0324238ea4926a417b97dcb64d2b" target="_blank" rel="noopener" style="font-size: 14px">Verificar en Coursera</a>
@@ -527,17 +508,20 @@ html{scroll-behavior:smooth}
   document.body.appendChild(lb);
   var lImg = lb.querySelector('img'), lWait = lb.querySelector('.lbx-w'), lCap = lb.querySelector('figcaption'), list = [], cur = 0, back = null;
   function group(el) {
+    if (el.classList && el.classList.contains('cert-img')) {
+      return [].slice.call(document.querySelectorAll('.cert-img'));
+    }
     var g = el.closest('.gg') || el.closest('section') || document;
     return [].slice.call(g.querySelectorAll('.ph.ok')).filter(function (x) { return g.classList && g.classList.contains('gg') ? true : !x.closest('.gg'); });
   }
   function view(i) {
     cur = (i + list.length) % list.length;
-    var el = list[cur], src = el.getAttribute('data-src');
+    var el = list[cur], src = el.getAttribute('data-src') || el.getAttribute('src');
     lImg.hidden = true; lWait.hidden = false; lWait.textContent = 'Cargando imagen…';
-    lCap.textContent = el.getAttribute('aria-label') + (list.length > 1 && !el.closest('.gg') ? ' · ' + (cur + 1) + ' de ' + list.length : '');
+    lCap.textContent = (el.getAttribute('aria-label') || el.getAttribute('alt') || '') + (list.length > 1 && !el.closest('.gg') ? ' · ' + (cur + 1) + ' de ' + list.length : '');
     lImg.onload = function () { if (list[cur] === el) { lWait.hidden = true; lImg.hidden = false; } };
     lImg.onerror = function () { if (list[cur] === el) lWait.textContent = 'No se pudo cargar la imagen.'; };
-    lImg.alt = el.getAttribute('aria-label');
+    lImg.alt = el.getAttribute('aria-label') || el.getAttribute('alt') || '';
     lImg.src = src;
     lb.querySelector('.lbx-p').hidden = lb.querySelector('.lbx-n').hidden = list.length < 2;
   }
@@ -551,7 +535,7 @@ html{scroll-behavior:smooth}
     if (back) back.focus();
   }
   document.addEventListener('click', function (e) {
-    var el = e.target.closest && e.target.closest('.ph.ok');
+    var el = e.target.closest && e.target.closest('.ph.ok, .cert-img');
     if (el) openView(el);
   });
   lb.addEventListener('click', function (e) {
@@ -561,7 +545,7 @@ html{scroll-behavior:smooth}
   });
   document.addEventListener('keydown', function (e) {
     if (lb.hidden) {
-      if ((e.key === 'Enter' || e.key === ' ') && document.activeElement && document.activeElement.classList.contains('ok')) { e.preventDefault(); openView(document.activeElement); }
+      if ((e.key === 'Enter' || e.key === ' ') && document.activeElement && (document.activeElement.classList.contains('ok') || document.activeElement.classList.contains('cert-img'))) { e.preventDefault(); openView(document.activeElement); }
       return;
     }
     if (e.key === 'Escape') closeView();
